@@ -11,31 +11,31 @@
    "child": 0,
    "collapsible": 1,
    "hidden": 0,
-   "icon": "house",
    "indent": 0,
    "is_default_module": 0,
    "keep_closed": 0,
    "label": "Home",
-   "link_to": "Subcontracting Extension",
    "link_type": "Workspace",
    "open_in_new_tab": 0,
    "show_arrow": 0,
-   "type": "Link"
+   "type": "Link",
+   "link_to": "Subcontracting Extension",
+   "icon": "house"
   },
   {
    "added": 0,
    "child": 0,
    "collapsible": 1,
    "hidden": 0,
-   "icon": "layers",
    "indent": 1,
    "is_default_module": 0,
    "keep_closed": 0,
-   "label": "Subcontract Operations",
+   "label": "Job Work Operations",
    "link_type": "DocType",
    "open_in_new_tab": 0,
    "show_arrow": 0,
-   "type": "Section Break"
+   "type": "Section Break",
+   "icon": "layers"
   },
   {
    "added": 0,
@@ -46,11 +46,11 @@
    "is_default_module": 0,
    "keep_closed": 0,
    "label": "Job Work Challan",
-   "link_to": "Job Work Challan",
    "link_type": "DocType",
    "open_in_new_tab": 0,
    "show_arrow": 0,
-   "type": "Link"
+   "type": "Link",
+   "link_to": "Job Work Challan"
   },
   {
    "added": 0,
@@ -61,11 +61,11 @@
    "is_default_module": 0,
    "keep_closed": 0,
    "label": "Job Work Loss Entry",
-   "link_to": "Job Work Loss Entry",
    "link_type": "DocType",
    "open_in_new_tab": 0,
    "show_arrow": 0,
-   "type": "Link"
+   "type": "Link",
+   "link_to": "Job Work Loss Entry"
   },
   {
    "added": 0,
@@ -76,26 +76,26 @@
    "is_default_module": 0,
    "keep_closed": 0,
    "label": "Job Work Rate Card",
-   "link_to": "Job Work Rate Card",
    "link_type": "DocType",
    "open_in_new_tab": 0,
    "show_arrow": 0,
-   "type": "Link"
+   "type": "Link",
+   "link_to": "Job Work Rate Card"
   },
   {
    "added": 0,
    "child": 0,
    "collapsible": 1,
    "hidden": 0,
-   "icon": "shield",
    "indent": 1,
    "is_default_module": 0,
    "keep_closed": 0,
-   "label": "Vendor Governance & Quality",
+   "label": "Vendor Governance",
    "link_type": "DocType",
    "open_in_new_tab": 0,
    "show_arrow": 0,
-   "type": "Section Break"
+   "type": "Section Break",
+   "icon": "shield"
   },
   {
    "added": 0,
@@ -106,11 +106,11 @@
    "is_default_module": 0,
    "keep_closed": 0,
    "label": "Job Work Damage Claim",
-   "link_to": "Job Work Damage Claim",
    "link_type": "DocType",
    "open_in_new_tab": 0,
    "show_arrow": 0,
-   "type": "Link"
+   "type": "Link",
+   "link_to": "Job Work Damage Claim"
   },
   {
    "added": 0,
@@ -121,11 +121,11 @@
    "is_default_module": 0,
    "keep_closed": 0,
    "label": "Job Work Compliance",
-   "link_to": "Job Work Compliance",
    "link_type": "DocType",
    "open_in_new_tab": 0,
    "show_arrow": 0,
-   "type": "Link"
+   "type": "Link",
+   "link_to": "Job Work Compliance"
   },
   {
    "added": 0,
@@ -136,14 +136,14 @@
    "is_default_module": 0,
    "keep_closed": 0,
    "label": "Job Work SLA",
-   "link_to": "Job Work SLA",
    "link_type": "DocType",
    "open_in_new_tab": 0,
    "show_arrow": 0,
-   "type": "Link"
+   "type": "Link",
+   "link_to": "Job Work SLA"
   }
  ],
- "modified": "2026-11-11 10:00:00.000000",
+ "modified": "2026-11-11 10:35:00.000000",
  "modified_by": "Administrator",
  "module": "Subcontracting Extension",
  "name": "Subcontracting Extension",

@@ -11,61 +11,31 @@
    "child": 0,
    "collapsible": 1,
    "hidden": 0,
-   "icon": "house",
    "indent": 0,
    "is_default_module": 0,
    "keep_closed": 0,
    "label": "Home",
-   "link_to": "Packing and Export Logistics",
    "link_type": "Workspace",
    "open_in_new_tab": 0,
    "show_arrow": 0,
-   "type": "Link"
+   "type": "Link",
+   "link_to": "Packing and Export Logistics",
+   "icon": "house"
   },
   {
    "added": 0,
    "child": 0,
    "collapsible": 1,
    "hidden": 0,
-   "icon": "box",
    "indent": 1,
    "is_default_module": 0,
    "keep_closed": 0,
-   "label": "Carton Packaging",
+   "label": "Carton Packing",
    "link_type": "DocType",
    "open_in_new_tab": 0,
    "show_arrow": 0,
-   "type": "Section Break"
-  },
-  {
-   "added": 0,
-   "child": 1,
-   "collapsible": 1,
-   "hidden": 0,
-   "indent": 0,
-   "is_default_module": 0,
-   "keep_closed": 0,
-   "label": "Carton Master",
-   "link_to": "Carton Master",
-   "link_type": "DocType",
-   "open_in_new_tab": 0,
-   "show_arrow": 0,
-   "type": "Link"
-  },
-  {
-   "added": 0,
-   "child": 1,
-   "collapsible": 1,
-   "hidden": 0,
-   "indent": 0,
-   "is_default_module": 0,
-   "keep_closed": 0,
-   "label": "Packing Rule",
-   "link_to": "Packing Rule",
-   "link_type": "DocType",
-   "open_in_new_tab": 0,
-   "show_arrow": 0,
-   "type": "Link"
+   "type": "Section Break",
+   "icon": "box"
   },
   {
    "added": 0,
@@ -76,26 +46,56 @@
    "is_default_module": 0,
    "keep_closed": 0,
    "label": "Carton Packing Entry",
-   "link_to": "Carton Packing Entry",
    "link_type": "DocType",
    "open_in_new_tab": 0,
    "show_arrow": 0,
-   "type": "Link"
+   "type": "Link",
+   "link_to": "Carton Packing Entry"
+  },
+  {
+   "added": 0,
+   "child": 1,
+   "collapsible": 1,
+   "hidden": 0,
+   "indent": 0,
+   "is_default_module": 0,
+   "keep_closed": 0,
+   "label": "Carton Master",
+   "link_type": "DocType",
+   "open_in_new_tab": 0,
+   "show_arrow": 0,
+   "type": "Link",
+   "link_to": "Carton Master"
+  },
+  {
+   "added": 0,
+   "child": 1,
+   "collapsible": 1,
+   "hidden": 0,
+   "indent": 0,
+   "is_default_module": 0,
+   "keep_closed": 0,
+   "label": "Packing Rule",
+   "link_type": "DocType",
+   "open_in_new_tab": 0,
+   "show_arrow": 0,
+   "type": "Link",
+   "link_to": "Packing Rule"
   },
   {
    "added": 0,
    "child": 0,
    "collapsible": 1,
    "hidden": 0,
-   "icon": "file-text",
    "indent": 1,
    "is_default_module": 0,
    "keep_closed": 0,
-   "label": "Export Documentation & Gate G8",
+   "label": "Export & Customs G8",
    "link_type": "DocType",
    "open_in_new_tab": 0,
    "show_arrow": 0,
-   "type": "Section Break"
+   "type": "Section Break",
+   "icon": "file-text"
   },
   {
    "added": 0,
@@ -106,11 +106,11 @@
    "is_default_module": 0,
    "keep_closed": 0,
    "label": "Export Packing List",
-   "link_to": "Export Packing List",
    "link_type": "DocType",
    "open_in_new_tab": 0,
    "show_arrow": 0,
-   "type": "Link"
+   "type": "Link",
+   "link_to": "Export Packing List"
   },
   {
    "added": 0,
@@ -121,11 +121,11 @@
    "is_default_module": 0,
    "keep_closed": 0,
    "label": "Export Document Checklist",
-   "link_to": "Export Document Checklist",
    "link_type": "DocType",
    "open_in_new_tab": 0,
    "show_arrow": 0,
-   "type": "Link"
+   "type": "Link",
+   "link_to": "Export Document Checklist"
   },
   {
    "added": 0,
@@ -136,26 +136,26 @@
    "is_default_module": 0,
    "keep_closed": 0,
    "label": "Commercial Export Invoice",
-   "link_to": "Commercial Export Invoice",
    "link_type": "DocType",
    "open_in_new_tab": 0,
    "show_arrow": 0,
-   "type": "Link"
+   "type": "Link",
+   "link_to": "Commercial Export Invoice"
   },
   {
    "added": 0,
    "child": 0,
    "collapsible": 1,
    "hidden": 0,
-   "icon": "truck",
    "indent": 1,
    "is_default_module": 0,
    "keep_closed": 0,
-   "label": "Container Stuffing & Shipping",
+   "label": "Logistics & Shipping",
    "link_type": "DocType",
    "open_in_new_tab": 0,
    "show_arrow": 0,
-   "type": "Section Break"
+   "type": "Section Break",
+   "icon": "truck"
   },
   {
    "added": 0,
@@ -166,11 +166,11 @@
    "is_default_module": 0,
    "keep_closed": 0,
    "label": "Container Stuffing Entry",
-   "link_to": "Container Stuffing Entry",
    "link_type": "DocType",
    "open_in_new_tab": 0,
    "show_arrow": 0,
-   "type": "Link"
+   "type": "Link",
+   "link_to": "Container Stuffing Entry"
   },
   {
    "added": 0,
@@ -181,14 +181,14 @@
    "is_default_module": 0,
    "keep_closed": 0,
    "label": "Shipping Line Booking",
-   "link_to": "Shipping Line Booking",
    "link_type": "DocType",
    "open_in_new_tab": 0,
    "show_arrow": 0,
-   "type": "Link"
+   "type": "Link",
+   "link_to": "Shipping Line Booking"
   }
  ],
- "modified": "2026-11-11 10:00:00.000000",
+ "modified": "2026-11-11 10:35:00.000000",
  "modified_by": "Administrator",
  "module": "Packing and Export Logistics",
  "name": "Packing and Export Logistics",

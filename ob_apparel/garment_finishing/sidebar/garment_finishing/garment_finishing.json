@@ -11,23 +11,22 @@
    "child": 0,
    "collapsible": 1,
    "hidden": 0,
-   "icon": "house",
    "indent": 0,
    "is_default_module": 0,
    "keep_closed": 0,
    "label": "Home",
-   "link_to": "Garment Finishing",
    "link_type": "Workspace",
    "open_in_new_tab": 0,
    "show_arrow": 0,
-   "type": "Link"
+   "type": "Link",
+   "link_to": "Garment Finishing",
+   "icon": "house"
   },
   {
    "added": 0,
    "child": 0,
    "collapsible": 1,
    "hidden": 0,
-   "icon": "droplet",
    "indent": 1,
    "is_default_module": 0,
    "keep_closed": 0,
@@ -35,7 +34,8 @@
    "link_type": "DocType",
    "open_in_new_tab": 0,
    "show_arrow": 0,
-   "type": "Section Break"
+   "type": "Section Break",
+   "icon": "droplet"
   },
   {
    "added": 0,
@@ -46,11 +46,11 @@
    "is_default_module": 0,
    "keep_closed": 0,
    "label": "Garment Wash Recipe",
-   "link_to": "Garment Wash Recipe",
    "link_type": "DocType",
    "open_in_new_tab": 0,
    "show_arrow": 0,
-   "type": "Link"
+   "type": "Link",
+   "link_to": "Garment Wash Recipe"
   },
   {
    "added": 0,
@@ -61,26 +61,26 @@
    "is_default_module": 0,
    "keep_closed": 0,
    "label": "Garment Washing Run",
-   "link_to": "Garment Washing Run",
    "link_type": "DocType",
    "open_in_new_tab": 0,
    "show_arrow": 0,
-   "type": "Link"
+   "type": "Link",
+   "link_to": "Garment Washing Run"
   },
   {
    "added": 0,
    "child": 0,
    "collapsible": 1,
    "hidden": 0,
-   "icon": "sun",
    "indent": 1,
    "is_default_module": 0,
    "keep_closed": 0,
-   "label": "Finishing & Rework",
+   "label": "Finishing & Release",
    "link_type": "DocType",
    "open_in_new_tab": 0,
    "show_arrow": 0,
-   "type": "Section Break"
+   "type": "Section Break",
+   "icon": "check-circle"
   },
   {
    "added": 0,
@@ -91,11 +91,11 @@
    "is_default_module": 0,
    "keep_closed": 0,
    "label": "Dry Finishing Process Card",
-   "link_to": "Dry Finishing Process Card",
    "link_type": "DocType",
    "open_in_new_tab": 0,
    "show_arrow": 0,
-   "type": "Link"
+   "type": "Link",
+   "link_to": "Dry Finishing Process Card"
   },
   {
    "added": 0,
@@ -106,26 +106,11 @@
    "is_default_module": 0,
    "keep_closed": 0,
    "label": "Garment Rework Entry",
-   "link_to": "Garment Rework Entry",
    "link_type": "DocType",
    "open_in_new_tab": 0,
    "show_arrow": 0,
-   "type": "Link"
-  },
-  {
-   "added": 0,
-   "child": 0,
-   "collapsible": 1,
-   "hidden": 0,
-   "icon": "check-circle",
-   "indent": 1,
-   "is_default_module": 0,
-   "keep_closed": 0,
-   "label": "Packing Release",
-   "link_type": "DocType",
-   "open_in_new_tab": 0,
-   "show_arrow": 0,
-   "type": "Section Break"
+   "type": "Link",
+   "link_to": "Garment Rework Entry"
   },
   {
    "added": 0,
@@ -136,14 +121,14 @@
    "is_default_module": 0,
    "keep_closed": 0,
    "label": "Garment Packing Release",
-   "link_to": "Garment Packing Release",
    "link_type": "DocType",
    "open_in_new_tab": 0,
    "show_arrow": 0,
-   "type": "Link"
+   "type": "Link",
+   "link_to": "Garment Packing Release"
   }
  ],
- "modified": "2026-11-11 10:00:00.000000",
+ "modified": "2026-11-11 10:35:00.000000",
  "modified_by": "Administrator",
  "module": "Garment Finishing",
  "name": "Garment Finishing",
