@@ -1,0 +1,81 @@
+{
+ "doctype": "DocType",
+ "name": "Finishing Inspection",
+ "module": "Garment Finishing",
+ "custom": 0,
+ "is_submittable": 1,
+ "istable": 0,
+ "permissions": [
+  {
+   "role": "System Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "submit": 1,
+   "cancel": 1
+  }
+ ],
+ "fields": [
+  {
+   "fieldname": "naming_series",
+   "fieldtype": "Select",
+   "label": "Series",
+   "options": "FINSP-.YYYY.-.#####",
+   "reqd": 1
+  },
+  {
+   "fieldname": "finishing_card",
+   "fieldtype": "Link",
+   "label": "Finishing Process Card",
+   "options": "Finishing Process Card",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "inspected_pieces",
+   "fieldtype": "Int",
+   "label": "Inspected Pieces",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "hand_feel_status",
+   "fieldtype": "Select",
+   "label": "Hand Feel",
+   "options": "Approved Soft\nWithin Standard\nStiff - Rejected",
+   "default": "Approved Soft",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "spot_stain_count",
+   "fieldtype": "Int",
+   "label": "Spot / Stain Count",
+   "default": 0,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "measurement_ok",
+   "fieldtype": "Check",
+   "label": "Measurement OK",
+   "default": 1
+  },
+  {
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "label": "Status",
+   "options": "Passed\nFailed",
+   "default": "Passed",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "amended_from",
+   "fieldtype": "Link",
+   "label": "Amended From",
+   "options": "Finishing Inspection",
+   "read_only": 1
+  }
+ ],
+ "autoname": "naming_series:",
+ "naming_rule": "By \"Naming Series\" field"
+}

@@ -1,0 +1,117 @@
+{
+ "app": "ob_apparel",
+ "charts": [],
+ "content": "[{\"id\": \"hd01\", \"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h4\\\"><b>Costing & Budgeting</b></span>\", \"col\": 12}}, {\"id\": \"sc01\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Pre Costing Sheet\", \"col\": 3}}, {\"id\": \"sc02\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Order Budget\", \"col\": 3}}, {\"id\": \"sc03\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Operation Breakdown\", \"col\": 3}}, {\"id\": \"sc04\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Costing Components\", \"col\": 3}}, {\"id\": \"sp01\", \"type\": \"spacer\", \"data\": {\"col\": 12}}, {\"id\": \"cd01\", \"type\": \"card\", \"data\": {\"card_name\": \"Pre-Production Costing\", \"col\": 6}}, {\"id\": \"cd02\", \"type\": \"card\", \"data\": {\"card_name\": \"Standards & Rates\", \"col\": 6}}]",
+ "creation": "2026-11-11 08:30:00.000000",
+ "custom_blocks": [],
+ "docstatus": 0,
+ "doctype": "Workspace",
+ "for_user": "",
+ "hide_custom": 0,
+ "icon": "calculator",
+ "idx": 0,
+ "is_hidden": 0,
+ "label": "Costing and Budgeting",
+ "links": [
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Pre-Production Costing",
+   "link_count": 2,
+   "onboard": 0,
+   "type": "Card Break"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Pre Costing Sheet",
+   "link_count": 0,
+   "link_to": "Pre Costing Sheet",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Order Budget",
+   "link_count": 0,
+   "link_to": "Order Budget",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Standards & Rates",
+   "link_count": 2,
+   "onboard": 0,
+   "type": "Card Break"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Operation Breakdown",
+   "link_count": 0,
+   "link_to": "Operation Breakdown",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Costing Component Master",
+   "link_count": 0,
+   "link_to": "Costing Component Master",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  }
+ ],
+ "modified": "2026-11-11 08:30:00.000000",
+ "modified_by": "Administrator",
+ "module": "Costing and Budgeting",
+ "name": "Costing and Budgeting",
+ "owner": "Administrator",
+ "parent_page": "",
+ "public": 1,
+ "roles": [
+  {
+   "role": "System Manager"
+  }
+ ],
+ "sequence_id": 2.0,
+ "shortcuts": [
+  {
+   "label": "Pre Costing Sheet",
+   "link_to": "Pre Costing Sheet",
+   "type": "DocType",
+   "color": "Blue",
+   "doc_view": "List"
+  },
+  {
+   "label": "Order Budget",
+   "link_to": "Order Budget",
+   "type": "DocType",
+   "color": "Green",
+   "doc_view": "List"
+  },
+  {
+   "label": "Operation Breakdown",
+   "link_to": "Operation Breakdown",
+   "type": "DocType",
+   "color": "Purple",
+   "doc_view": "List"
+  },
+  {
+   "label": "Costing Components",
+   "link_to": "Costing Component Master",
+   "type": "DocType",
+   "color": "Grey",
+   "doc_view": "List"
+  }
+ ],
+ "title": "Costing & Budgeting"
+}

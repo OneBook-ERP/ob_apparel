@@ -1,0 +1,74 @@
+{
+ "doctype": "DocType",
+ "name": "Carton Master",
+ "module": "Packing and Export Logistics",
+ "custom": 0,
+ "is_submittable": 0,
+ "istable": 0,
+ "permissions": [
+  {
+   "role": "System Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "submit": 0,
+   "cancel": 0
+  }
+ ],
+ "fields": [
+  {
+   "fieldname": "carton_code",
+   "fieldtype": "Data",
+   "label": "Carton Code",
+   "reqd": 1,
+   "unique": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "length_cm",
+   "fieldtype": "Float",
+   "label": "Length (cm)",
+   "default": 60.0,
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "width_cm",
+   "fieldtype": "Float",
+   "label": "Width (cm)",
+   "default": 40.0,
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "height_cm",
+   "fieldtype": "Float",
+   "label": "Height (cm)",
+   "default": 30.0,
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "tare_weight_kg",
+   "fieldtype": "Float",
+   "label": "Tare Weight (kg)",
+   "default": 1.2
+  },
+  {
+   "fieldname": "burst_factor",
+   "fieldtype": "Float",
+   "label": "Burst Factor",
+   "default": 18.0
+  },
+  {
+   "fieldname": "cbm",
+   "fieldtype": "Float",
+   "label": "Volume (CBM)",
+   "read_only": 1,
+   "in_list_view": 1
+  }
+ ],
+ "autoname": "field:carton_code",
+ "naming_rule": "By fieldname"
+}

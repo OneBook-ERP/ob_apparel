@@ -1,0 +1,84 @@
+{
+ "doctype": "DocType",
+ "name": "AQL Level Master",
+ "module": "Garment Quality and AQL",
+ "custom": 0,
+ "is_submittable": 0,
+ "istable": 0,
+ "permissions": [
+  {
+   "role": "System Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "submit": 0,
+   "cancel": 0
+  }
+ ],
+ "fields": [
+  {
+   "fieldname": "level_code",
+   "fieldtype": "Data",
+   "label": "Level Code",
+   "reqd": 1,
+   "unique": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "inspection_level",
+   "fieldtype": "Select",
+   "label": "Inspection Level",
+   "options": "General Level I\nGeneral Level II\nGeneral Level III",
+   "default": "General Level II",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "lot_size_min",
+   "fieldtype": "Int",
+   "label": "Lot Size Min",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "lot_size_max",
+   "fieldtype": "Int",
+   "label": "Lot Size Max",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "sample_size",
+   "fieldtype": "Int",
+   "label": "Sample Size",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "ac_aql_1_5",
+   "fieldtype": "Int",
+   "label": "Ac (AQL 1.5)",
+   "default": 2
+  },
+  {
+   "fieldname": "re_aql_1_5",
+   "fieldtype": "Int",
+   "label": "Re (AQL 1.5)",
+   "default": 3
+  },
+  {
+   "fieldname": "ac_aql_2_5",
+   "fieldtype": "Int",
+   "label": "Ac (AQL 2.5)",
+   "default": 5
+  },
+  {
+   "fieldname": "re_aql_2_5",
+   "fieldtype": "Int",
+   "label": "Re (AQL 2.5)",
+   "default": 6
+  }
+ ],
+ "autoname": "field:level_code",
+ "naming_rule": "By fieldname"
+}

@@ -1,0 +1,67 @@
+{
+ "doctype": "DocType",
+ "name": "Garment Packing Release",
+ "module": "Garment Finishing",
+ "custom": 0,
+ "is_submittable": 1,
+ "istable": 0,
+ "permissions": [
+  {
+   "role": "System Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "submit": 1,
+   "cancel": 1
+  }
+ ],
+ "fields": [
+  {
+   "fieldname": "naming_series",
+   "fieldtype": "Select",
+   "label": "Series",
+   "options": "GREL-.YYYY.-.#####",
+   "reqd": 1
+  },
+  {
+   "fieldname": "wash_order",
+   "fieldtype": "Link",
+   "label": "Wash Order",
+   "options": "Garment Wash Order",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "cleared_quantity",
+   "fieldtype": "Int",
+   "label": "Cleared Quantity",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "quality_inspector",
+   "fieldtype": "Data",
+   "label": "Quality Inspector",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "release_status",
+   "fieldtype": "Select",
+   "label": "Release Status",
+   "options": "Cleared for Packing\nRejected",
+   "default": "Cleared for Packing",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "amended_from",
+   "fieldtype": "Link",
+   "label": "Amended From",
+   "options": "Garment Packing Release",
+   "read_only": 1
+  }
+ ],
+ "autoname": "naming_series:",
+ "naming_rule": "By \"Naming Series\" field"
+}

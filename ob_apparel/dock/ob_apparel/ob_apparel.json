@@ -44,6 +44,62 @@
    "link_to": "Dyeing and Wet Processing",
    "link_type": "Sidebar",
    "title": "Dyeing & Wet Processing"
+  },
+  {
+   "added": 0,
+   "hidden": 0,
+   "icon": "shirt",
+   "link_to": "Style and PLM",
+   "link_type": "Sidebar",
+   "title": "Style & PLM"
+  },
+  {
+   "added": 0,
+   "hidden": 0,
+   "icon": "calculator",
+   "link_to": "Costing and Budgeting",
+   "link_type": "Sidebar",
+   "title": "Costing & Budgeting"
+  },
+  {
+   "added": 0,
+   "hidden": 0,
+   "icon": "scissors",
+   "link_to": "Cutting Room Execution",
+   "link_type": "Sidebar",
+   "title": "Cutting Room Execution"
+  },
+  {
+   "added": 0,
+   "hidden": 0,
+   "icon": "factory-soft",
+   "link_to": "Sewing Floor",
+   "link_type": "Sidebar",
+   "title": "Sewing Floor"
+  },
+  {
+   "added": 0,
+   "hidden": 0,
+   "icon": "shield-check",
+   "link_to": "Garment Quality and AQL",
+   "link_type": "Sidebar",
+   "title": "Garment Quality & AQL"
+  },
+  {
+   "added": 0,
+   "hidden": 0,
+   "icon": "droplet",
+   "link_to": "Garment Finishing",
+   "link_type": "Sidebar",
+   "title": "Garment Finishing"
+  },
+  {
+   "added": 0,
+   "hidden": 0,
+   "icon": "truck",
+   "link_to": "Packing and Export Logistics",
+   "link_type": "Sidebar",
+   "title": "Packing & Export Logistics"
   }
  ],
  "modified": "2026-11-11 06:15:00.000000",

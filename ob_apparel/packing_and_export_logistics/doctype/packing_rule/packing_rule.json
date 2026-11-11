@@ -1,0 +1,58 @@
+{
+ "doctype": "DocType",
+ "name": "Packing Rule",
+ "module": "Packing and Export Logistics",
+ "custom": 0,
+ "is_submittable": 0,
+ "istable": 0,
+ "permissions": [
+  {
+   "role": "System Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "submit": 0,
+   "cancel": 0
+  }
+ ],
+ "fields": [
+  {
+   "fieldname": "rule_code",
+   "fieldtype": "Data",
+   "label": "Rule Code",
+   "reqd": 1,
+   "unique": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "buyer",
+   "fieldtype": "Data",
+   "label": "Buyer",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "packing_mode",
+   "fieldtype": "Select",
+   "label": "Packing Mode",
+   "options": "Solid Size Solid Color\nRatio Prepack Assortment",
+   "default": "Ratio Prepack Assortment",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "ratio_details",
+   "fieldtype": "Data",
+   "label": "Ratio Breakdown",
+   "default": "S:1, M:2, L:2, XL:1"
+  },
+  {
+   "fieldname": "pieces_per_carton",
+   "fieldtype": "Int",
+   "label": "Pieces Per Carton",
+   "default": 24,
+   "in_list_view": 1
+  }
+ ],
+ "autoname": "field:rule_code",
+ "naming_rule": "By fieldname"
+}

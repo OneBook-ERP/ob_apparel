@@ -1,0 +1,106 @@
+{
+ "doctype": "DocType",
+ "name": "Carton Packing Entry",
+ "module": "Packing and Export Logistics",
+ "custom": 0,
+ "is_submittable": 1,
+ "istable": 0,
+ "permissions": [
+  {
+   "role": "System Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "submit": 1,
+   "cancel": 1
+  }
+ ],
+ "fields": [
+  {
+   "fieldname": "carton_barcode",
+   "fieldtype": "Data",
+   "label": "Carton Barcode (GS1-128)",
+   "reqd": 1,
+   "unique": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "carton_master",
+   "fieldtype": "Link",
+   "label": "Carton Master",
+   "options": "Carton Master",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "packing_rule",
+   "fieldtype": "Link",
+   "label": "Packing Rule",
+   "options": "Packing Rule",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "style",
+   "fieldtype": "Link",
+   "label": "Style",
+   "options": "Style Master",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "target_pieces",
+   "fieldtype": "Int",
+   "label": "Target Pieces",
+   "default": 24,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "scanned_pieces",
+   "fieldtype": "Int",
+   "label": "Scanned Pieces",
+   "default": 0,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "gross_weight_kg",
+   "fieldtype": "Float",
+   "label": "Gross Weight (kg)"
+  },
+  {
+   "fieldname": "net_weight_kg",
+   "fieldtype": "Float",
+   "label": "Net Weight (kg)"
+  },
+  {
+   "fieldname": "cbm",
+   "fieldtype": "Float",
+   "label": "Carton CBM",
+   "read_only": 1
+  },
+  {
+   "fieldname": "items",
+   "fieldtype": "Table",
+   "label": "Garment Items",
+   "options": "Carton Garment Item"
+  },
+  {
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "label": "Status",
+   "options": "Open\nClosed\nDispatched",
+   "default": "Open",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "amended_from",
+   "fieldtype": "Link",
+   "label": "Amended From",
+   "options": "Carton Packing Entry",
+   "read_only": 1
+  }
+ ],
+ "autoname": "field:carton_barcode",
+ "naming_rule": "By fieldname"
+}

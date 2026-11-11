@@ -1,0 +1,137 @@
+{
+ "app": "ob_apparel",
+ "charts": [],
+ "content": "[{\"id\": \"hd01\", \"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h4\\\"><b>Cutting Room Execution</b></span>\", \"col\": 12}}, {\"id\": \"sc01\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Cut Order\", \"col\": 3}}, {\"id\": \"sc02\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Cut Bundle\", \"col\": 3}}, {\"id\": \"sc03\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Lay Plan\", \"col\": 3}}, {\"id\": \"sc04\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Relaxation Log\", \"col\": 3}}, {\"id\": \"sp01\", \"type\": \"spacer\", \"data\": {\"col\": 12}}, {\"id\": \"cd01\", \"type\": \"card\", \"data\": {\"card_name\": \"Preparation & CAD\", \"col\": 6}}, {\"id\": \"cd02\", \"type\": \"card\", \"data\": {\"card_name\": \"Cut Execution & Output\", \"col\": 6}}]",
+ "creation": "2026-11-11 08:30:00.000000",
+ "custom_blocks": [],
+ "docstatus": 0,
+ "doctype": "Workspace",
+ "for_user": "",
+ "hide_custom": 0,
+ "icon": "scissors",
+ "idx": 0,
+ "is_hidden": 0,
+ "label": "Cutting Room Execution",
+ "links": [
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Preparation & CAD",
+   "link_count": 3,
+   "onboard": 0,
+   "type": "Card Break"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Fabric Relaxation Log",
+   "link_count": 0,
+   "link_to": "Fabric Relaxation Log",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Marker Planning",
+   "link_count": 0,
+   "link_to": "Marker Planning",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Lay Plan",
+   "link_count": 0,
+   "link_to": "Lay Plan",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Cut Execution & Output",
+   "link_count": 3,
+   "onboard": 0,
+   "type": "Card Break"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Cut Order",
+   "link_count": 0,
+   "link_to": "Cut Order",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Cut Bundle",
+   "link_count": 0,
+   "link_to": "Cut Bundle",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Cutting Room Wastage Entry",
+   "link_count": 0,
+   "link_to": "Cutting Room Wastage Entry",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  }
+ ],
+ "modified": "2026-11-11 08:30:00.000000",
+ "modified_by": "Administrator",
+ "module": "Cutting Room Execution",
+ "name": "Cutting Room Execution",
+ "owner": "Administrator",
+ "parent_page": "",
+ "public": 1,
+ "roles": [
+  {
+   "role": "System Manager"
+  }
+ ],
+ "sequence_id": 2.0,
+ "shortcuts": [
+  {
+   "label": "Cut Order",
+   "link_to": "Cut Order",
+   "type": "DocType",
+   "color": "Blue",
+   "doc_view": "List"
+  },
+  {
+   "label": "Cut Bundle",
+   "link_to": "Cut Bundle",
+   "type": "DocType",
+   "color": "Green",
+   "doc_view": "List"
+  },
+  {
+   "label": "Lay Plan",
+   "link_to": "Lay Plan",
+   "type": "DocType",
+   "color": "Purple",
+   "doc_view": "List"
+  },
+  {
+   "label": "Relaxation Log",
+   "link_to": "Fabric Relaxation Log",
+   "type": "DocType",
+   "color": "Orange",
+   "doc_view": "List"
+  }
+ ],
+ "title": "Cutting Room Execution"
+}

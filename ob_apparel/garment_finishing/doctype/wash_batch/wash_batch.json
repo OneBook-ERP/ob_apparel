@@ -1,0 +1,80 @@
+{
+ "doctype": "DocType",
+ "name": "Wash Batch",
+ "module": "Garment Finishing",
+ "custom": 0,
+ "is_submittable": 1,
+ "istable": 0,
+ "permissions": [
+  {
+   "role": "System Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "submit": 1,
+   "cancel": 1
+  }
+ ],
+ "fields": [
+  {
+   "fieldname": "naming_series",
+   "fieldtype": "Select",
+   "label": "Series",
+   "options": "WBAT-.YYYY.-.#####",
+   "reqd": 1
+  },
+  {
+   "fieldname": "wash_order",
+   "fieldtype": "Link",
+   "label": "Wash Order",
+   "options": "Garment Wash Order",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "tumbler_id",
+   "fieldtype": "Data",
+   "label": "Tumbler ID",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "piece_count",
+   "fieldtype": "Int",
+   "label": "Piece Count",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "net_weight_kg",
+   "fieldtype": "Float",
+   "label": "Net Weight (kg)",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "cycle_minutes",
+   "fieldtype": "Int",
+   "label": "Cycle Minutes",
+   "default": 45
+  },
+  {
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "label": "Status",
+   "options": "In Cycle\nDischarged\nHydroextracted\nTumble Dried",
+   "default": "In Cycle",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "amended_from",
+   "fieldtype": "Link",
+   "label": "Amended From",
+   "options": "Wash Batch",
+   "read_only": 1
+  }
+ ],
+ "autoname": "naming_series:",
+ "naming_rule": "By \"Naming Series\" field"
+}

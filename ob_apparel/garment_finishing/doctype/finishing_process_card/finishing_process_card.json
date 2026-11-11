@@ -1,0 +1,78 @@
+{
+ "doctype": "DocType",
+ "name": "Finishing Process Card",
+ "module": "Garment Finishing",
+ "custom": 0,
+ "is_submittable": 1,
+ "istable": 0,
+ "permissions": [
+  {
+   "role": "System Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "submit": 1,
+   "cancel": 1
+  }
+ ],
+ "fields": [
+  {
+   "fieldname": "naming_series",
+   "fieldtype": "Select",
+   "label": "Series",
+   "options": "FPC-.YYYY.-.#####",
+   "reqd": 1
+  },
+  {
+   "fieldname": "style",
+   "fieldtype": "Link",
+   "label": "Style",
+   "options": "Style Master",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "batch_qty",
+   "fieldtype": "Int",
+   "label": "Batch Quantity",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "thread_trimming_passed",
+   "fieldtype": "Check",
+   "label": "Thread Trimming Passed",
+   "default": 1
+  },
+  {
+   "fieldname": "tunnel_pressing_passed",
+   "fieldtype": "Check",
+   "label": "Tunnel Pressing Passed",
+   "default": 1
+  },
+  {
+   "fieldname": "hangtag_attached",
+   "fieldtype": "Check",
+   "label": "Hangtag & Care Label Attached",
+   "default": 1
+  },
+  {
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "label": "Status",
+   "options": "In Progress\nCompleted",
+   "default": "In Progress",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "amended_from",
+   "fieldtype": "Link",
+   "label": "Amended From",
+   "options": "Finishing Process Card",
+   "read_only": 1
+  }
+ ],
+ "autoname": "naming_series:",
+ "naming_rule": "By \"Naming Series\" field"
+}

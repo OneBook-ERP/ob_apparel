@@ -1,0 +1,106 @@
+{
+ "doctype": "DocType",
+ "name": "Commercial Export Invoice",
+ "module": "Packing and Export Logistics",
+ "custom": 0,
+ "is_submittable": 1,
+ "istable": 0,
+ "permissions": [
+  {
+   "role": "System Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "submit": 1,
+   "cancel": 1
+  }
+ ],
+ "fields": [
+  {
+   "fieldname": "naming_series",
+   "fieldtype": "Select",
+   "label": "Series",
+   "options": "CINV-.YYYY.-.#####",
+   "reqd": 1
+  },
+  {
+   "fieldname": "packing_list",
+   "fieldtype": "Link",
+   "label": "Packing List",
+   "options": "Export Packing List",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "invoice_no",
+   "fieldtype": "Data",
+   "label": "Invoice No",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "buyer",
+   "fieldtype": "Data",
+   "label": "Buyer",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "incoterms",
+   "fieldtype": "Select",
+   "label": "Incoterms",
+   "options": "FOB (Free On Board)\nCIF (Cost, Insurance & Freight)\nCFR (Cost & Freight)\nEXW (Ex Works)",
+   "default": "FOB (Free On Board)",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "total_pieces",
+   "fieldtype": "Int",
+   "label": "Total Pieces",
+   "reqd": 1
+  },
+  {
+   "fieldname": "unit_price_usd",
+   "fieldtype": "Float",
+   "label": "Unit Price (USD)",
+   "reqd": 1
+  },
+  {
+   "fieldname": "total_fob_usd",
+   "fieldtype": "Currency",
+   "label": "Total FOB Value (USD)",
+   "read_only": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "export_incentive_rate",
+   "fieldtype": "Float",
+   "label": "Incentive Rate (% RoDTEP)",
+   "default": 3.5
+  },
+  {
+   "fieldname": "export_incentive_usd",
+   "fieldtype": "Currency",
+   "label": "Export Incentive (USD)",
+   "read_only": 1
+  },
+  {
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "label": "Status",
+   "options": "Draft\nSubmitted\nPaid",
+   "default": "Draft",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "amended_from",
+   "fieldtype": "Link",
+   "label": "Amended From",
+   "options": "Commercial Export Invoice",
+   "read_only": 1
+  }
+ ],
+ "autoname": "naming_series:",
+ "naming_rule": "By \"Naming Series\" field"
+}

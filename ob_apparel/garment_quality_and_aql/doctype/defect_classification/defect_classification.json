@@ -1,0 +1,54 @@
+{
+ "doctype": "DocType",
+ "name": "Defect Classification",
+ "module": "Garment Quality and AQL",
+ "custom": 0,
+ "is_submittable": 0,
+ "istable": 0,
+ "permissions": [
+  {
+   "role": "System Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "submit": 0,
+   "cancel": 0
+  }
+ ],
+ "fields": [
+  {
+   "fieldname": "defect_code",
+   "fieldtype": "Data",
+   "label": "Defect Code",
+   "reqd": 1,
+   "unique": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "defect_name",
+   "fieldtype": "Data",
+   "label": "Defect Name",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "defect_category",
+   "fieldtype": "Select",
+   "label": "Defect Category",
+   "options": "Stitching Defect\nMeasurement Out of Spec\nFabric & Shade Defect\nTrims & Accessories\nCleanliness & Stain",
+   "default": "Stitching Defect",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "severity",
+   "fieldtype": "Select",
+   "label": "Severity",
+   "options": "Critical\nMajor\nMinor",
+   "default": "Major",
+   "in_list_view": 1
+  }
+ ],
+ "autoname": "field:defect_code",
+ "naming_rule": "By fieldname"
+}

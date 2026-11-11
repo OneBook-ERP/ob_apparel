@@ -12,6 +12,13 @@ test.describe('Workspace Content & Deep Navigation Tests', () => {
     { title: 'Fabric & Roll Control', name: 'Fabric and Roll Control' },
     { title: 'Fabric Quality & Inspection', name: 'Fabric Quality & Inspection' },
     { title: 'Dyeing & Wet Processing', name: 'Dyeing and Wet Processing' },
+    { title: 'Style & PLM', name: 'Style and PLM' },
+    { title: 'Costing & Budgeting', name: 'Costing and Budgeting' },
+    { title: 'Cutting Room Execution', name: 'Cutting Room Execution' },
+    { title: 'Sewing Floor', name: 'Sewing Floor' },
+    { title: 'Garment Quality & AQL', name: 'Garment Quality and AQL' },
+    { title: 'Garment Finishing', name: 'Garment Finishing' },
+    { title: 'Packing & Export Logistics', name: 'Packing and Export Logistics' },
   ];
 
   for (const ws of workspaces) {

@@ -488,3 +488,4 @@ class TestPhase3GarmentsCutting(FrappeTestCase):
 				"target_smv": 15.0
 			}).insert(ignore_permissions=True)
 		return frappe.get_doc("Style Master", code)
+

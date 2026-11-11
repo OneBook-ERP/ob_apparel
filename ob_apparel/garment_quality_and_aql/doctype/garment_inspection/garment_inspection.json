@@ -1,0 +1,87 @@
+{
+ "doctype": "DocType",
+ "name": "Garment Inspection",
+ "module": "Garment Quality and AQL",
+ "custom": 0,
+ "is_submittable": 0,
+ "istable": 0,
+ "permissions": [
+  {
+   "role": "System Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "submit": 0,
+   "cancel": 0
+  }
+ ],
+ "fields": [
+  {
+   "fieldname": "naming_series",
+   "fieldtype": "Select",
+   "label": "Series",
+   "options": "GINSP-.YYYY.-.#####",
+   "reqd": 1
+  },
+  {
+   "fieldname": "inspection_type",
+   "fieldtype": "Select",
+   "label": "Inspection Type",
+   "options": "Inline Inspection\nEndline Inspection",
+   "default": "Endline Inspection",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "sewing_line",
+   "fieldtype": "Link",
+   "label": "Sewing Line",
+   "options": "Sewing Line",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "style",
+   "fieldtype": "Link",
+   "label": "Style",
+   "options": "Style Master",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "bundle_barcode",
+   "fieldtype": "Link",
+   "label": "Bundle Barcode",
+   "options": "Cut Bundle"
+  },
+  {
+   "fieldname": "inspected_qty",
+   "fieldtype": "Int",
+   "label": "Inspected Qty",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "defective_qty",
+   "fieldtype": "Int",
+   "label": "Defective Qty",
+   "default": 0,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "defect_code",
+   "fieldtype": "Link",
+   "label": "Defect Code",
+   "options": "Defect Classification"
+  },
+  {
+   "fieldname": "pass_rate_pct",
+   "fieldtype": "Float",
+   "label": "Pass Rate (%)",
+   "read_only": 1,
+   "in_list_view": 1
+  }
+ ],
+ "autoname": "naming_series:",
+ "naming_rule": "By \"Naming Series\" field"
+}

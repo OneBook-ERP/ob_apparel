@@ -1,0 +1,88 @@
+{
+ "doctype": "DocType",
+ "name": "CAPA",
+ "module": "Garment Quality and AQL",
+ "custom": 0,
+ "is_submittable": 1,
+ "istable": 0,
+ "permissions": [
+  {
+   "role": "System Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "submit": 1,
+   "cancel": 1
+  }
+ ],
+ "fields": [
+  {
+   "fieldname": "naming_series",
+   "fieldtype": "Select",
+   "label": "Series",
+   "options": "CAPA-.YYYY.-.#####",
+   "reqd": 1
+  },
+  {
+   "fieldname": "source_audit",
+   "fieldtype": "Data",
+   "label": "Source Audit",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "department",
+   "fieldtype": "Select",
+   "label": "Department",
+   "options": "Sewing Floor\nCutting Room\nFinishing\nFabric Quality",
+   "default": "Sewing Floor",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "problem_statement",
+   "fieldtype": "Small Text",
+   "label": "Problem Statement",
+   "reqd": 1
+  },
+  {
+   "fieldname": "root_cause_analysis",
+   "fieldtype": "Small Text",
+   "label": "Root Cause Analysis (5-Why)",
+   "reqd": 1
+  },
+  {
+   "fieldname": "corrective_action",
+   "fieldtype": "Small Text",
+   "label": "Corrective Action",
+   "reqd": 1
+  },
+  {
+   "fieldname": "preventive_action",
+   "fieldtype": "Small Text",
+   "label": "Preventive Action",
+   "reqd": 1
+  },
+  {
+   "fieldname": "target_resolution_date",
+   "fieldtype": "Date",
+   "label": "Target Resolution Date"
+  },
+  {
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "label": "Status",
+   "options": "Open\nIn Progress\nImplemented\nClosed",
+   "default": "Open",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "amended_from",
+   "fieldtype": "Link",
+   "label": "Amended From",
+   "options": "CAPA",
+   "read_only": 1
+  }
+ ],
+ "autoname": "naming_series:",
+ "naming_rule": "By \"Naming Series\" field"
+}

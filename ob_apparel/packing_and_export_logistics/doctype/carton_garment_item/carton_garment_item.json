@@ -1,0 +1,36 @@
+{
+ "doctype": "DocType",
+ "name": "Carton Garment Item",
+ "module": "Packing and Export Logistics",
+ "custom": 0,
+ "is_submittable": 0,
+ "istable": 1,
+ "permissions": [],
+ "fields": [
+  {
+   "fieldname": "garment_barcode",
+   "fieldtype": "Data",
+   "label": "Garment Barcode",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "size",
+   "fieldtype": "Data",
+   "label": "Size",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "colorway",
+   "fieldtype": "Data",
+   "label": "Colorway",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "scan_timestamp",
+   "fieldtype": "Datetime",
+   "label": "Scan Time"
+  }
+ ]
+}

@@ -1,0 +1,72 @@
+{
+ "doctype": "DocType",
+ "name": "Inspection Hold",
+ "module": "Garment Quality and AQL",
+ "custom": 0,
+ "is_submittable": 1,
+ "istable": 0,
+ "permissions": [
+  {
+   "role": "System Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "submit": 1,
+   "cancel": 1
+  }
+ ],
+ "fields": [
+  {
+   "fieldname": "naming_series",
+   "fieldtype": "Select",
+   "label": "Series",
+   "options": "HOLD-.YYYY.-.#####",
+   "reqd": 1
+  },
+  {
+   "fieldname": "held_entity_type",
+   "fieldtype": "Select",
+   "label": "Held Entity Type",
+   "options": "Style\nCut Order\nBundle\nShipment Lot",
+   "default": "Cut Order",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "entity_id",
+   "fieldtype": "Data",
+   "label": "Entity ID",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "hold_reason",
+   "fieldtype": "Small Text",
+   "label": "Hold Reason",
+   "reqd": 1
+  },
+  {
+   "fieldname": "authorized_by",
+   "fieldtype": "Data",
+   "label": "Authorized By",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "lock_state",
+   "fieldtype": "Select",
+   "label": "Lock State",
+   "options": "Locked\nReleased",
+   "default": "Locked",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "amended_from",
+   "fieldtype": "Link",
+   "label": "Amended From",
+   "options": "Inspection Hold",
+   "read_only": 1
+  }
+ ],
+ "autoname": "naming_series:",
+ "naming_rule": "By \"Naming Series\" field"
+}

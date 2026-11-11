@@ -157,4 +157,103 @@ test.describe('Phase 3 Garments & Cutting Execution Desk UI Tests', () => {
         const docName = await page.evaluate(() => cur_frm.doc.name);
         expect(docName).toBe(markerCode);
     });
+
+    test('TM10: Create Sewing Line via Desk Form', async ({ page }) => {
+        const rnd = Date.now().toString().slice(-4);
+        const lineCode = `LINE-DESK-${rnd}`;
+
+        await page.evaluate(() => frappe.set_route('Form', 'Sewing Line', 'new'));
+        await page.waitForFunction(() => window.cur_frm && cur_frm.doctype === 'Sewing Line');
+
+        await page.evaluate(({ code }) => {
+            cur_frm.set_value('line_code', code);
+            cur_frm.set_value('line_name', `Desk Modular Line ${code}`);
+            cur_frm.set_value('workstation_count', 32);
+            cur_frm.set_value('supervisor', 'Gopal Krishnan');
+            cur_frm.set_value('standard_daily_capacity', 1200);
+        }, { code: lineCode });
+
+        const saveButton = page.locator('.page-actions button:has-text("Save")');
+        await saveButton.click();
+        await page.waitForFunction(() => cur_frm && !cur_frm.is_dirty(), { timeout: 10000 });
+
+        const docName = await page.evaluate(() => cur_frm.doc.name);
+        expect(docName).toBe(lineCode);
+    });
+
+    test('TM11: AQL Inspection Audit Desk Form evaluates Gate G7', async ({ page }) => {
+        const rnd = Date.now().toString().slice(-4);
+        const styleCode = `STY-AQL-${rnd}`;
+
+        // Ensure style exists
+        await page.evaluate(async (code) => {
+            if (!await frappe.db.exists('Size Scale', 'SCALE-DESK-ALPHA')) {
+                await frappe.db.insert({
+                    doctype: 'Size Scale',
+                    scale_code: 'SCALE-DESK-ALPHA',
+                    scale_name: 'Desk Standard Alpha',
+                    scale_type: 'Alpha',
+                    sizes: 'S\nM\nL\nXL'
+                });
+            }
+            if (!await frappe.db.exists('Style Master', code)) {
+                await frappe.db.insert({
+                    doctype: 'Style Master',
+                    style_code: code,
+                    style_name: `AQL Style ${code}`,
+                    buyer: 'Target Brands',
+                    size_scale: 'SCALE-DESK-ALPHA'
+                });
+            }
+        }, styleCode);
+
+        await page.evaluate(() => frappe.set_route('Form', 'AQL Inspection Audit', 'new'));
+        await page.waitForFunction(() => window.cur_frm && cur_frm.doctype === 'AQL Inspection Audit');
+
+        await page.evaluate((code) => {
+            cur_frm.set_value('naming_series', 'AQL-.YYYY.-.#####');
+            cur_frm.set_value('audit_date', frappe.datetime.nowdate());
+            cur_frm.set_value('style', code);
+            cur_frm.set_value('buyer_po', 'PO-DESK-AQL');
+            cur_frm.set_value('lot_quantity', 1200);
+            cur_frm.set_value('sample_size', 80);
+            cur_frm.set_value('critical_defects', 0);
+            cur_frm.set_value('major_defects', 2);
+            cur_frm.set_value('allowed_major_defects', 3);
+        }, styleCode);
+
+        const saveButton = page.locator('.page-actions button:has-text("Save")');
+        await saveButton.click();
+        await page.waitForFunction(() => cur_frm && !cur_frm.is_dirty(), { timeout: 10000 });
+
+        const decision = await page.evaluate(() => cur_frm.doc.aql_decision);
+        const gateG7 = await page.evaluate(() => cur_frm.doc.gate_g7_status);
+
+        expect(decision).toBe('Pass');
+        expect(gateG7).toBe('Gate G7 Cleared');
+    });
+
+    test('TM13: Carton Master Desk Form calculates CBM reactively', async ({ page }) => {
+        const rnd = Date.now().toString().slice(-4);
+        const ctnCode = `CTN-DESK-${rnd}`;
+
+        await page.evaluate(() => frappe.set_route('Form', 'Carton Master', 'new'));
+        await page.waitForFunction(() => window.cur_frm && cur_frm.doctype === 'Carton Master');
+
+        await page.evaluate(({ code }) => {
+            cur_frm.set_value('carton_code', code);
+            cur_frm.set_value('length_cm', 50.0);
+            cur_frm.set_value('width_cm', 40.0);
+            cur_frm.set_value('height_cm', 30.0);
+            cur_frm.set_value('tare_weight_kg', 1.10);
+        }, { code: ctnCode });
+
+        const saveButton = page.locator('.page-actions button:has-text("Save")');
+        await saveButton.click();
+        await page.waitForFunction(() => cur_frm && !cur_frm.is_dirty(), { timeout: 10000 });
+
+        const cbm = await page.evaluate(() => cur_frm.doc.cbm);
+        // (50 * 40 * 30) / 1,000,000 = 60,000 / 1,000,000 = 0.0600
+        expect(Number(cbm)).toBeCloseTo(0.0600, 3);
+    });
 });

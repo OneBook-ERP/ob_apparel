@@ -1,0 +1,127 @@
+{
+ "doctype": "DocType",
+ "name": "AQL Inspection Audit",
+ "module": "Garment Quality and AQL",
+ "custom": 0,
+ "is_submittable": 1,
+ "istable": 0,
+ "permissions": [
+  {
+   "role": "System Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "submit": 1,
+   "cancel": 1
+  }
+ ],
+ "fields": [
+  {
+   "fieldname": "naming_series",
+   "fieldtype": "Select",
+   "label": "Series",
+   "options": "AQL-.YYYY.-.#####",
+   "reqd": 1
+  },
+  {
+   "fieldname": "audit_date",
+   "fieldtype": "Date",
+   "label": "Audit Date",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "style",
+   "fieldtype": "Link",
+   "label": "Style",
+   "options": "Style Master",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "buyer_po",
+   "fieldtype": "Data",
+   "label": "Buyer PO / Order",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "lot_quantity",
+   "fieldtype": "Int",
+   "label": "Lot Quantity",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "inspection_level",
+   "fieldtype": "Select",
+   "label": "Inspection Level",
+   "options": "General Level I\nGeneral Level II\nGeneral Level III",
+   "default": "General Level II"
+  },
+  {
+   "fieldname": "sample_size",
+   "fieldtype": "Int",
+   "label": "Sample Size",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "critical_defects",
+   "fieldtype": "Int",
+   "label": "Critical Defects",
+   "default": 0,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "major_defects",
+   "fieldtype": "Int",
+   "label": "Major Defects",
+   "default": 0,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "minor_defects",
+   "fieldtype": "Int",
+   "label": "Minor Defects",
+   "default": 0
+  },
+  {
+   "fieldname": "allowed_major_defects",
+   "fieldtype": "Int",
+   "label": "Allowed Major (Ac)",
+   "default": 5
+  },
+  {
+   "fieldname": "aql_decision",
+   "fieldtype": "Select",
+   "label": "AQL Decision",
+   "options": "Pass\nFail",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "gate_g7_status",
+   "fieldtype": "Select",
+   "label": "Gate G7 Status",
+   "options": "Gate G7 Cleared\nGate G7 Rejected",
+   "read_only": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "auto_created_capa",
+   "fieldtype": "Link",
+   "label": "Auto-Created CAPA",
+   "options": "CAPA",
+   "read_only": 1
+  },
+  {
+   "fieldname": "amended_from",
+   "fieldtype": "Link",
+   "label": "Amended From",
+   "options": "AQL Inspection Audit",
+   "read_only": 1
+  }
+ ],
+ "autoname": "naming_series:",
+ "naming_rule": "By \"Naming Series\" field"
+}
