@@ -50,6 +50,12 @@
    "in_list_view": 1
   },
   {
+   "fieldname": "production_handover",
+   "fieldtype": "Link",
+   "options": "Production Handover",
+   "label": "Production Handover"
+  },
+  {
    "fieldname": "sample_approval_pp",
    "fieldtype": "Link",
    "options": "Sample Approval",

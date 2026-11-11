@@ -37,37 +37,38 @@ test.describe('Desk UI - Textile Sidebar & Workspaces', () => {
       expect(sidebars, `Sidebar missing for module: ${mod}`).toContain(mod);
     }
 
-    // Verify Style and PLM has concise non-truncating section breaks
+    // Verify Style and PLM uses Option A (Clean Flat Single Tabs in chronological workflow order)
     const styleItems = await page.evaluate(() => {
       const sb = frappe.boot.module_sidebars['Style and PLM'];
       return sb ? sb.items.map(i => ({ label: i.label, type: i.type, child: i.child, indent: i.indent })) : [];
     });
 
     const styleLabels = styleItems.map(i => i.label);
-    expect(styleLabels).toContain('Styles & Specs');
-    expect(styleLabels).toContain('Sampling & G3');
+    expect(styleLabels).toContain('Customer Inquiry');
+    expect(styleLabels).toContain('Style Master');
+    expect(styleLabels).toContain('Tech Pack');
+    expect(styleLabels).toContain('Size Scale');
+    expect(styleLabels).toContain('Colorway');
+    expect(styleLabels).toContain('Sample Request');
+    expect(styleLabels).toContain('Sample Approval');
+    expect(styleLabels).toContain('Production Handover');
 
-    // Verify child items have child=1
-    const styleMaster = styleItems.find(i => i.label === 'Style Master');
-    expect(styleMaster).toBeDefined();
-    expect(styleMaster.child).toBe(1);
+    // In Option A, zero Section Breaks -> pure direct 1-click links
+    expect(styleItems.filter(i => i.type === 'Section Break').length).toBe(0);
 
-    const sectionBreak = styleItems.find(i => i.label === 'Styles & Specs');
-    expect(sectionBreak.type).toBe('Section Break');
-    expect(sectionBreak.indent).toBe(1);
-
-    // Verify Costing & Budgeting uses direct flat tabs (No section break overhead for 2 items)
-    const costingItems = await page.evaluate(() => {
-      const sb = frappe.boot.module_sidebars['Costing and Budgeting'];
+    // Verify Fibre Spinning uses concise non-truncating section break headers
+    const fibreItems = await page.evaluate(() => {
+      const sb = frappe.boot.module_sidebars['Fibre Spinning and Yarn'];
       return sb ? sb.items.map(i => ({ label: i.label, type: i.type })) : [];
     });
-    const costingLabels = costingItems.map(i => i.label);
-    expect(costingLabels).toContain('Pre Costing Sheet');
-    expect(costingLabels).toContain('Order Budget');
-    expect(costingItems.filter(i => i.type === 'Section Break').length).toBe(0);
+    const fibreLabels = fibreItems.map(i => i.label);
+    expect(fibreLabels).toContain('Bale Intake');
+    expect(fibreLabels).toContain('Blending');
+    expect(fibreLabels).toContain('Spinning');
+    expect(fibreLabels).toContain('Yarn QA (G1)');
   });
 
-  test('Style and PLM sidebar renders grouped sections and items in Desk DOM', async ({ page }) => {
+  test('Style and PLM sidebar renders clean single flat tabs in Desk DOM', async ({ page }) => {
     await page.goto('/desk');
     await page.waitForFunction(() => window.frappe && frappe.boot);
 
@@ -76,18 +77,41 @@ test.describe('Desk UI - Textile Sidebar & Workspaces', () => {
     await page.waitForFunction(() => frappe.get_route() && frappe.get_route()[1] === 'Style and PLM');
     await page.waitForTimeout(1000);
 
-    // Verify sidebar contains section breaks and child items
+    // Verify sidebar contains flat items
     const sidebar = page.locator('.body-sidebar');
     await expect(sidebar).toBeVisible();
 
-    const catalogText = await page.locator('.body-sidebar').innerText();
-    expect(catalogText).toContain('Styles & Specs');
-    expect(catalogText).toContain('Sampling & G3');
-    expect(catalogText).toContain('Style Master');
-    expect(catalogText).toContain('Tech Pack');
+    const sidebarText = await page.locator('.body-sidebar').innerText();
+    expect(sidebarText).toContain('Customer Inquiry');
+    expect(sidebarText).toContain('Style Master');
+    expect(sidebarText).toContain('Tech Pack');
+    expect(sidebarText).toContain('Size Scale');
+    expect(sidebarText).toContain('Colorway');
+    expect(sidebarText).toContain('Sample Request');
+    expect(sidebarText).toContain('Sample Approval');
+    expect(sidebarText).toContain('Production Handover');
 
-    // Take screenshot of rich sidebar
-    await page.screenshot({ path: '/home/pavithran/.gemini/antigravity/brain/4bb84e55-aef8-4d1c-b72c-98ce5408a623/sidebar_style_and_plm_user_friendly.png', fullPage: true });
+    // Take screenshot of clean Option A flat sidebar
+    await page.screenshot({ path: '/home/pavithran/.gemini/antigravity/brain/4bb84e55-aef8-4d1c-b72c-98ce5408a623/sidebar_style_and_plm_option_a_clean.png', fullPage: true });
+  });
+
+  test('Fibre Spinning renders non-truncating concise headers in Desk DOM', async ({ page }) => {
+    await page.goto('/desk');
+    await page.waitForFunction(() => window.frappe && frappe.boot);
+
+    // Navigate to Fibre Spinning workspace
+    await page.evaluate(() => frappe.set_route('Workspaces', 'Fibre Spinning and Yarn'));
+    await page.waitForFunction(() => frappe.get_route() && frappe.get_route()[1] === 'Fibre Spinning and Yarn');
+    await page.waitForTimeout(1000);
+
+    const sidebarText = await page.locator('.body-sidebar').innerText();
+    expect(sidebarText).toContain('Bale Intake');
+    expect(sidebarText).toContain('Blending');
+    expect(sidebarText).toContain('Spinning');
+    expect(sidebarText).toContain('Yarn QA (G1)');
+
+    // Take screenshot of clean Fibre Spinning sidebar
+    await page.screenshot({ path: '/home/pavithran/.gemini/antigravity/brain/4bb84e55-aef8-4d1c-b72c-98ce5408a623/sidebar_fibre_spinning_no_truncation.png', fullPage: true });
   });
 
   test('Costing and Budgeting renders clean direct flat tabs in Desk DOM', async ({ page }) => {

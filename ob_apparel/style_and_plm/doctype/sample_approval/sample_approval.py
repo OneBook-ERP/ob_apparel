@@ -21,6 +21,12 @@ class SampleApproval(Document):
 				row.result = "Fail"
 				has_measurement_failure = True
 
+		# Revision requirement flag
+		if self.fit_decision == "Rejected - Resubmit":
+			self.revised_sample_required = 1
+		else:
+			self.revised_sample_required = 0
+
 		# Gate G3 Evaluation
 		if self.sample_type == "Pre-Production (PP) Sample":
 			if self.fit_decision == "Approved":
@@ -36,4 +42,5 @@ class SampleApproval(Document):
 
 	def on_submit(self):
 		if self.sample_request and frappe.db.exists("Sample Request", self.sample_request):
-			frappe.db.set_value("Sample Request", self.sample_request, "status", "Evaluated")
+			new_status = "Revision Required" if self.fit_decision == "Rejected - Resubmit" else "Evaluated"
+			frappe.db.set_value("Sample Request", self.sample_request, "status", new_status)

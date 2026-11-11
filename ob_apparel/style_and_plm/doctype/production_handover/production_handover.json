@@ -1,0 +1,118 @@
+{
+ "doctype": "DocType",
+ "name": "Production Handover",
+ "module": "Style and PLM",
+ "custom": 0,
+ "is_submittable": 1,
+ "istable": 0,
+ "autoname": "naming_series:",
+ "naming_rule": "By \"Naming Series\" field",
+ "permissions": [
+  {
+   "role": "System Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "submit": 1,
+   "cancel": 1
+  }
+ ],
+ "fields": [
+  {
+   "fieldname": "naming_series",
+   "fieldtype": "Select",
+   "options": "PHO-.YYYY.-.#####",
+   "label": "Series",
+   "reqd": 1
+  },
+  {
+   "fieldname": "style",
+   "fieldtype": "Link",
+   "options": "Style Master",
+   "label": "Style Master",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "customer_inquiry",
+   "fieldtype": "Link",
+   "options": "Customer Inquiry",
+   "label": "Source Customer Inquiry",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "approved_tech_pack",
+   "fieldtype": "Link",
+   "options": "Tech Pack",
+   "label": "Approved Tech Pack",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "approved_sample",
+   "fieldtype": "Link",
+   "options": "Sample Approval",
+   "label": "Approved Sample (Gate G3)",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "buyer_po",
+   "fieldtype": "Data",
+   "label": "Buyer PO Number",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "sales_order",
+   "fieldtype": "Data",
+   "label": "ERPNext Sales Order Reference"
+  },
+  {
+   "fieldname": "order_quantity",
+   "fieldtype": "Int",
+   "label": "Bulk Order Quantity (pcs)",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "delivery_date",
+   "fieldtype": "Date",
+   "label": "Delivery Date",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "stitch_spi",
+   "fieldtype": "Int",
+   "label": "Stitch Density (SPI)",
+   "read_only": 1
+  },
+  {
+   "fieldname": "seam_type",
+   "fieldtype": "Data",
+   "label": "Seam Type / Construction",
+   "read_only": 1
+  },
+  {
+   "fieldname": "fabric_details",
+   "fieldtype": "Small Text",
+   "label": "Fabric & Trims Specification Summary"
+  },
+  {
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "options": "Draft\nApproved for Bulk Production\nHanded Over to Factory",
+   "label": "Status",
+   "default": "Draft",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "amended_from",
+   "fieldtype": "Link",
+   "options": "Production Handover",
+   "label": "Amended From",
+   "read_only": 1
+  }
+ ]
+}

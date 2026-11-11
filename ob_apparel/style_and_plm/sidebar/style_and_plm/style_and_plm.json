@@ -27,19 +27,20 @@
    "child": 0,
    "collapsible": 1,
    "hidden": 0,
-   "indent": 1,
+   "indent": 0,
    "is_default_module": 0,
    "keep_closed": 0,
-   "label": "Styles & Specs",
+   "label": "Customer Inquiry",
    "link_type": "DocType",
    "open_in_new_tab": 0,
    "show_arrow": 0,
-   "type": "Section Break",
-   "icon": "shirt"
+   "type": "Link",
+   "link_to": "Customer Inquiry",
+   "icon": "inbox"
   },
   {
    "added": 0,
-   "child": 1,
+   "child": 0,
    "collapsible": 1,
    "hidden": 0,
    "indent": 0,
@@ -50,11 +51,12 @@
    "open_in_new_tab": 0,
    "show_arrow": 0,
    "type": "Link",
-   "link_to": "Style Master"
+   "link_to": "Style Master",
+   "icon": "shirt"
   },
   {
    "added": 0,
-   "child": 1,
+   "child": 0,
    "collapsible": 1,
    "hidden": 0,
    "indent": 0,
@@ -65,11 +67,12 @@
    "open_in_new_tab": 0,
    "show_arrow": 0,
    "type": "Link",
-   "link_to": "Tech Pack"
+   "link_to": "Tech Pack",
+   "icon": "file-text"
   },
   {
    "added": 0,
-   "child": 1,
+   "child": 0,
    "collapsible": 1,
    "hidden": 0,
    "indent": 0,
@@ -80,11 +83,12 @@
    "open_in_new_tab": 0,
    "show_arrow": 0,
    "type": "Link",
-   "link_to": "Size Scale"
+   "link_to": "Size Scale",
+   "icon": "maximize-2"
   },
   {
    "added": 0,
-   "child": 1,
+   "child": 0,
    "collapsible": 1,
    "hidden": 0,
    "indent": 0,
@@ -95,26 +99,12 @@
    "open_in_new_tab": 0,
    "show_arrow": 0,
    "type": "Link",
-   "link_to": "Colorway"
+   "link_to": "Colorway",
+   "icon": "palette"
   },
   {
    "added": 0,
    "child": 0,
-   "collapsible": 1,
-   "hidden": 0,
-   "indent": 1,
-   "is_default_module": 0,
-   "keep_closed": 0,
-   "label": "Sampling & G3",
-   "link_type": "DocType",
-   "open_in_new_tab": 0,
-   "show_arrow": 0,
-   "type": "Section Break",
-   "icon": "check-circle"
-  },
-  {
-   "added": 0,
-   "child": 1,
    "collapsible": 1,
    "hidden": 0,
    "indent": 0,
@@ -125,11 +115,12 @@
    "open_in_new_tab": 0,
    "show_arrow": 0,
    "type": "Link",
-   "link_to": "Sample Request"
+   "link_to": "Sample Request",
+   "icon": "send"
   },
   {
    "added": 0,
-   "child": 1,
+   "child": 0,
    "collapsible": 1,
    "hidden": 0,
    "indent": 0,
@@ -140,7 +131,24 @@
    "open_in_new_tab": 0,
    "show_arrow": 0,
    "type": "Link",
-   "link_to": "Sample Approval"
+   "link_to": "Sample Approval",
+   "icon": "check-circle"
+  },
+  {
+   "added": 0,
+   "child": 0,
+   "collapsible": 1,
+   "hidden": 0,
+   "indent": 0,
+   "is_default_module": 0,
+   "keep_closed": 0,
+   "label": "Production Handover",
+   "link_type": "DocType",
+   "open_in_new_tab": 0,
+   "show_arrow": 0,
+   "type": "Link",
+   "link_to": "Production Handover",
+   "icon": "check-square"
   }
  ],
  "modified": "2026-11-11 10:35:00.000000",

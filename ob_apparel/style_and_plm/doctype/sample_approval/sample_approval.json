@@ -51,6 +51,13 @@
    "in_list_view": 1
   },
   {
+   "fieldname": "sample_version",
+   "fieldtype": "Int",
+   "label": "Sample Version / Rev",
+   "default": 1,
+   "in_list_view": 1
+  },
+  {
    "fieldname": "evaluation_date",
    "fieldtype": "Date",
    "label": "Evaluation Date",
@@ -77,6 +84,18 @@
    "label": "Gate G3 PP Status",
    "read_only": 1,
    "in_list_view": 1
+  },
+  {
+   "fieldname": "revised_sample_required",
+   "fieldtype": "Check",
+   "label": "Revised Sample Required",
+   "default": 0
+  },
+  {
+   "fieldname": "previous_approval_reference",
+   "fieldtype": "Link",
+   "options": "Sample Approval",
+   "label": "Previous Approval Reference"
   },
   {
    "fieldname": "comments",

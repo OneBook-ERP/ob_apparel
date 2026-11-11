@@ -9,6 +9,14 @@ from ob_apparel.fabric_inspection.gate_g4 import check_gate_g4_cutting_release
 
 class CutOrder(Document):
 	def validate(self):
+		# Auto-populate from Production Handover if linked
+		if self.production_handover and frappe.db.exists("Production Handover", self.production_handover):
+			handover = frappe.get_doc("Production Handover", self.production_handover)
+			if not self.sample_approval_pp:
+				self.sample_approval_pp = handover.approved_sample
+			if not self.style:
+				self.style = handover.style
+
 		# Gate G3: Pre-Production (PP) Sample Approval Check
 		if self.sample_approval_pp:
 			pp_status = frappe.db.get_value("Sample Approval", self.sample_approval_pp, "gate_g3_status")
