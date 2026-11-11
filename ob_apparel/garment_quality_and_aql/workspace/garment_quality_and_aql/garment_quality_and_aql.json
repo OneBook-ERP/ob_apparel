@@ -1,7 +1,7 @@
 {
  "app": "ob_apparel",
  "charts": [],
- "content": "[{\"id\": \"hd01\", \"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h4\\\"><b>Garment Quality & AQL</b></span>\", \"col\": 12}}, {\"id\": \"sc01\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"AQL Inspection Audit\", \"col\": 3}}, {\"id\": \"sc02\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Garment Inspection\", \"col\": 3}}, {\"id\": \"sc03\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"CAPA Actions\", \"col\": 3}}, {\"id\": \"sc04\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Inspection Hold\", \"col\": 3}}, {\"id\": \"sp01\", \"type\": \"spacer\", \"data\": {\"col\": 12}}, {\"id\": \"cd01\", \"type\": \"card\", \"data\": {\"card_name\": \"Quality Standards & Defects\", \"col\": 6}}, {\"id\": \"cd02\", \"type\": \"card\", \"data\": {\"card_name\": \"Floor Audits & CAPA\", \"col\": 6}}]",
+ "content": "[{\"id\": \"hd01\", \"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h4\\\"><b>Garment Quality & AQL</b></span>\", \"col\": 12}}, {\"id\": \"sc01\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"AQL Inspection Audit\", \"col\": 3}}, {\"id\": \"sc02\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Garment Inspection\", \"col\": 3}}, {\"id\": \"sc03\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"CAPA Actions\", \"col\": 3}}, {\"id\": \"sc04\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Inspection Hold\", \"col\": 3}}, {\"id\": \"sp01\", \"type\": \"spacer\", \"data\": {\"col\": 12}}, {\"id\": \"cd01\", \"type\": \"card\", \"data\": {\"card_name\": \"Standards\", \"col\": 6}}, {\"id\": \"cd02\", \"type\": \"card\", \"data\": {\"card_name\": \"Floor Audits\", \"col\": 6}}]",
  "creation": "2026-11-11 08:30:00.000000",
  "custom_blocks": [],
  "docstatus": 0,
@@ -16,7 +16,7 @@
   {
    "hidden": 0,
    "is_query_report": 0,
-   "label": "Quality Standards & Defects",
+   "label": "Standards",
    "link_count": 2,
    "onboard": 0,
    "type": "Card Break"
@@ -44,7 +44,7 @@
   {
    "hidden": 0,
    "is_query_report": 0,
-   "label": "Floor Audits & CAPA",
+   "label": "Floor Audits",
    "link_count": 4,
    "onboard": 0,
    "type": "Card Break"
@@ -133,5 +133,5 @@
    "doc_view": "List"
   }
  ],
- "title": "Garment Quality & AQL"
+ "title": "Garment Quality"
 }

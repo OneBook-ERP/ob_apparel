@@ -1,6 +1,6 @@
 {
  "app": "ob_apparel",
- "creation": "2026-11-04 10:00:00.000000",
+ "creation": "2026-11-11 10:00:00.000000",
  "docstatus": 0,
  "doctype": "Sidebar",
  "header_icon": "droplet-duotone",
@@ -15,11 +15,11 @@
    "is_default_module": 0,
    "keep_closed": 0,
    "label": "Home",
-   "link_to": "Dyeing and Wet Processing",
    "link_type": "Workspace",
    "open_in_new_tab": 0,
    "show_arrow": 0,
    "type": "Link",
+   "link_to": "Dyeing and Wet Processing",
    "icon": "house"
   },
   {
@@ -27,15 +27,15 @@
    "child": 0,
    "collapsible": 1,
    "hidden": 0,
-   "icon": "eyedropper",
    "indent": 1,
    "is_default_module": 0,
    "keep_closed": 0,
-   "label": "Color Development",
+   "label": "Color Lab",
    "link_type": "DocType",
    "open_in_new_tab": 0,
    "show_arrow": 0,
-   "type": "Section Break"
+   "type": "Section Break",
+   "icon": "palette"
   },
   {
    "added": 0,
@@ -46,11 +46,11 @@
    "is_default_module": 0,
    "keep_closed": 0,
    "label": "Lab Dip",
-   "link_to": "Lab Dip",
    "link_type": "DocType",
    "open_in_new_tab": 0,
    "show_arrow": 0,
-   "type": "Link"
+   "type": "Link",
+   "link_to": "Lab Dip"
   },
   {
    "added": 0,
@@ -61,26 +61,26 @@
    "is_default_module": 0,
    "keep_closed": 0,
    "label": "Dyeing Recipe",
-   "link_to": "Dyeing Recipe",
    "link_type": "DocType",
    "open_in_new_tab": 0,
    "show_arrow": 0,
-   "type": "Link"
+   "type": "Link",
+   "link_to": "Dyeing Recipe"
   },
   {
    "added": 0,
    "child": 0,
    "collapsible": 1,
    "hidden": 0,
-   "icon": "droplet",
    "indent": 1,
    "is_default_module": 0,
    "keep_closed": 0,
-   "label": "Vessel Operations",
+   "label": "Vessel Ops",
    "link_type": "DocType",
    "open_in_new_tab": 0,
    "show_arrow": 0,
-   "type": "Section Break"
+   "type": "Section Break",
+   "icon": "repeat"
   },
   {
    "added": 0,
@@ -91,11 +91,11 @@
    "is_default_module": 0,
    "keep_closed": 0,
    "label": "Dye Lot",
-   "link_to": "Dye Lot",
    "link_type": "DocType",
    "open_in_new_tab": 0,
    "show_arrow": 0,
-   "type": "Link"
+   "type": "Link",
+   "link_to": "Dye Lot"
   },
   {
    "added": 0,
@@ -106,26 +106,26 @@
    "is_default_module": 0,
    "keep_closed": 0,
    "label": "Dyeing Process Run",
-   "link_to": "Dyeing Process Run",
    "link_type": "DocType",
    "open_in_new_tab": 0,
    "show_arrow": 0,
-   "type": "Link"
+   "type": "Link",
+   "link_to": "Dyeing Process Run"
   },
   {
    "added": 0,
    "child": 0,
    "collapsible": 1,
    "hidden": 0,
-   "icon": "check-circle",
    "indent": 1,
    "is_default_module": 0,
    "keep_closed": 0,
-   "label": "Quality & Shade Approvals",
+   "label": "Shade QA",
    "link_type": "DocType",
    "open_in_new_tab": 0,
    "show_arrow": 0,
-   "type": "Section Break"
+   "type": "Section Break",
+   "icon": "check-circle"
   },
   {
    "added": 0,
@@ -136,11 +136,11 @@
    "is_default_module": 0,
    "keep_closed": 0,
    "label": "Shade Band Approval",
-   "link_to": "Shade Band Approval",
    "link_type": "DocType",
    "open_in_new_tab": 0,
    "show_arrow": 0,
-   "type": "Link"
+   "type": "Link",
+   "link_to": "Shade Band Approval"
   },
   {
    "added": 0,
@@ -151,26 +151,26 @@
    "is_default_module": 0,
    "keep_closed": 0,
    "label": "Re-Dyeing Approval",
-   "link_to": "Re-Dyeing Approval",
    "link_type": "DocType",
    "open_in_new_tab": 0,
    "show_arrow": 0,
-   "type": "Link"
+   "type": "Link",
+   "link_to": "Re-Dyeing Approval"
   },
   {
    "added": 0,
    "child": 0,
    "collapsible": 1,
    "hidden": 0,
-   "icon": "sliders",
    "indent": 1,
    "is_default_module": 0,
    "keep_closed": 0,
-   "label": "Finishing Parameters",
+   "label": "Finishing",
    "link_type": "DocType",
    "open_in_new_tab": 0,
    "show_arrow": 0,
-   "type": "Section Break"
+   "type": "Section Break",
+   "icon": "sliders"
   },
   {
    "added": 0,
@@ -181,26 +181,26 @@
    "is_default_module": 0,
    "keep_closed": 0,
    "label": "Finishing Process Parameter",
-   "link_to": "Finishing Process Parameter",
    "link_type": "DocType",
    "open_in_new_tab": 0,
    "show_arrow": 0,
-   "type": "Link"
+   "type": "Link",
+   "link_to": "Finishing Process Parameter"
   },
   {
    "added": 0,
    "child": 0,
    "collapsible": 1,
    "hidden": 0,
-   "icon": "chart-column",
    "indent": 1,
    "is_default_module": 0,
    "keep_closed": 0,
-   "label": "Reports & Analytics",
+   "label": "Reports",
    "link_type": "DocType",
    "open_in_new_tab": 0,
    "show_arrow": 0,
-   "type": "Section Break"
+   "type": "Section Break",
+   "icon": "chart-column"
   },
   {
    "added": 0,
@@ -210,19 +210,19 @@
    "indent": 0,
    "is_default_module": 0,
    "keep_closed": 0,
-   "label": "Dyeing Batch Cost and Shade Variance",
-   "link_to": "Dyeing Batch Cost and Shade Variance",
+   "label": "Dyeing Batch Cost Variance",
    "link_type": "Report",
    "open_in_new_tab": 0,
    "show_arrow": 0,
-   "type": "Link"
+   "type": "Link",
+   "link_to": "Dyeing Batch Cost and Shade Variance"
   }
  ],
- "modified": "2026-11-11 06:40:00.000000",
+ "modified": "2026-11-11 11:10:00.000000",
  "modified_by": "Administrator",
  "module": "Dyeing and Wet Processing",
  "name": "Dyeing and Wet Processing",
  "owner": "Administrator",
  "standard": 1,
- "title": "Dyeing & Wet Processing"
+ "title": "Dyeing"
 }

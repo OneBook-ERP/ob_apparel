@@ -65,7 +65,7 @@ test.describe('Desk UI - Textile Sidebar & Workspaces', () => {
     expect(fibreLabels).toContain('Bale Intake');
     expect(fibreLabels).toContain('Blending');
     expect(fibreLabels).toContain('Spinning');
-    expect(fibreLabels).toContain('Yarn QA (G1)');
+    expect(fibreLabels).toContain('Yarn QA');
   });
 
   test('Style and PLM sidebar renders clean single flat tabs in Desk DOM', async ({ page }) => {
@@ -108,7 +108,7 @@ test.describe('Desk UI - Textile Sidebar & Workspaces', () => {
     expect(sidebarText).toContain('Bale Intake');
     expect(sidebarText).toContain('Blending');
     expect(sidebarText).toContain('Spinning');
-    expect(sidebarText).toContain('Yarn QA (G1)');
+    expect(sidebarText).toContain('Yarn QA');
 
     // Take screenshot of clean Fibre Spinning sidebar
     await page.screenshot({ path: '/home/pavithran/.gemini/antigravity/brain/4bb84e55-aef8-4d1c-b72c-98ce5408a623/sidebar_fibre_spinning_no_truncation.png', fullPage: true });
