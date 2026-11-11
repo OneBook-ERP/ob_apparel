@@ -35,7 +35,7 @@
    "fieldname": "machine_type",
    "fieldtype": "Select",
    "label": "Machine Type",
-   "options": "Circular Knitting\nFlat Knitting\nStenter Frame\nSoft Flow Dyeing\nSpreading Table\nAutomatic Cutter\nSewing Line\nFinishing Steam Iron",
+   "options": "Ring Spinning\nCarding Frame\nCircular Knitting\nFlat Knitting\nStenter Frame\nSoft Flow Dyeing\nSpreading Table\nAutomatic Cutter\nSewing Line\nFinishing Steam Iron",
    "default": "Circular Knitting",
    "in_list_view": 1
   },
