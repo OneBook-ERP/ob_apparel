@@ -1,0 +1,177 @@
+{
+ "actions": [],
+ "creation": "2026-11-11 10:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "lot_number",
+  "yarn_item",
+  "production_order",
+  "warehouse",
+  "qc_status",
+  "column_break_yl",
+  "total_cartons",
+  "total_cones",
+  "gross_weight_kg",
+  "tare_weight_kg",
+  "net_weight_kg",
+  "erpnext_batch",
+  "section_qc",
+  "average_count_ne",
+  "average_breaking_load_lbs",
+  "average_csp",
+  "average_cv_percent",
+  "last_test_report",
+  "quality_hold_reason"
+ ],
+ "fields": [
+  {
+   "fieldname": "lot_number",
+   "fieldtype": "Data",
+   "label": "Lot Number",
+   "reqd": 1,
+   "unique": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "yarn_item",
+   "fieldtype": "Link",
+   "label": "Yarn Item",
+   "options": "Yarn Item",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "production_order",
+   "fieldtype": "Link",
+   "label": "Spinning Production Order",
+   "options": "Spinning Production Order"
+  },
+  {
+   "fieldname": "warehouse",
+   "fieldtype": "Link",
+   "label": "Warehouse",
+   "options": "Warehouse",
+   "reqd": 1
+  },
+  {
+   "fieldname": "qc_status",
+   "fieldtype": "Select",
+   "label": "QC Status",
+   "options": "Quarantine Hold\nReleased\nRejected",
+   "default": "Quarantine Hold",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "column_break_yl",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "total_cartons",
+   "fieldtype": "Int",
+   "label": "Total Cartons",
+   "default": "0",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "total_cones",
+   "fieldtype": "Int",
+   "label": "Total Cones",
+   "default": "0"
+  },
+  {
+   "fieldname": "gross_weight_kg",
+   "fieldtype": "Float",
+   "label": "Gross Weight (kg)",
+   "precision": "2",
+   "default": "0.0"
+  },
+  {
+   "fieldname": "tare_weight_kg",
+   "fieldtype": "Float",
+   "label": "Tare Weight (kg)",
+   "precision": "2",
+   "default": "0.0"
+  },
+  {
+   "fieldname": "net_weight_kg",
+   "fieldtype": "Float",
+   "label": "Total Net Weight (kg)",
+   "precision": "2",
+   "default": "0.0",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "erpnext_batch",
+   "fieldtype": "Link",
+   "label": "ERPNext Batch",
+   "options": "Batch",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "section_qc",
+   "fieldtype": "Section Break",
+   "label": "Quality & CSP Parameters"
+  },
+  {
+   "fieldname": "average_count_ne",
+   "fieldtype": "Float",
+   "label": "Average Count (Ne)",
+   "precision": "2",
+   "read_only": 1
+  },
+  {
+   "fieldname": "average_breaking_load_lbs",
+   "fieldtype": "Float",
+   "label": "Average Breaking Load (lbs)",
+   "precision": "2",
+   "read_only": 1
+  },
+  {
+   "fieldname": "average_csp",
+   "fieldtype": "Float",
+   "label": "Average CSP",
+   "precision": "1",
+   "read_only": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "average_cv_percent",
+   "fieldtype": "Float",
+   "label": "Count CV %",
+   "precision": "2",
+   "read_only": 1
+  },
+  {
+   "fieldname": "last_test_report",
+   "fieldtype": "Link",
+   "label": "Last Test Report",
+   "options": "Yarn Test Report",
+   "read_only": 1
+  },
+  {
+   "fieldname": "quality_hold_reason",
+   "fieldtype": "Small Text",
+   "label": "Quality Hold Reason",
+   "read_only": 1
+  }
+ ],
+ "issingle": 0,
+ "istable": 0,
+ "modified": "2026-11-11 10:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Fibre Spinning and Yarn",
+ "name": "Yarn Lot",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "read": 1,
+   "write": 1,
+   "delete": 1,
+   "role": "System Manager"
+  }
+ ],
+ "autoname": "field:lot_number"
+}

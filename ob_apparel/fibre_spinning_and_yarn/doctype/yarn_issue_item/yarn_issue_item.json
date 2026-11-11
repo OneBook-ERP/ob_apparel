@@ -1,0 +1,74 @@
+{
+ "actions": [],
+ "creation": "2026-11-11 10:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "yarn_lot",
+  "yarn_item",
+  "cones",
+  "net_weight_kg",
+  "gross_weight_kg",
+  "qc_status",
+  "remarks"
+ ],
+ "fields": [
+  {
+   "fieldname": "yarn_lot",
+   "fieldtype": "Link",
+   "label": "Yarn Lot",
+   "options": "Yarn Lot",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "yarn_item",
+   "fieldtype": "Link",
+   "label": "Yarn Item",
+   "options": "Yarn Item",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "cones",
+   "fieldtype": "Int",
+   "label": "Cones",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "net_weight_kg",
+   "fieldtype": "Float",
+   "label": "Net Weight (kg)",
+   "precision": "2",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "gross_weight_kg",
+   "fieldtype": "Float",
+   "label": "Gross Weight (kg)",
+   "precision": "2"
+  },
+  {
+   "fieldname": "qc_status",
+   "fieldtype": "Data",
+   "label": "QC Status",
+   "read_only": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "remarks",
+   "fieldtype": "Data",
+   "label": "Remarks"
+  }
+ ],
+ "issingle": 0,
+ "istable": 1,
+ "modified": "2026-11-11 10:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Fibre Spinning and Yarn",
+ "name": "Yarn Issue Item",
+ "owner": "Administrator",
+ "permissions": []
+}

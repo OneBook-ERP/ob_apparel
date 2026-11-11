@@ -1,0 +1,198 @@
+{
+ "actions": [],
+ "creation": "2026-11-11 10:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "posting_date",
+  "fibre_lot",
+  "fibre_type",
+  "hvi_instrument_id",
+  "operator_name",
+  "lab_technician",
+  "column_break_ftr",
+  "span_length_2_5_percent_mm",
+  "upper_half_mean_length_mm",
+  "uniformity_index_percent",
+  "micronaire",
+  "strength_g_tex",
+  "elongation_percent",
+  "trash_content_percent",
+  "moisture_percent",
+  "neps_per_gram",
+  "short_fibre_index",
+  "overall_grade",
+  "qc_status",
+  "section_params",
+  "parameters",
+  "amended_from"
+ ],
+ "fields": [
+  {
+   "fieldname": "posting_date",
+   "fieldtype": "Date",
+   "label": "Posting Date",
+   "default": "Today",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "fibre_lot",
+   "fieldtype": "Link",
+   "label": "Fibre Lot",
+   "options": "Fibre Lot",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "fibre_type",
+   "fieldtype": "Link",
+   "label": "Fibre Type",
+   "options": "Fibre Type"
+  },
+  {
+   "fieldname": "hvi_instrument_id",
+   "fieldtype": "Data",
+   "label": "HVI Instrument ID"
+  },
+  {
+   "fieldname": "operator_name",
+   "fieldtype": "Data",
+   "label": "Operator Name"
+  },
+  {
+   "fieldname": "lab_technician",
+   "fieldtype": "Link",
+   "label": "Lab Technician",
+   "options": "User"
+  },
+  {
+   "fieldname": "column_break_ftr",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "span_length_2_5_percent_mm",
+   "fieldtype": "Float",
+   "label": "2.5% Span Length (mm)",
+   "precision": "2"
+  },
+  {
+   "fieldname": "upper_half_mean_length_mm",
+   "fieldtype": "Float",
+   "label": "UHML (mm)",
+   "precision": "2",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "uniformity_index_percent",
+   "fieldtype": "Float",
+   "label": "Uniformity Index (UI %)",
+   "precision": "2"
+  },
+  {
+   "fieldname": "micronaire",
+   "fieldtype": "Float",
+   "label": "Micronaire (ug/inch)",
+   "precision": "2",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "strength_g_tex",
+   "fieldtype": "Float",
+   "label": "Fibre Strength (g/tex)",
+   "precision": "2",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "elongation_percent",
+   "fieldtype": "Float",
+   "label": "Elongation %",
+   "precision": "2"
+  },
+  {
+   "fieldname": "trash_content_percent",
+   "fieldtype": "Float",
+   "label": "Trash Content %",
+   "precision": "2",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "moisture_percent",
+   "fieldtype": "Float",
+   "label": "Moisture %",
+   "precision": "2",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "neps_per_gram",
+   "fieldtype": "Float",
+   "label": "Neps per Gram (Cnt/g)",
+   "precision": "2"
+  },
+  {
+   "fieldname": "short_fibre_index",
+   "fieldtype": "Float",
+   "label": "Short Fibre Index (SFI %)",
+   "precision": "2"
+  },
+  {
+   "fieldname": "overall_grade",
+   "fieldtype": "Select",
+   "label": "Overall Grade",
+   "options": "Standard\nPremium\nSubstandard\nRejected",
+   "default": "Standard"
+  },
+  {
+   "fieldname": "qc_status",
+   "fieldtype": "Select",
+   "label": "QC Status",
+   "options": "Passed\nConditionally Passed\nFailed",
+   "default": "Passed",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "section_params",
+   "fieldtype": "Section Break",
+   "label": "Detailed Bale Readings"
+  },
+  {
+   "fieldname": "parameters",
+   "fieldtype": "Table",
+   "label": "Bale Test Parameters",
+   "options": "Fibre Test Parameter"
+  },
+  {
+   "fieldname": "amended_from",
+   "fieldtype": "Link",
+   "label": "Amended From",
+   "options": "Fibre Test Report",
+   "no_copy": 1,
+   "print_hide": 1,
+   "read_only": 1
+  }
+ ],
+ "issingle": 0,
+ "istable": 0,
+ "modified": "2026-11-11 10:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Fibre Spinning and Yarn",
+ "name": "Fibre Test Report",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "read": 1,
+   "write": 1,
+   "submit": 1,
+   "cancel": 1,
+   "delete": 1,
+   "role": "System Manager"
+  }
+ ],
+ "autoname": "FTR-.YYYY.-.#####",
+ "is_submittable": 1
+}

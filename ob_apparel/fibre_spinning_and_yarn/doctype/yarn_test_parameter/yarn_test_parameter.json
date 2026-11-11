@@ -1,0 +1,63 @@
+{
+ "actions": [],
+ "creation": "2026-11-11 10:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "bobbin_or_cone_no",
+  "measured_count_ne",
+  "breaking_load_lbs",
+  "calculated_csp",
+  "turns_per_inch",
+  "elongation_percent"
+ ],
+ "fields": [
+  {
+   "fieldname": "bobbin_or_cone_no",
+   "fieldtype": "Data",
+   "label": "Bobbin / Cone No",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "measured_count_ne",
+   "fieldtype": "Float",
+   "label": "Count (Ne)",
+   "precision": "2",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "breaking_load_lbs",
+   "fieldtype": "Float",
+   "label": "Breaking Load (lbs)",
+   "precision": "2",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "calculated_csp",
+   "fieldtype": "Float",
+   "label": "CSP",
+   "precision": "1",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "turns_per_inch",
+   "fieldtype": "Float",
+   "label": "TPI",
+   "precision": "2"
+  },
+  {
+   "fieldname": "elongation_percent",
+   "fieldtype": "Float",
+   "label": "Elongation %",
+   "precision": "2"
+  }
+ ],
+ "issingle": 0,
+ "istable": 1,
+ "modified": "2026-11-11 10:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Fibre Spinning and Yarn",
+ "name": "Yarn Test Parameter",
+ "owner": "Administrator",
+ "permissions": []
+}

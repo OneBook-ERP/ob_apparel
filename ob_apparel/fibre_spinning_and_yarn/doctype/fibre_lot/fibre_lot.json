@@ -1,0 +1,199 @@
+{
+ "actions": [],
+ "creation": "2026-11-11 10:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "lot_number",
+  "fibre_type",
+  "fibre_origin",
+  "supplier",
+  "supplier_lot_no",
+  "status",
+  "column_break_fl",
+  "total_bales",
+  "gross_weight_kg",
+  "tare_weight_kg",
+  "net_weight_kg",
+  "commercial_weight_kg",
+  "warehouse",
+  "erpnext_batch",
+  "section_qc",
+  "average_micronaire",
+  "average_staple_length_mm",
+  "average_strength_g_tex",
+  "average_trash_percent",
+  "average_moisture_percent",
+  "qc_test_report"
+ ],
+ "fields": [
+  {
+   "fieldname": "lot_number",
+   "fieldtype": "Data",
+   "label": "Lot Number",
+   "reqd": 1,
+   "unique": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "fibre_type",
+   "fieldtype": "Link",
+   "label": "Fibre Type",
+   "options": "Fibre Type",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "fibre_origin",
+   "fieldtype": "Link",
+   "label": "Fibre Origin",
+   "options": "Fibre Origin",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "supplier",
+   "fieldtype": "Link",
+   "label": "Supplier / Ginning Mill",
+   "options": "Supplier",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "supplier_lot_no",
+   "fieldtype": "Data",
+   "label": "Supplier Lot / PR No",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "label": "Status",
+   "options": "Quarantine Hold\nReleased\nRejected\nConsumed",
+   "default": "Quarantine Hold",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "column_break_fl",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "total_bales",
+   "fieldtype": "Int",
+   "label": "Total Bales",
+   "default": "0",
+   "read_only": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "gross_weight_kg",
+   "fieldtype": "Float",
+   "label": "Total Gross Wt (kg)",
+   "precision": "2",
+   "default": "0.0",
+   "read_only": 1
+  },
+  {
+   "fieldname": "tare_weight_kg",
+   "fieldtype": "Float",
+   "label": "Total Tare Wt (kg)",
+   "precision": "2",
+   "default": "0.0",
+   "read_only": 1
+  },
+  {
+   "fieldname": "net_weight_kg",
+   "fieldtype": "Float",
+   "label": "Total Net Wt (kg)",
+   "precision": "2",
+   "default": "0.0",
+   "read_only": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "commercial_weight_kg",
+   "fieldtype": "Float",
+   "label": "Commercial Dry Wt (kg)",
+   "precision": "2",
+   "default": "0.0",
+   "read_only": 1
+  },
+  {
+   "fieldname": "warehouse",
+   "fieldtype": "Link",
+   "label": "Warehouse",
+   "options": "Warehouse"
+  },
+  {
+   "fieldname": "erpnext_batch",
+   "fieldtype": "Link",
+   "label": "ERPNext Batch",
+   "options": "Batch"
+  },
+  {
+   "fieldname": "section_qc",
+   "fieldtype": "Section Break",
+   "label": "Quality & Lab Parameters"
+  },
+  {
+   "fieldname": "average_micronaire",
+   "fieldtype": "Float",
+   "label": "Average Micronaire",
+   "precision": "2",
+   "read_only": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "average_staple_length_mm",
+   "fieldtype": "Float",
+   "label": "Average Staple Length (mm)",
+   "precision": "2",
+   "read_only": 1
+  },
+  {
+   "fieldname": "average_strength_g_tex",
+   "fieldtype": "Float",
+   "label": "Average Strength (g/tex)",
+   "precision": "2",
+   "read_only": 1
+  },
+  {
+   "fieldname": "average_trash_percent",
+   "fieldtype": "Float",
+   "label": "Average Trash %",
+   "precision": "2",
+   "read_only": 1
+  },
+  {
+   "fieldname": "average_moisture_percent",
+   "fieldtype": "Float",
+   "label": "Average Moisture %",
+   "precision": "2",
+   "read_only": 1
+  },
+  {
+   "fieldname": "qc_test_report",
+   "fieldtype": "Link",
+   "label": "QC Test Report",
+   "options": "Fibre Test Report",
+   "read_only": 1
+  }
+ ],
+ "issingle": 0,
+ "istable": 0,
+ "modified": "2026-11-11 10:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Fibre Spinning and Yarn",
+ "name": "Fibre Lot",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "read": 1,
+   "write": 1,
+   "delete": 1,
+   "role": "System Manager"
+  }
+ ],
+ "autoname": "field:lot_number"
+}

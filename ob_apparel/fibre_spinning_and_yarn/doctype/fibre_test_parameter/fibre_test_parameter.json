@@ -1,0 +1,79 @@
+{
+ "actions": [],
+ "creation": "2026-11-11 10:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "bale_sample_number",
+  "micronaire",
+  "length_mm",
+  "strength_g_tex",
+  "trash_percent",
+  "moisture_percent",
+  "neps_cnt",
+  "remarks"
+ ],
+ "fields": [
+  {
+   "fieldname": "bale_sample_number",
+   "fieldtype": "Data",
+   "label": "Bale / Sample No",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "micronaire",
+   "fieldtype": "Float",
+   "label": "Micronaire",
+   "precision": "2",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "length_mm",
+   "fieldtype": "Float",
+   "label": "UHML (mm)",
+   "precision": "2",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "strength_g_tex",
+   "fieldtype": "Float",
+   "label": "Strength (g/tex)",
+   "precision": "2",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "trash_percent",
+   "fieldtype": "Float",
+   "label": "Trash %",
+   "precision": "2",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "moisture_percent",
+   "fieldtype": "Float",
+   "label": "Moisture %",
+   "precision": "2",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "neps_cnt",
+   "fieldtype": "Float",
+   "label": "Neps (Cnt/g)",
+   "precision": "2"
+  },
+  {
+   "fieldname": "remarks",
+   "fieldtype": "Data",
+   "label": "Remarks"
+  }
+ ],
+ "issingle": 0,
+ "istable": 1,
+ "modified": "2026-11-11 10:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Fibre Spinning and Yarn",
+ "name": "Fibre Test Parameter",
+ "owner": "Administrator",
+ "permissions": []
+}

@@ -1,0 +1,120 @@
+{
+ "actions": [],
+ "creation": "2026-11-11 10:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "origin_code",
+  "origin_name",
+  "country",
+  "region_or_state",
+  "ginning_zone",
+  "column_break_fo",
+  "standard_fibre_type",
+  "typical_staple_length_mm",
+  "typical_micronaire",
+  "typical_strength_g_tex",
+  "certification",
+  "is_active",
+  "description"
+ ],
+ "fields": [
+  {
+   "fieldname": "origin_code",
+   "fieldtype": "Data",
+   "label": "Origin Code",
+   "reqd": 1,
+   "unique": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "origin_name",
+   "fieldtype": "Data",
+   "label": "Origin Name",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "country",
+   "fieldtype": "Link",
+   "label": "Country",
+   "options": "Country",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "region_or_state",
+   "fieldtype": "Data",
+   "label": "Region / State"
+  },
+  {
+   "fieldname": "ginning_zone",
+   "fieldtype": "Data",
+   "label": "Ginning Zone"
+  },
+  {
+   "fieldname": "column_break_fo",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "standard_fibre_type",
+   "fieldtype": "Link",
+   "label": "Standard Fibre Type",
+   "options": "Fibre Type"
+  },
+  {
+   "fieldname": "typical_staple_length_mm",
+   "fieldtype": "Float",
+   "label": "Typical Staple Length (mm)",
+   "precision": "2"
+  },
+  {
+   "fieldname": "typical_micronaire",
+   "fieldtype": "Float",
+   "label": "Typical Micronaire",
+   "precision": "2"
+  },
+  {
+   "fieldname": "typical_strength_g_tex",
+   "fieldtype": "Float",
+   "label": "Typical Strength (g/tex)",
+   "precision": "2"
+  },
+  {
+   "fieldname": "certification",
+   "fieldtype": "Select",
+   "label": "Certification",
+   "options": "None\nBCI Cotton\nOrganic GOTS\nFair Trade\nOEKO-TEX\nGRS Recycled",
+   "default": "None"
+  },
+  {
+   "fieldname": "is_active",
+   "fieldtype": "Check",
+   "label": "Is Active",
+   "default": "1",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "description",
+   "fieldtype": "Small Text",
+   "label": "Description"
+  }
+ ],
+ "issingle": 0,
+ "istable": 0,
+ "modified": "2026-11-11 10:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Fibre Spinning and Yarn",
+ "name": "Fibre Origin",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "read": 1,
+   "write": 1,
+   "delete": 1,
+   "role": "System Manager"
+  }
+ ],
+ "autoname": "field:origin_code"
+}

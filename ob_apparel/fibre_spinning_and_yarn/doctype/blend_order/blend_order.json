@@ -1,0 +1,125 @@
+{
+ "actions": [],
+ "creation": "2026-11-11 10:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "order_date",
+  "blend_recipe",
+  "target_yarn_count",
+  "laydown_mixing_bay",
+  "column_break_bo",
+  "planned_quantity_kg",
+  "total_bales_planned",
+  "weighted_avg_micronaire",
+  "status",
+  "warehouse",
+  "remarks",
+  "amended_from"
+ ],
+ "fields": [
+  {
+   "fieldname": "order_date",
+   "fieldtype": "Date",
+   "label": "Order Date",
+   "default": "Today",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "blend_recipe",
+   "fieldtype": "Link",
+   "label": "Blend Recipe",
+   "options": "Blend Recipe",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "target_yarn_count",
+   "fieldtype": "Link",
+   "label": "Target Yarn Count",
+   "options": "Yarn Count Master"
+  },
+  {
+   "fieldname": "laydown_mixing_bay",
+   "fieldtype": "Data",
+   "label": "Laydown Bay / Blowroom Line",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "column_break_bo",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "planned_quantity_kg",
+   "fieldtype": "Float",
+   "label": "Planned Quantity (kg)",
+   "precision": "2",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "total_bales_planned",
+   "fieldtype": "Int",
+   "label": "Total Bales Planned",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "weighted_avg_micronaire",
+   "fieldtype": "Float",
+   "label": "Weighted Avg Micronaire",
+   "precision": "2",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "label": "Status",
+   "options": "Draft\nPlanned\nIssued to Blowroom\nCompleted\nCancelled",
+   "default": "Draft",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "warehouse",
+   "fieldtype": "Link",
+   "label": "Raw Fibre Warehouse",
+   "options": "Warehouse"
+  },
+  {
+   "fieldname": "remarks",
+   "fieldtype": "Small Text",
+   "label": "Remarks"
+  },
+  {
+   "fieldname": "amended_from",
+   "fieldtype": "Link",
+   "label": "Amended From",
+   "options": "Blend Order",
+   "no_copy": 1,
+   "print_hide": 1,
+   "read_only": 1
+  }
+ ],
+ "issingle": 0,
+ "istable": 0,
+ "modified": "2026-11-11 10:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Fibre Spinning and Yarn",
+ "name": "Blend Order",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "read": 1,
+   "write": 1,
+   "submit": 1,
+   "cancel": 1,
+   "delete": 1,
+   "role": "System Manager"
+  }
+ ],
+ "autoname": "BLO-.YYYY.-.#####",
+ "is_submittable": 1
+}

@@ -1,0 +1,197 @@
+{
+ "actions": [],
+ "creation": "2026-11-11 10:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "posting_date",
+  "yarn_lot",
+  "yarn_item",
+  "nominal_count_ne",
+  "actual_count_ne",
+  "lea_breaking_load_lbs",
+  "csp",
+  "column_break_ytr",
+  "min_csp_required",
+  "gate_g1_status",
+  "count_cv_percent",
+  "strength_cv_percent",
+  "thin_places_per_km",
+  "thick_places_per_km",
+  "neps_per_km",
+  "total_imperfections_ipi",
+  "hairiness_index_h",
+  "qc_result",
+  "section_params",
+  "parameters",
+  "amended_from"
+ ],
+ "fields": [
+  {
+   "fieldname": "posting_date",
+   "fieldtype": "Date",
+   "label": "Posting Date",
+   "default": "Today",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "yarn_lot",
+   "fieldtype": "Link",
+   "label": "Yarn Lot",
+   "options": "Yarn Lot",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "yarn_item",
+   "fieldtype": "Link",
+   "label": "Yarn Item",
+   "options": "Yarn Item",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "nominal_count_ne",
+   "fieldtype": "Float",
+   "label": "Nominal Count (Ne)",
+   "precision": "2"
+  },
+  {
+   "fieldname": "actual_count_ne",
+   "fieldtype": "Float",
+   "label": "Actual Count (Ne)",
+   "precision": "2",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "lea_breaking_load_lbs",
+   "fieldtype": "Float",
+   "label": "Lea Breaking Load (lbs)",
+   "precision": "2",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "csp",
+   "fieldtype": "Float",
+   "label": "Actual CSP",
+   "precision": "1",
+   "read_only": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "column_break_ytr",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "min_csp_required",
+   "fieldtype": "Float",
+   "label": "Min Required CSP",
+   "precision": "1",
+   "read_only": 1
+  },
+  {
+   "fieldname": "gate_g1_status",
+   "fieldtype": "Select",
+   "label": "Gate G1 Status",
+   "options": "Passed Gate G1\nFailed Gate G1",
+   "default": "Passed Gate G1",
+   "read_only": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "count_cv_percent",
+   "fieldtype": "Float",
+   "label": "Count CV %",
+   "precision": "2"
+  },
+  {
+   "fieldname": "strength_cv_percent",
+   "fieldtype": "Float",
+   "label": "Strength CV %",
+   "precision": "2"
+  },
+  {
+   "fieldname": "thin_places_per_km",
+   "fieldtype": "Float",
+   "label": "Thin (-50%) / km",
+   "precision": "1"
+  },
+  {
+   "fieldname": "thick_places_per_km",
+   "fieldtype": "Float",
+   "label": "Thick (+50%) / km",
+   "precision": "1"
+  },
+  {
+   "fieldname": "neps_per_km",
+   "fieldtype": "Float",
+   "label": "Neps (+200%) / km",
+   "precision": "1"
+  },
+  {
+   "fieldname": "total_imperfections_ipi",
+   "fieldtype": "Float",
+   "label": "Total IPI (/km)",
+   "precision": "1",
+   "read_only": 1
+  },
+  {
+   "fieldname": "hairiness_index_h",
+   "fieldtype": "Float",
+   "label": "Hairiness (H)",
+   "precision": "2"
+  },
+  {
+   "fieldname": "qc_result",
+   "fieldtype": "Select",
+   "label": "QC Result",
+   "options": "Passed\nQuarantine Hold\nRejected",
+   "default": "Passed",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "section_params",
+   "fieldtype": "Section Break",
+   "label": "Individual Lea Readings"
+  },
+  {
+   "fieldname": "parameters",
+   "fieldtype": "Table",
+   "label": "Lea Test Parameters",
+   "options": "Yarn Test Parameter"
+  },
+  {
+   "fieldname": "amended_from",
+   "fieldtype": "Link",
+   "label": "Amended From",
+   "options": "Yarn Test Report",
+   "no_copy": 1,
+   "print_hide": 1,
+   "read_only": 1
+  }
+ ],
+ "issingle": 0,
+ "istable": 0,
+ "modified": "2026-11-11 10:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Fibre Spinning and Yarn",
+ "name": "Yarn Test Report",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "read": 1,
+   "write": 1,
+   "submit": 1,
+   "cancel": 1,
+   "delete": 1,
+   "role": "System Manager"
+  }
+ ],
+ "autoname": "YTR-.YYYY.-.#####",
+ "is_submittable": 1
+}

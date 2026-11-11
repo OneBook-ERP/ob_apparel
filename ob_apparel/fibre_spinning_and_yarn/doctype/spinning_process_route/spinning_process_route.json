@@ -1,0 +1,141 @@
+{
+ "actions": [],
+ "creation": "2026-11-11 10:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "route_name",
+  "spinning_system",
+  "is_active",
+  "column_break_spr",
+  "blowroom",
+  "carding",
+  "drawing_1",
+  "combing",
+  "drawing_2",
+  "simplex_roving",
+  "ring_spinning",
+  "winding_auto_coner",
+  "tfo_doubling",
+  "conditioning_ycp",
+  "packing",
+  "description"
+ ],
+ "fields": [
+  {
+   "fieldname": "route_name",
+   "fieldtype": "Data",
+   "label": "Route Name",
+   "reqd": 1,
+   "unique": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "spinning_system",
+   "fieldtype": "Select",
+   "label": "Spinning System",
+   "options": "Ring Spinning\nCompact Ring Spinning\nRotor / Open End\nVortex / Air Jet\nCarded\nCombed",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "is_active",
+   "fieldtype": "Check",
+   "label": "Is Active",
+   "default": "1",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "column_break_spr",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "blowroom",
+   "fieldtype": "Check",
+   "label": "Stage 1: Blowroom",
+   "default": "1"
+  },
+  {
+   "fieldname": "carding",
+   "fieldtype": "Check",
+   "label": "Stage 2: Carding",
+   "default": "1"
+  },
+  {
+   "fieldname": "drawing_1",
+   "fieldtype": "Check",
+   "label": "Stage 3: Breaker Drawing",
+   "default": "1"
+  },
+  {
+   "fieldname": "combing",
+   "fieldtype": "Check",
+   "label": "Stage 4: Combing",
+   "default": "0"
+  },
+  {
+   "fieldname": "drawing_2",
+   "fieldtype": "Check",
+   "label": "Stage 5: Finisher Drawing",
+   "default": "1"
+  },
+  {
+   "fieldname": "simplex_roving",
+   "fieldtype": "Check",
+   "label": "Stage 6: Simplex / Roving",
+   "default": "1"
+  },
+  {
+   "fieldname": "ring_spinning",
+   "fieldtype": "Check",
+   "label": "Stage 7: Ring Spinning",
+   "default": "1"
+  },
+  {
+   "fieldname": "winding_auto_coner",
+   "fieldtype": "Check",
+   "label": "Stage 8: Winding / Auto-Coner",
+   "default": "1"
+  },
+  {
+   "fieldname": "tfo_doubling",
+   "fieldtype": "Check",
+   "label": "Stage 9: TFO Twisting",
+   "default": "0"
+  },
+  {
+   "fieldname": "conditioning_ycp",
+   "fieldtype": "Check",
+   "label": "Stage 10: Yarn Conditioning (YCP)",
+   "default": "1"
+  },
+  {
+   "fieldname": "packing",
+   "fieldtype": "Check",
+   "label": "Stage 11: Final Packing",
+   "default": "1"
+  },
+  {
+   "fieldname": "description",
+   "fieldtype": "Small Text",
+   "label": "Description"
+  }
+ ],
+ "issingle": 0,
+ "istable": 0,
+ "modified": "2026-11-11 10:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Fibre Spinning and Yarn",
+ "name": "Spinning Process Route",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "read": 1,
+   "write": 1,
+   "delete": 1,
+   "role": "System Manager"
+  }
+ ],
+ "autoname": "field:route_name"
+}

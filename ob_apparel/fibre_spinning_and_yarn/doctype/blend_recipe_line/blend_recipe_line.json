@@ -1,0 +1,70 @@
+{
+ "actions": [],
+ "creation": "2026-11-11 10:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "fibre_type",
+  "fibre_origin",
+  "percentage",
+  "grade",
+  "min_micronaire",
+  "max_micronaire",
+  "remarks"
+ ],
+ "fields": [
+  {
+   "fieldname": "fibre_type",
+   "fieldtype": "Link",
+   "label": "Fibre Type",
+   "options": "Fibre Type",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "fibre_origin",
+   "fieldtype": "Link",
+   "label": "Fibre Origin",
+   "options": "Fibre Origin",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "percentage",
+   "fieldtype": "Float",
+   "label": "Component %",
+   "precision": "2",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "grade",
+   "fieldtype": "Data",
+   "label": "Grade / Spec"
+  },
+  {
+   "fieldname": "min_micronaire",
+   "fieldtype": "Float",
+   "label": "Min Micronaire",
+   "precision": "2"
+  },
+  {
+   "fieldname": "max_micronaire",
+   "fieldtype": "Float",
+   "label": "Max Micronaire",
+   "precision": "2"
+  },
+  {
+   "fieldname": "remarks",
+   "fieldtype": "Data",
+   "label": "Remarks"
+  }
+ ],
+ "issingle": 0,
+ "istable": 1,
+ "modified": "2026-11-11 10:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Fibre Spinning and Yarn",
+ "name": "Blend Recipe Line",
+ "owner": "Administrator",
+ "permissions": []
+}

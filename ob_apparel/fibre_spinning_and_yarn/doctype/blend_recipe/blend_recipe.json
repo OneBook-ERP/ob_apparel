@@ -1,0 +1,114 @@
+{
+ "actions": [],
+ "creation": "2026-11-11 10:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "recipe_code",
+  "recipe_name",
+  "yarn_blend_master",
+  "target_yarn_count",
+  "spinning_system",
+  "is_active",
+  "column_break_recipe",
+  "target_micronaire",
+  "target_staple_length_mm",
+  "description",
+  "lines_section",
+  "lines"
+ ],
+ "fields": [
+  {
+   "fieldname": "recipe_code",
+   "fieldtype": "Data",
+   "label": "Recipe Code",
+   "reqd": 1,
+   "unique": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "recipe_name",
+   "fieldtype": "Data",
+   "label": "Recipe Name",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "yarn_blend_master",
+   "fieldtype": "Link",
+   "label": "Yarn Blend Master",
+   "options": "Yarn Blend Master"
+  },
+  {
+   "fieldname": "target_yarn_count",
+   "fieldtype": "Link",
+   "label": "Target Yarn Count",
+   "options": "Yarn Count Master"
+  },
+  {
+   "fieldname": "spinning_system",
+   "fieldtype": "Select",
+   "label": "Spinning System",
+   "options": "Ring Spinning\nCompact Ring Spinning\nRotor / Open End\nVortex / Air Jet\nCarded\nCombed",
+   "default": "Ring Spinning",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "is_active",
+   "fieldtype": "Check",
+   "label": "Is Active",
+   "default": "1",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "column_break_recipe",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "target_micronaire",
+   "fieldtype": "Float",
+   "label": "Target Micronaire",
+   "precision": "2"
+  },
+  {
+   "fieldname": "target_staple_length_mm",
+   "fieldtype": "Float",
+   "label": "Target Staple Length (mm)",
+   "precision": "2"
+  },
+  {
+   "fieldname": "description",
+   "fieldtype": "Small Text",
+   "label": "Description"
+  },
+  {
+   "fieldname": "lines_section",
+   "fieldtype": "Section Break",
+   "label": "Recipe Components (Must Sum to 100%)"
+  },
+  {
+   "fieldname": "lines",
+   "fieldtype": "Table",
+   "label": "Recipe Component Lines",
+   "options": "Blend Recipe Line",
+   "reqd": 1
+  }
+ ],
+ "issingle": 0,
+ "istable": 0,
+ "modified": "2026-11-11 10:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Fibre Spinning and Yarn",
+ "name": "Blend Recipe",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "read": 1,
+   "write": 1,
+   "delete": 1,
+   "role": "System Manager"
+  }
+ ],
+ "autoname": "field:recipe_code"
+}

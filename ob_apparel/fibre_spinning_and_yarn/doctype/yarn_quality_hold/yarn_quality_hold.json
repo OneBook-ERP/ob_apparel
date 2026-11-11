@@ -1,0 +1,122 @@
+{
+ "actions": [],
+ "creation": "2026-11-11 10:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "posting_date",
+  "yarn_lot",
+  "yarn_item",
+  "hold_reason",
+  "reason_details",
+  "column_break_yqh",
+  "held_by",
+  "affected_quantity_kg",
+  "affected_cartons",
+  "status",
+  "amended_from"
+ ],
+ "fields": [
+  {
+   "fieldname": "posting_date",
+   "fieldtype": "Date",
+   "label": "Posting Date",
+   "default": "Today",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "yarn_lot",
+   "fieldtype": "Link",
+   "label": "Yarn Lot",
+   "options": "Yarn Lot",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "yarn_item",
+   "fieldtype": "Link",
+   "label": "Yarn Item",
+   "options": "Yarn Item",
+   "read_only": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "hold_reason",
+   "fieldtype": "Select",
+   "label": "Hold Reason",
+   "options": "CSP Failure\nCount Deviation\nHigh Count CV%\nExcessive Hairiness\nMoisture Variance\nForeign Fibre Contamination\nCustomer Complaint Investigation\nAudit Sample Inspection",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "reason_details",
+   "fieldtype": "Small Text",
+   "label": "Reason Details",
+   "reqd": 1
+  },
+  {
+   "fieldname": "column_break_yqh",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "held_by",
+   "fieldtype": "Link",
+   "label": "Held By",
+   "options": "User",
+   "default": "Administrator"
+  },
+  {
+   "fieldname": "affected_quantity_kg",
+   "fieldtype": "Float",
+   "label": "Affected Quantity (kg)",
+   "precision": "2",
+   "read_only": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "affected_cartons",
+   "fieldtype": "Int",
+   "label": "Affected Cartons",
+   "read_only": 1
+  },
+  {
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "label": "Hold Status",
+   "options": "Active Hold\nReleased\nScrapped",
+   "default": "Active Hold",
+   "read_only": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "amended_from",
+   "fieldtype": "Link",
+   "label": "Amended From",
+   "options": "Yarn Quality Hold",
+   "no_copy": 1,
+   "print_hide": 1,
+   "read_only": 1
+  }
+ ],
+ "issingle": 0,
+ "istable": 0,
+ "modified": "2026-11-11 10:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Fibre Spinning and Yarn",
+ "name": "Yarn Quality Hold",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "read": 1,
+   "write": 1,
+   "submit": 1,
+   "cancel": 1,
+   "delete": 1,
+   "role": "System Manager"
+  }
+ ],
+ "autoname": "YQH-.YYYY.-.#####",
+ "is_submittable": 1
+}

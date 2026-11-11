@@ -1,0 +1,200 @@
+{
+ "actions": [],
+ "creation": "2026-11-11 10:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "posting_date",
+  "posting_time",
+  "fibre_lot",
+  "fibre_type",
+  "fibre_origin",
+  "supplier",
+  "delivery_note_no",
+  "warehouse",
+  "bales_count",
+  "column_break_inw",
+  "gross_weight_kg",
+  "tare_weight_kg",
+  "net_weight_kg",
+  "moisture_probe_percent",
+  "standard_moisture_regain_percent",
+  "commercial_dry_weight_kg",
+  "invoice_weight_kg",
+  "weight_variance_kg",
+  "weight_variance_percent",
+  "remarks",
+  "amended_from"
+ ],
+ "fields": [
+  {
+   "fieldname": "posting_date",
+   "fieldtype": "Date",
+   "label": "Posting Date",
+   "default": "Today",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "posting_time",
+   "fieldtype": "Time",
+   "label": "Posting Time"
+  },
+  {
+   "fieldname": "fibre_lot",
+   "fieldtype": "Link",
+   "label": "Fibre Lot",
+   "options": "Fibre Lot",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "fibre_type",
+   "fieldtype": "Link",
+   "label": "Fibre Type",
+   "options": "Fibre Type",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "fibre_origin",
+   "fieldtype": "Link",
+   "label": "Fibre Origin",
+   "options": "Fibre Origin"
+  },
+  {
+   "fieldname": "supplier",
+   "fieldtype": "Link",
+   "label": "Supplier / Ginning Mill",
+   "options": "Supplier",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "delivery_note_no",
+   "fieldtype": "Data",
+   "label": "Delivery Note / Challan No",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "warehouse",
+   "fieldtype": "Link",
+   "label": "Receiving Warehouse",
+   "options": "Warehouse",
+   "reqd": 1
+  },
+  {
+   "fieldname": "bales_count",
+   "fieldtype": "Int",
+   "label": "Bales Count",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "column_break_inw",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "gross_weight_kg",
+   "fieldtype": "Float",
+   "label": "Scale Gross Weight (kg)",
+   "precision": "2",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "tare_weight_kg",
+   "fieldtype": "Float",
+   "label": "Scale Tare Weight (kg)",
+   "precision": "2",
+   "reqd": 1,
+   "default": "0.0"
+  },
+  {
+   "fieldname": "net_weight_kg",
+   "fieldtype": "Float",
+   "label": "Physical Net Weight (kg)",
+   "precision": "2",
+   "read_only": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "moisture_probe_percent",
+   "fieldtype": "Float",
+   "label": "Moisture Probe %",
+   "precision": "2",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "standard_moisture_regain_percent",
+   "fieldtype": "Float",
+   "label": "Std Moisture Regain %",
+   "precision": "2",
+   "default": "8.5"
+  },
+  {
+   "fieldname": "commercial_dry_weight_kg",
+   "fieldtype": "Float",
+   "label": "Commercial Dry Weight (kg)",
+   "precision": "2",
+   "read_only": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "invoice_weight_kg",
+   "fieldtype": "Float",
+   "label": "Invoice Weight (kg)",
+   "precision": "2"
+  },
+  {
+   "fieldname": "weight_variance_kg",
+   "fieldtype": "Float",
+   "label": "Weight Variance (kg)",
+   "precision": "2",
+   "read_only": 1
+  },
+  {
+   "fieldname": "weight_variance_percent",
+   "fieldtype": "Float",
+   "label": "Weight Variance %",
+   "precision": "2",
+   "read_only": 1
+  },
+  {
+   "fieldname": "remarks",
+   "fieldtype": "Small Text",
+   "label": "Remarks"
+  },
+  {
+   "fieldname": "amended_from",
+   "fieldtype": "Link",
+   "label": "Amended From",
+   "options": "Fibre Inward",
+   "no_copy": 1,
+   "print_hide": 1,
+   "read_only": 1
+  }
+ ],
+ "issingle": 0,
+ "istable": 0,
+ "modified": "2026-11-11 10:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Fibre Spinning and Yarn",
+ "name": "Fibre Inward",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "read": 1,
+   "write": 1,
+   "submit": 1,
+   "cancel": 1,
+   "delete": 1,
+   "role": "System Manager"
+  }
+ ],
+ "autoname": "FIB-INW-.YYYY.-.#####",
+ "is_submittable": 1
+}

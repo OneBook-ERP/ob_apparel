@@ -1,0 +1,149 @@
+{
+ "actions": [],
+ "creation": "2026-11-11 10:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "log_date",
+  "shift",
+  "machine",
+  "operator_name",
+  "production_order",
+  "column_break_sml",
+  "run_hours",
+  "idle_hours",
+  "doff_count",
+  "gps_production_rate",
+  "total_hank_reading",
+  "produced_weight_kg",
+  "power_consumption_kwh",
+  "pneumafil_waste_kg",
+  "stoppage_reason",
+  "remarks"
+ ],
+ "fields": [
+  {
+   "fieldname": "log_date",
+   "fieldtype": "Date",
+   "label": "Log Date",
+   "default": "Today",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "shift",
+   "fieldtype": "Link",
+   "label": "Shift",
+   "options": "Shift Master",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "machine",
+   "fieldtype": "Link",
+   "label": "Machine",
+   "options": "Machine Master",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "operator_name",
+   "fieldtype": "Data",
+   "label": "Operator Name",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "production_order",
+   "fieldtype": "Link",
+   "label": "Spinning Production Order",
+   "options": "Spinning Production Order"
+  },
+  {
+   "fieldname": "column_break_sml",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "run_hours",
+   "fieldtype": "Float",
+   "label": "Run Hours",
+   "precision": "2",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "idle_hours",
+   "fieldtype": "Float",
+   "label": "Idle Hours",
+   "precision": "2",
+   "default": "0.0"
+  },
+  {
+   "fieldname": "doff_count",
+   "fieldtype": "Int",
+   "label": "Doff Count",
+   "reqd": 1,
+   "default": "0",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "gps_production_rate",
+   "fieldtype": "Float",
+   "label": "GPS (Grams/Spindle/8h)",
+   "precision": "2",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "total_hank_reading",
+   "fieldtype": "Float",
+   "label": "Hank Counter Reading",
+   "precision": "2"
+  },
+  {
+   "fieldname": "produced_weight_kg",
+   "fieldtype": "Float",
+   "label": "Produced Weight (kg)",
+   "precision": "2"
+  },
+  {
+   "fieldname": "power_consumption_kwh",
+   "fieldtype": "Float",
+   "label": "Power Consumed (kWh)",
+   "precision": "2"
+  },
+  {
+   "fieldname": "pneumafil_waste_kg",
+   "fieldtype": "Float",
+   "label": "Pneumafil Waste (kg)",
+   "precision": "2"
+  },
+  {
+   "fieldname": "stoppage_reason",
+   "fieldtype": "Select",
+   "label": "Stoppage Reason",
+   "options": "None\nPower Failure\nRoving Runout\nTape Breakage\nMechanical Breakdown\nElectrical Fault\nCleaning / Doffing",
+   "default": "None"
+  },
+  {
+   "fieldname": "remarks",
+   "fieldtype": "Small Text",
+   "label": "Remarks"
+  }
+ ],
+ "issingle": 0,
+ "istable": 0,
+ "modified": "2026-11-11 10:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Fibre Spinning and Yarn",
+ "name": "Spinning Machine Log",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "read": 1,
+   "write": 1,
+   "delete": 1,
+   "role": "System Manager"
+  }
+ ],
+ "autoname": "SML-.YYYY.-.#####"
+}

@@ -1,0 +1,119 @@
+{
+ "actions": [],
+ "creation": "2026-11-11 10:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "posting_date",
+  "yarn_lot",
+  "yarn_item",
+  "yarn_test_report",
+  "average_csp",
+  "column_break_yap",
+  "approval_status",
+  "approved_by",
+  "concession_notes",
+  "remarks",
+  "amended_from"
+ ],
+ "fields": [
+  {
+   "fieldname": "posting_date",
+   "fieldtype": "Date",
+   "label": "Posting Date",
+   "default": "Today",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "yarn_lot",
+   "fieldtype": "Link",
+   "label": "Yarn Lot",
+   "options": "Yarn Lot",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "yarn_item",
+   "fieldtype": "Link",
+   "label": "Yarn Item",
+   "options": "Yarn Item",
+   "read_only": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "yarn_test_report",
+   "fieldtype": "Link",
+   "label": "Yarn Test Report",
+   "options": "Yarn Test Report",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "average_csp",
+   "fieldtype": "Float",
+   "label": "Average CSP",
+   "precision": "1",
+   "read_only": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "column_break_yap",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "approval_status",
+   "fieldtype": "Select",
+   "label": "Approval Status",
+   "options": "Released\nConditional Release With Concession\nRejected",
+   "default": "Released",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "approved_by",
+   "fieldtype": "Link",
+   "label": "Approved By",
+   "options": "User"
+  },
+  {
+   "fieldname": "concession_notes",
+   "fieldtype": "Small Text",
+   "label": "Concession Notes / Justification"
+  },
+  {
+   "fieldname": "remarks",
+   "fieldtype": "Small Text",
+   "label": "Remarks"
+  },
+  {
+   "fieldname": "amended_from",
+   "fieldtype": "Link",
+   "label": "Amended From",
+   "options": "Yarn Approval",
+   "no_copy": 1,
+   "print_hide": 1,
+   "read_only": 1
+  }
+ ],
+ "issingle": 0,
+ "istable": 0,
+ "modified": "2026-11-11 10:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Fibre Spinning and Yarn",
+ "name": "Yarn Approval",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "read": 1,
+   "write": 1,
+   "submit": 1,
+   "cancel": 1,
+   "delete": 1,
+   "role": "System Manager"
+  }
+ ],
+ "autoname": "YAP-.YYYY.-.#####",
+ "is_submittable": 1
+}

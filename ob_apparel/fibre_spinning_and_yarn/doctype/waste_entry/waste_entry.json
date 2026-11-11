@@ -1,0 +1,192 @@
+{
+ "actions": [],
+ "creation": "2026-11-11 10:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "entry_date",
+  "production_order",
+  "warehouse",
+  "input_fibre_kg",
+  "good_production_kg",
+  "column_break_waste",
+  "blowroom_waste_kg",
+  "carding_waste_kg",
+  "comber_noil_kg",
+  "drawing_roving_waste_kg",
+  "ring_frame_pneumafil_kg",
+  "winding_hard_waste_kg",
+  "section_reconciliation",
+  "total_waste_kg",
+  "waste_percentage",
+  "mass_balance_variance_kg",
+  "invisible_loss_percentage",
+  "reconciliation_status",
+  "remarks",
+  "amended_from"
+ ],
+ "fields": [
+  {
+   "fieldname": "entry_date",
+   "fieldtype": "Date",
+   "label": "Entry Date",
+   "default": "Today",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "production_order",
+   "fieldtype": "Link",
+   "label": "Production Order",
+   "options": "Spinning Production Order",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "warehouse",
+   "fieldtype": "Link",
+   "label": "Waste Warehouse",
+   "options": "Warehouse",
+   "reqd": 1
+  },
+  {
+   "fieldname": "input_fibre_kg",
+   "fieldtype": "Float",
+   "label": "Input Fibre Net (kg)",
+   "precision": "2",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "good_production_kg",
+   "fieldtype": "Float",
+   "label": "Good Yarn Produced (kg)",
+   "precision": "2",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "column_break_waste",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "blowroom_waste_kg",
+   "fieldtype": "Float",
+   "label": "Stage 1: Blowroom Waste (kg)",
+   "precision": "2",
+   "default": "0.0"
+  },
+  {
+   "fieldname": "carding_waste_kg",
+   "fieldtype": "Float",
+   "label": "Stage 2: Carding Waste (kg)",
+   "precision": "2",
+   "default": "0.0"
+  },
+  {
+   "fieldname": "comber_noil_kg",
+   "fieldtype": "Float",
+   "label": "Stage 3: Comber Noil (kg)",
+   "precision": "2",
+   "default": "0.0"
+  },
+  {
+   "fieldname": "drawing_roving_waste_kg",
+   "fieldtype": "Float",
+   "label": "Stage 4: Drawing/Roving Waste (kg)",
+   "precision": "2",
+   "default": "0.0"
+  },
+  {
+   "fieldname": "ring_frame_pneumafil_kg",
+   "fieldtype": "Float",
+   "label": "Stage 5: Ring Frame Pneumafil (kg)",
+   "precision": "2",
+   "default": "0.0"
+  },
+  {
+   "fieldname": "winding_hard_waste_kg",
+   "fieldtype": "Float",
+   "label": "Stage 6: Winding Hard Waste (kg)",
+   "precision": "2",
+   "default": "0.0"
+  },
+  {
+   "fieldname": "section_reconciliation",
+   "fieldtype": "Section Break",
+   "label": "Mass Balance Reconciliation"
+  },
+  {
+   "fieldname": "total_waste_kg",
+   "fieldtype": "Float",
+   "label": "Total Waste (kg)",
+   "precision": "2",
+   "read_only": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "waste_percentage",
+   "fieldtype": "Float",
+   "label": "Total Waste %",
+   "precision": "2",
+   "read_only": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "mass_balance_variance_kg",
+   "fieldtype": "Float",
+   "label": "Mass Balance Variance / Invisible Loss (kg)",
+   "precision": "2",
+   "read_only": 1
+  },
+  {
+   "fieldname": "invisible_loss_percentage",
+   "fieldtype": "Float",
+   "label": "Invisible Loss %",
+   "precision": "2",
+   "read_only": 1
+  },
+  {
+   "fieldname": "reconciliation_status",
+   "fieldtype": "Select",
+   "label": "Reconciliation Status",
+   "options": "Balanced\nUnexplained Variance Alert\nExcess Waste Alert",
+   "default": "Balanced",
+   "read_only": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "remarks",
+   "fieldtype": "Small Text",
+   "label": "Remarks"
+  },
+  {
+   "fieldname": "amended_from",
+   "fieldtype": "Link",
+   "label": "Amended From",
+   "options": "Waste Entry",
+   "no_copy": 1,
+   "print_hide": 1,
+   "read_only": 1
+  }
+ ],
+ "issingle": 0,
+ "istable": 0,
+ "modified": "2026-11-11 10:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Fibre Spinning and Yarn",
+ "name": "Waste Entry",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "read": 1,
+   "write": 1,
+   "submit": 1,
+   "cancel": 1,
+   "delete": 1,
+   "role": "System Manager"
+  }
+ ],
+ "autoname": "WST-.YYYY.-.#####",
+ "is_submittable": 1
+}

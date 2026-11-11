@@ -1,0 +1,158 @@
+{
+ "actions": [],
+ "creation": "2026-11-11 10:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "yarn_item_code",
+  "yarn_item_name",
+  "erpnext_item",
+  "yarn_count",
+  "yarn_blend",
+  "shade",
+  "spinning_system",
+  "column_break_yi",
+  "tpi",
+  "twist_direction",
+  "standard_cone_weight_kg",
+  "cones_per_carton",
+  "standard_carton_weight_kg",
+  "stock_uom",
+  "min_csp_required",
+  "is_active",
+  "description"
+ ],
+ "fields": [
+  {
+   "fieldname": "yarn_item_code",
+   "fieldtype": "Data",
+   "label": "Yarn Item Code",
+   "reqd": 1,
+   "unique": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "yarn_item_name",
+   "fieldtype": "Data",
+   "label": "Yarn Item Name",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "erpnext_item",
+   "fieldtype": "Link",
+   "label": "ERPNext Stock Item",
+   "options": "Item",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "yarn_count",
+   "fieldtype": "Link",
+   "label": "Yarn Count",
+   "options": "Yarn Count Master",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "yarn_blend",
+   "fieldtype": "Link",
+   "label": "Yarn Blend",
+   "options": "Yarn Blend Master",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "shade",
+   "fieldtype": "Link",
+   "label": "Shade",
+   "options": "Shade Master"
+  },
+  {
+   "fieldname": "spinning_system",
+   "fieldtype": "Select",
+   "label": "Spinning System",
+   "options": "Ring Spinning\nCompact Ring Spinning\nRotor / Open End\nVortex / Air Jet\nCarded\nCombed",
+   "default": "Ring Spinning"
+  },
+  {
+   "fieldname": "column_break_yi",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "tpi",
+   "fieldtype": "Float",
+   "label": "Nominal TPI",
+   "precision": "2"
+  },
+  {
+   "fieldname": "twist_direction",
+   "fieldtype": "Select",
+   "label": "Twist Direction",
+   "options": "Z Twist\nS Twist",
+   "default": "Z Twist"
+  },
+  {
+   "fieldname": "standard_cone_weight_kg",
+   "fieldtype": "Float",
+   "label": "Std Cone Weight (kg)",
+   "precision": "3",
+   "default": "1.890"
+  },
+  {
+   "fieldname": "cones_per_carton",
+   "fieldtype": "Int",
+   "label": "Cones / Carton",
+   "default": "24"
+  },
+  {
+   "fieldname": "standard_carton_weight_kg",
+   "fieldtype": "Float",
+   "label": "Std Carton Weight (kg)",
+   "precision": "2",
+   "default": "45.36"
+  },
+  {
+   "fieldname": "stock_uom",
+   "fieldtype": "Link",
+   "label": "Stock UOM",
+   "options": "UOM",
+   "default": "Kg"
+  },
+  {
+   "fieldname": "min_csp_required",
+   "fieldtype": "Float",
+   "label": "Minimum CSP Required",
+   "precision": "1",
+   "default": "2800.0"
+  },
+  {
+   "fieldname": "is_active",
+   "fieldtype": "Check",
+   "label": "Is Active",
+   "default": "1",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "description",
+   "fieldtype": "Small Text",
+   "label": "Description"
+  }
+ ],
+ "issingle": 0,
+ "istable": 0,
+ "modified": "2026-11-11 10:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Fibre Spinning and Yarn",
+ "name": "Yarn Item",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "read": 1,
+   "write": 1,
+   "delete": 1,
+   "role": "System Manager"
+  }
+ ],
+ "autoname": "field:yarn_item_code"
+}

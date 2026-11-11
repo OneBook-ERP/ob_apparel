@@ -1,0 +1,120 @@
+{
+ "actions": [],
+ "creation": "2026-11-11 10:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "posting_date",
+  "blend_order",
+  "fibre_lot",
+  "source_warehouse",
+  "target_warehouse",
+  "column_break_bi",
+  "bales_issued",
+  "net_weight_issued_kg",
+  "average_micronaire",
+  "remarks",
+  "amended_from"
+ ],
+ "fields": [
+  {
+   "fieldname": "posting_date",
+   "fieldtype": "Date",
+   "label": "Posting Date",
+   "default": "Today",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "blend_order",
+   "fieldtype": "Link",
+   "label": "Blend Order",
+   "options": "Blend Order",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "fibre_lot",
+   "fieldtype": "Link",
+   "label": "Fibre Lot",
+   "options": "Fibre Lot",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "source_warehouse",
+   "fieldtype": "Link",
+   "label": "Source Warehouse",
+   "options": "Warehouse",
+   "reqd": 1
+  },
+  {
+   "fieldname": "target_warehouse",
+   "fieldtype": "Link",
+   "label": "Target Warehouse (Blowroom WIP)",
+   "options": "Warehouse",
+   "reqd": 1
+  },
+  {
+   "fieldname": "column_break_bi",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "bales_issued",
+   "fieldtype": "Int",
+   "label": "Bales Issued",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "net_weight_issued_kg",
+   "fieldtype": "Float",
+   "label": "Net Weight Issued (kg)",
+   "precision": "2",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "average_micronaire",
+   "fieldtype": "Float",
+   "label": "Average Micronaire",
+   "precision": "2",
+   "read_only": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "remarks",
+   "fieldtype": "Small Text",
+   "label": "Remarks"
+  },
+  {
+   "fieldname": "amended_from",
+   "fieldtype": "Link",
+   "label": "Amended From",
+   "options": "Blend Issue",
+   "no_copy": 1,
+   "print_hide": 1,
+   "read_only": 1
+  }
+ ],
+ "issingle": 0,
+ "istable": 0,
+ "modified": "2026-11-11 10:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Fibre Spinning and Yarn",
+ "name": "Blend Issue",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "read": 1,
+   "write": 1,
+   "submit": 1,
+   "cancel": 1,
+   "delete": 1,
+   "role": "System Manager"
+  }
+ ],
+ "autoname": "BLI-.YYYY.-.#####",
+ "is_submittable": 1
+}
