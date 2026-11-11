@@ -1,0 +1,105 @@
+{
+ "doctype": "DocType",
+ "name": "Order Budget",
+ "module": "Costing and Budgeting",
+ "custom": 0,
+ "is_submittable": 1,
+ "istable": 0,
+ "autoname": "naming_series:",
+ "naming_rule": "By \"Naming Series\" field",
+ "permissions": [
+  {
+   "role": "System Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "submit": 1,
+   "cancel": 1
+  }
+ ],
+ "fields": [
+  {
+   "fieldname": "naming_series",
+   "fieldtype": "Select",
+   "options": "OBDG-.YYYY.-.#####",
+   "label": "Series",
+   "reqd": 1
+  },
+  {
+   "fieldname": "style",
+   "fieldtype": "Link",
+   "options": "Style Master",
+   "label": "Style",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "costing_sheet",
+   "fieldtype": "Link",
+   "options": "Pre Costing Sheet",
+   "label": "Costing Sheet",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "order_quantity",
+   "fieldtype": "Int",
+   "label": "Order Quantity",
+   "reqd": 1
+  },
+  {
+   "fieldname": "budgeted_fabric_cost",
+   "fieldtype": "Float",
+   "label": "Budgeted Fabric Cost",
+   "reqd": 1
+  },
+  {
+   "fieldname": "budgeted_trim_cost",
+   "fieldtype": "Float",
+   "label": "Budgeted Trim Cost",
+   "reqd": 1
+  },
+  {
+   "fieldname": "budgeted_cm_cost",
+   "fieldtype": "Float",
+   "label": "Budgeted CM Cost",
+   "reqd": 1
+  },
+  {
+   "fieldname": "total_budget",
+   "fieldtype": "Float",
+   "label": "Total Budget",
+   "read_only": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "actual_cost_incurred",
+   "fieldtype": "Float",
+   "label": "Actual Cost Incurred",
+   "default": 0.0,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "variance",
+   "fieldtype": "Float",
+   "label": "Variance",
+   "read_only": 1
+  },
+  {
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "options": "Active\nClosed\nOver-Budget Alert",
+   "label": "Status",
+   "default": "Active",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "amended_from",
+   "fieldtype": "Link",
+   "options": "Order Budget",
+   "label": "Amended From",
+   "read_only": 1
+  }
+ ]
+}

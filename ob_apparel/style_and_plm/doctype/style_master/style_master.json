@@ -1,0 +1,91 @@
+{
+ "doctype": "DocType",
+ "name": "Style Master",
+ "module": "Style and PLM",
+ "custom": 0,
+ "is_submittable": 0,
+ "istable": 0,
+ "autoname": "field:style_code",
+ "naming_rule": "By fieldname",
+ "permissions": [
+  {
+   "role": "System Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "submit": 0,
+   "cancel": 0
+  }
+ ],
+ "fields": [
+  {
+   "fieldname": "style_code",
+   "fieldtype": "Data",
+   "label": "Style Code",
+   "reqd": 1,
+   "unique": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "style_name",
+   "fieldtype": "Data",
+   "label": "Style Name",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "buyer",
+   "fieldtype": "Data",
+   "label": "Buyer",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "season",
+   "fieldtype": "Select",
+   "options": "Spring/Summer\nAutumn/Winter\nResort\nPre-Fall\nCore",
+   "label": "Season",
+   "default": "Spring/Summer"
+  },
+  {
+   "fieldname": "division",
+   "fieldtype": "Select",
+   "options": "Menswear\nWomenswear\nKids\nActivewear\nLoungewear",
+   "label": "Division",
+   "default": "Menswear"
+  },
+  {
+   "fieldname": "product_category",
+   "fieldtype": "Select",
+   "options": "T-Shirt\nPolo Shirt\nHoodie\nJogger\nDress\nLegging",
+   "label": "Product Category",
+   "default": "T-Shirt",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "size_scale",
+   "fieldtype": "Link",
+   "options": "Size Scale",
+   "label": "Size Scale",
+   "reqd": 1
+  },
+  {
+   "fieldname": "primary_fabric_type",
+   "fieldtype": "Link",
+   "options": "Fabric Type",
+   "label": "Primary Fabric Type"
+  },
+  {
+   "fieldname": "target_smv",
+   "fieldtype": "Float",
+   "label": "Target SMV"
+  },
+  {
+   "fieldname": "lead_time_days",
+   "fieldtype": "Int",
+   "label": "Lead Time Days",
+   "default": 45
+  }
+ ]
+}

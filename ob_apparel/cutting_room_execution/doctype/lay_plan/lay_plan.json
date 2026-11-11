@@ -1,0 +1,85 @@
+{
+ "doctype": "DocType",
+ "name": "Lay Plan",
+ "module": "Cutting Room Execution",
+ "custom": 0,
+ "is_submittable": 1,
+ "istable": 0,
+ "autoname": "naming_series:",
+ "naming_rule": "By \"Naming Series\" field",
+ "permissions": [
+  {
+   "role": "System Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "submit": 1,
+   "cancel": 1
+  }
+ ],
+ "fields": [
+  {
+   "fieldname": "naming_series",
+   "fieldtype": "Select",
+   "options": "LAY-.YYYY.-.#####",
+   "label": "Series",
+   "reqd": 1
+  },
+  {
+   "fieldname": "marker",
+   "fieldtype": "Link",
+   "options": "Marker Planning",
+   "label": "Marker Planning",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "style",
+   "fieldtype": "Link",
+   "options": "Style Master",
+   "label": "Style",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "cutting_table",
+   "fieldtype": "Data",
+   "label": "Cutting Table",
+   "default": "Table-01"
+  },
+  {
+   "fieldname": "total_plies",
+   "fieldtype": "Int",
+   "label": "Total Plies",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "total_fabric_weight_kg",
+   "fieldtype": "Float",
+   "label": "Total Fabric Weight (kg)",
+   "read_only": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "total_meters_spread",
+   "fieldtype": "Float",
+   "label": "Total Meters Spread",
+   "read_only": 1
+  },
+  {
+   "fieldname": "rolls",
+   "fieldtype": "Table",
+   "options": "Lay Plan Roll Item",
+   "label": "Spreading Rolls"
+  },
+  {
+   "fieldname": "amended_from",
+   "fieldtype": "Link",
+   "options": "Lay Plan",
+   "label": "Amended From",
+   "read_only": 1
+  }
+ ]
+}

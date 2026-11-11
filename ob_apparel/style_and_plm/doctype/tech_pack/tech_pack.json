@@ -1,0 +1,90 @@
+{
+ "doctype": "DocType",
+ "name": "Tech Pack",
+ "module": "Style and PLM",
+ "custom": 0,
+ "is_submittable": 1,
+ "istable": 0,
+ "autoname": "naming_series:",
+ "naming_rule": "By \"Naming Series\" field",
+ "permissions": [
+  {
+   "role": "System Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "submit": 1,
+   "cancel": 1
+  }
+ ],
+ "fields": [
+  {
+   "fieldname": "naming_series",
+   "fieldtype": "Select",
+   "options": "TP-.YYYY.-.#####",
+   "label": "Series",
+   "reqd": 1
+  },
+  {
+   "fieldname": "style",
+   "fieldtype": "Link",
+   "options": "Style Master",
+   "label": "Style",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "revision_no",
+   "fieldtype": "Data",
+   "label": "Revision No",
+   "default": "Rev 1.0",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "stitch_spi",
+   "fieldtype": "Int",
+   "label": "Stitches Per Inch (SPI)",
+   "default": 12
+  },
+  {
+   "fieldname": "seam_spec",
+   "fieldtype": "Data",
+   "label": "Seam Specification",
+   "default": "4-Thread Overlock / Flatlock"
+  },
+  {
+   "fieldname": "approved_by",
+   "fieldtype": "Link",
+   "options": "User",
+   "label": "Approved By"
+  },
+  {
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "options": "Draft\nApproved\nSuperseded",
+   "label": "Status",
+   "default": "Draft",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "bom_lines",
+   "fieldtype": "Table",
+   "options": "Tech Pack BOM Line",
+   "label": "Bill of Materials"
+  },
+  {
+   "fieldname": "measurement_specs",
+   "fieldtype": "Table",
+   "options": "Measurement Spec",
+   "label": "Measurement Specs"
+  },
+  {
+   "fieldname": "amended_from",
+   "fieldtype": "Link",
+   "options": "Tech Pack",
+   "label": "Amended From",
+   "read_only": 1
+  }
+ ]
+}

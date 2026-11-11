@@ -1,0 +1,114 @@
+{
+ "doctype": "DocType",
+ "name": "Cut Bundle",
+ "module": "Cutting Room Execution",
+ "custom": 0,
+ "is_submittable": 1,
+ "istable": 0,
+ "autoname": "field:bundle_barcode",
+ "naming_rule": "By fieldname",
+ "permissions": [
+  {
+   "role": "System Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "submit": 1,
+   "cancel": 1
+  }
+ ],
+ "fields": [
+  {
+   "fieldname": "bundle_barcode",
+   "fieldtype": "Data",
+   "label": "Bundle Barcode (QR)",
+   "reqd": 1,
+   "unique": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "cut_order",
+   "fieldtype": "Link",
+   "options": "Cut Order",
+   "label": "Cut Order",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "style",
+   "fieldtype": "Link",
+   "options": "Style Master",
+   "label": "Style",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "colorway",
+   "fieldtype": "Link",
+   "options": "Colorway",
+   "label": "Colorway"
+  },
+  {
+   "fieldname": "size",
+   "fieldtype": "Data",
+   "label": "Size",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "bundle_sequence",
+   "fieldtype": "Int",
+   "label": "Bundle Sequence No",
+   "reqd": 1
+  },
+  {
+   "fieldname": "ply_start",
+   "fieldtype": "Int",
+   "label": "Ply Start",
+   "reqd": 1
+  },
+  {
+   "fieldname": "ply_end",
+   "fieldtype": "Int",
+   "label": "Ply End",
+   "reqd": 1
+  },
+  {
+   "fieldname": "quantity",
+   "fieldtype": "Int",
+   "label": "Bundle Quantity (Pcs)",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "current_department",
+   "fieldtype": "Select",
+   "options": "Cutting Room\nSewing Line\nFinishing\nQuality Audit",
+   "label": "Department",
+   "default": "Cutting Room",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "options": "Cut\nIssued to Line\nIn Sewing\nCompleted\nRework",
+   "label": "Status",
+   "default": "Cut",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "components",
+   "fieldtype": "Table",
+   "options": "Cut Bundle Item",
+   "label": "Component Parts"
+  },
+  {
+   "fieldname": "amended_from",
+   "fieldtype": "Link",
+   "options": "Cut Bundle",
+   "label": "Amended From",
+   "read_only": 1
+  }
+ ]
+}

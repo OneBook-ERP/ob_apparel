@@ -1,0 +1,97 @@
+{
+ "doctype": "DocType",
+ "name": "Cut Order",
+ "module": "Cutting Room Execution",
+ "custom": 0,
+ "is_submittable": 1,
+ "istable": 0,
+ "autoname": "naming_series:",
+ "naming_rule": "By \"Naming Series\" field",
+ "permissions": [
+  {
+   "role": "System Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "submit": 1,
+   "cancel": 1
+  }
+ ],
+ "fields": [
+  {
+   "fieldname": "naming_series",
+   "fieldtype": "Select",
+   "options": "CO-.YYYY.-.#####",
+   "label": "Series",
+   "reqd": 1
+  },
+  {
+   "fieldname": "style",
+   "fieldtype": "Link",
+   "options": "Style Master",
+   "label": "Style",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "lay_plan",
+   "fieldtype": "Link",
+   "options": "Lay Plan",
+   "label": "Lay Plan",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "order_quantity",
+   "fieldtype": "Int",
+   "label": "Order Quantity",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "sample_approval_pp",
+   "fieldtype": "Link",
+   "options": "Sample Approval",
+   "label": "PP Sample Approval"
+  },
+  {
+   "fieldname": "gate_g3_status",
+   "fieldtype": "Select",
+   "options": "Gate G3 Cleared\nGate G3 Blocked",
+   "label": "Gate G3 PP Clearance",
+   "read_only": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "gate_g5_status",
+   "fieldtype": "Select",
+   "options": "Gate G5 Cleared for Cutting\nGate G5 Blocked",
+   "label": "Gate G5 Cutting Clearance",
+   "read_only": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "cut_quantity",
+   "fieldtype": "Int",
+   "label": "Total Cut Quantity",
+   "read_only": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "options": "Draft\nPlanned\nCut In Progress\nCompleted\nCancelled",
+   "label": "Status",
+   "default": "Draft",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "amended_from",
+   "fieldtype": "Link",
+   "options": "Cut Order",
+   "label": "Amended From",
+   "read_only": 1
+  }
+ ]
+}

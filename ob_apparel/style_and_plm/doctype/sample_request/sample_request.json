@@ -1,0 +1,92 @@
+{
+ "doctype": "DocType",
+ "name": "Sample Request",
+ "module": "Style and PLM",
+ "custom": 0,
+ "is_submittable": 1,
+ "istable": 0,
+ "autoname": "naming_series:",
+ "naming_rule": "By \"Naming Series\" field",
+ "permissions": [
+  {
+   "role": "System Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "submit": 1,
+   "cancel": 1
+  }
+ ],
+ "fields": [
+  {
+   "fieldname": "naming_series",
+   "fieldtype": "Select",
+   "options": "SREQ-.YYYY.-.#####",
+   "label": "Series",
+   "reqd": 1
+  },
+  {
+   "fieldname": "style",
+   "fieldtype": "Link",
+   "options": "Style Master",
+   "label": "Style",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "sample_type",
+   "fieldtype": "Select",
+   "options": "Proto Sample\nFit Sample\nSize Set Sample\nPre-Production (PP) Sample\nPhoto Shoot Sample",
+   "label": "Sample Type",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "size",
+   "fieldtype": "Data",
+   "label": "Sample Size",
+   "reqd": 1,
+   "default": "M"
+  },
+  {
+   "fieldname": "colorway",
+   "fieldtype": "Link",
+   "options": "Colorway",
+   "label": "Colorway"
+  },
+  {
+   "fieldname": "quantity",
+   "fieldtype": "Int",
+   "label": "Quantity",
+   "default": 1
+  },
+  {
+   "fieldname": "requested_by",
+   "fieldtype": "Data",
+   "label": "Requested By"
+  },
+  {
+   "fieldname": "target_date",
+   "fieldtype": "Date",
+   "label": "Target Delivery Date",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "options": "Requested\nIn Development\nDispatched\nEvaluated",
+   "label": "Status",
+   "default": "Requested",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "amended_from",
+   "fieldtype": "Link",
+   "options": "Sample Request",
+   "label": "Amended From",
+   "read_only": 1
+  }
+ ]
+}

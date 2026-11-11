@@ -1,0 +1,90 @@
+{
+ "doctype": "DocType",
+ "name": "Fabric Relaxation Log",
+ "module": "Cutting Room Execution",
+ "custom": 0,
+ "is_submittable": 1,
+ "istable": 0,
+ "autoname": "naming_series:",
+ "naming_rule": "By \"Naming Series\" field",
+ "permissions": [
+  {
+   "role": "System Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "submit": 1,
+   "cancel": 1
+  }
+ ],
+ "fields": [
+  {
+   "fieldname": "naming_series",
+   "fieldtype": "Select",
+   "options": "RELAX-.YYYY.-.#####",
+   "label": "Series",
+   "reqd": 1
+  },
+  {
+   "fieldname": "fabric_roll",
+   "fieldtype": "Link",
+   "options": "Fabric Roll",
+   "label": "Fabric Roll",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "unroll_date",
+   "fieldtype": "Date",
+   "label": "Unroll Date",
+   "reqd": 1
+  },
+  {
+   "fieldname": "unroll_time",
+   "fieldtype": "Time",
+   "label": "Unroll Time",
+   "reqd": 1
+  },
+  {
+   "fieldname": "relax_end_date",
+   "fieldtype": "Date",
+   "label": "Relaxation End Date",
+   "reqd": 1
+  },
+  {
+   "fieldname": "relax_end_time",
+   "fieldtype": "Time",
+   "label": "Relaxation End Time",
+   "reqd": 1
+  },
+  {
+   "fieldname": "total_relaxation_hours",
+   "fieldtype": "Float",
+   "label": "Total Relaxation Hours",
+   "read_only": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "required_relaxation_hours",
+   "fieldtype": "Float",
+   "label": "Required Hours",
+   "default": 24.0
+  },
+  {
+   "fieldname": "relaxation_status",
+   "fieldtype": "Select",
+   "options": "Completed - Sufficient\nIncomplete - Rejected",
+   "label": "Relaxation Status",
+   "read_only": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "amended_from",
+   "fieldtype": "Link",
+   "options": "Fabric Relaxation Log",
+   "label": "Amended From",
+   "read_only": 1
+  }
+ ]
+}

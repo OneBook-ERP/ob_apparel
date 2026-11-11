@@ -1,0 +1,54 @@
+{
+ "doctype": "DocType",
+ "name": "Lay Plan Roll Item",
+ "module": "Cutting Room Execution",
+ "custom": 0,
+ "is_submittable": 0,
+ "istable": 1,
+ "autoname": null,
+ "naming_rule": "Random",
+ "permissions": [],
+ "fields": [
+  {
+   "fieldname": "fabric_roll",
+   "fieldtype": "Link",
+   "options": "Fabric Roll",
+   "label": "Fabric Roll",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "start_weight_kg",
+   "fieldtype": "Float",
+   "label": "Start Weight (kg)",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "end_weight_kg",
+   "fieldtype": "Float",
+   "label": "End / Remnant Weight (kg)",
+   "default": 0.0
+  },
+  {
+   "fieldname": "consumed_weight_kg",
+   "fieldtype": "Float",
+   "label": "Consumed Weight (kg)",
+   "read_only": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "plies_spread",
+   "fieldtype": "Int",
+   "label": "Plies Spread",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "end_loss_meters",
+   "fieldtype": "Float",
+   "label": "End Loss (m)",
+   "default": 0.2
+  }
+ ]
+}

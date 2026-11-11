@@ -1,0 +1,105 @@
+{
+ "doctype": "DocType",
+ "name": "Cutting Room Wastage Entry",
+ "module": "Cutting Room Execution",
+ "custom": 0,
+ "is_submittable": 1,
+ "istable": 0,
+ "autoname": "naming_series:",
+ "naming_rule": "By \"Naming Series\" field",
+ "permissions": [
+  {
+   "role": "System Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "submit": 1,
+   "cancel": 1
+  }
+ ],
+ "fields": [
+  {
+   "fieldname": "naming_series",
+   "fieldtype": "Select",
+   "options": "CWST-.YYYY.-.#####",
+   "label": "Series",
+   "reqd": 1
+  },
+  {
+   "fieldname": "cut_order",
+   "fieldtype": "Link",
+   "options": "Cut Order",
+   "label": "Cut Order",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "total_input_fabric_kg",
+   "fieldtype": "Float",
+   "label": "Total Input Fabric (kg)",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "cut_parts_weight_kg",
+   "fieldtype": "Float",
+   "label": "Cut Parts Net Weight (kg)",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "end_loss_kg",
+   "fieldtype": "Float",
+   "label": "End Bits Loss (kg)",
+   "default": 0.0
+  },
+  {
+   "fieldname": "side_cutting_kg",
+   "fieldtype": "Float",
+   "label": "Side Scrap / Sweepings (kg)",
+   "default": 0.0
+  },
+  {
+   "fieldname": "remnants_kg",
+   "fieldtype": "Float",
+   "label": "Usable Remnants (kg)",
+   "default": 0.0
+  },
+  {
+   "fieldname": "total_wastage_kg",
+   "fieldtype": "Float",
+   "label": "Total Wastage (kg)",
+   "read_only": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "wastage_percentage",
+   "fieldtype": "Float",
+   "label": "Wastage %",
+   "read_only": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "mass_balance_variance_kg",
+   "fieldtype": "Float",
+   "label": "Mass Balance Variance (kg)",
+   "read_only": 1
+  },
+  {
+   "fieldname": "mass_balance_status",
+   "fieldtype": "Select",
+   "options": "Balanced\nUnbalanced Discrepancy",
+   "label": "Mass Balance Status",
+   "read_only": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "amended_from",
+   "fieldtype": "Link",
+   "options": "Cutting Room Wastage Entry",
+   "label": "Amended From",
+   "read_only": 1
+  }
+ ]
+}

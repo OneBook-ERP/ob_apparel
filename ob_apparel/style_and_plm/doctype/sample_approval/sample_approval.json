@@ -1,0 +1,100 @@
+{
+ "doctype": "DocType",
+ "name": "Sample Approval",
+ "module": "Style and PLM",
+ "custom": 0,
+ "is_submittable": 1,
+ "istable": 0,
+ "autoname": "naming_series:",
+ "naming_rule": "By \"Naming Series\" field",
+ "permissions": [
+  {
+   "role": "System Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "submit": 1,
+   "cancel": 1
+  }
+ ],
+ "fields": [
+  {
+   "fieldname": "naming_series",
+   "fieldtype": "Select",
+   "options": "SAPR-.YYYY.-.#####",
+   "label": "Series",
+   "reqd": 1
+  },
+  {
+   "fieldname": "sample_request",
+   "fieldtype": "Link",
+   "options": "Sample Request",
+   "label": "Sample Request",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "style",
+   "fieldtype": "Link",
+   "options": "Style Master",
+   "label": "Style",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "sample_type",
+   "fieldtype": "Select",
+   "options": "Proto Sample\nFit Sample\nSize Set Sample\nPre-Production (PP) Sample\nPhoto Shoot Sample",
+   "label": "Sample Type",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "evaluation_date",
+   "fieldtype": "Date",
+   "label": "Evaluation Date",
+   "reqd": 1
+  },
+  {
+   "fieldname": "evaluator",
+   "fieldtype": "Data",
+   "label": "Buyer / QA Evaluator",
+   "reqd": 1
+  },
+  {
+   "fieldname": "fit_decision",
+   "fieldtype": "Select",
+   "options": "Approved\nApproved with Comments\nRejected - Resubmit",
+   "label": "Fit Decision",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "gate_g3_status",
+   "fieldtype": "Select",
+   "options": "Gate G3 Approved\nGate G3 Pending\nGate G3 Rejected",
+   "label": "Gate G3 PP Status",
+   "read_only": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "comments",
+   "fieldtype": "Small Text",
+   "label": "Buyer Comments"
+  },
+  {
+   "fieldname": "measurement_audits",
+   "fieldtype": "Table",
+   "options": "Sample Measurement Audit",
+   "label": "Measurement Audits"
+  },
+  {
+   "fieldname": "amended_from",
+   "fieldtype": "Link",
+   "options": "Sample Approval",
+   "label": "Amended From",
+   "read_only": 1
+  }
+ ]
+}

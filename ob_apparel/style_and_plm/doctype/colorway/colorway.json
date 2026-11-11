@@ -1,0 +1,50 @@
+{
+ "doctype": "DocType",
+ "name": "Colorway",
+ "module": "Style and PLM",
+ "custom": 0,
+ "is_submittable": 0,
+ "istable": 0,
+ "autoname": "field:colorway_code",
+ "naming_rule": "By fieldname",
+ "permissions": [
+  {
+   "role": "System Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "submit": 0,
+   "cancel": 0
+  }
+ ],
+ "fields": [
+  {
+   "fieldname": "colorway_code",
+   "fieldtype": "Data",
+   "label": "Colorway Code",
+   "reqd": 1,
+   "unique": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "colorway_name",
+   "fieldtype": "Data",
+   "label": "Colorway Name",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "shade",
+   "fieldtype": "Link",
+   "options": "Shade Master",
+   "label": "Shade Master",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "pantone_ref",
+   "fieldtype": "Data",
+   "label": "Pantone Reference"
+  }
+ ]
+}

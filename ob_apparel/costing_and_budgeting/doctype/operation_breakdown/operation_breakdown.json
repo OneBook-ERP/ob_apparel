@@ -1,0 +1,71 @@
+{
+ "doctype": "DocType",
+ "name": "Operation Breakdown",
+ "module": "Costing and Budgeting",
+ "custom": 0,
+ "is_submittable": 1,
+ "istable": 0,
+ "autoname": "naming_series:",
+ "naming_rule": "By \"Naming Series\" field",
+ "permissions": [
+  {
+   "role": "System Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "submit": 1,
+   "cancel": 1
+  }
+ ],
+ "fields": [
+  {
+   "fieldname": "naming_series",
+   "fieldtype": "Select",
+   "options": "OBD-.YYYY.-.#####",
+   "label": "Series",
+   "reqd": 1
+  },
+  {
+   "fieldname": "style",
+   "fieldtype": "Link",
+   "options": "Style Master",
+   "label": "Style",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "total_smv",
+   "fieldtype": "Float",
+   "label": "Total Standard Minute Value (SMV)",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "cost_per_minute",
+   "fieldtype": "Float",
+   "label": "Factory Cost per Minute",
+   "default": 0.12
+  },
+  {
+   "fieldname": "total_cm_cost",
+   "fieldtype": "Float",
+   "label": "Total CM Cost",
+   "read_only": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "target_pieces_per_hour",
+   "fieldtype": "Float",
+   "label": "Target Pieces / Hour",
+   "read_only": 1
+  },
+  {
+   "fieldname": "amended_from",
+   "fieldtype": "Link",
+   "options": "Operation Breakdown",
+   "label": "Amended From",
+   "read_only": 1
+  }
+ ]
+}

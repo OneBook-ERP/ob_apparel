@@ -1,0 +1,118 @@
+{
+ "doctype": "DocType",
+ "name": "Pre Costing Sheet",
+ "module": "Costing and Budgeting",
+ "custom": 0,
+ "is_submittable": 1,
+ "istable": 0,
+ "autoname": "naming_series:",
+ "naming_rule": "By \"Naming Series\" field",
+ "permissions": [
+  {
+   "role": "System Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "submit": 1,
+   "cancel": 1
+  }
+ ],
+ "fields": [
+  {
+   "fieldname": "naming_series",
+   "fieldtype": "Select",
+   "options": "COST-.YYYY.-.#####",
+   "label": "Series",
+   "reqd": 1
+  },
+  {
+   "fieldname": "style",
+   "fieldtype": "Link",
+   "options": "Style Master",
+   "label": "Style",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "order_quantity",
+   "fieldtype": "Int",
+   "label": "Order Quantity",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "currency",
+   "fieldtype": "Data",
+   "label": "Currency",
+   "default": "USD"
+  },
+  {
+   "fieldname": "total_fabric_cost",
+   "fieldtype": "Float",
+   "label": "Total Fabric Cost / Pc",
+   "read_only": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "total_trim_cost",
+   "fieldtype": "Float",
+   "label": "Total Trim Cost / Pc",
+   "read_only": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "total_cm_cost",
+   "fieldtype": "Float",
+   "label": "Total CM Cost / Pc",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "other_costs",
+   "fieldtype": "Float",
+   "label": "Other Direct Costs / Pc",
+   "default": 0.0
+  },
+  {
+   "fieldname": "margin_pct",
+   "fieldtype": "Float",
+   "label": "Profit Margin %",
+   "default": 15.0
+  },
+  {
+   "fieldname": "fob_price",
+   "fieldtype": "Float",
+   "label": "Calculated FOB Price / Pc",
+   "read_only": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "options": "Draft\nSubmitted\nApproved\nRejected",
+   "label": "Status",
+   "default": "Draft",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "fabrics",
+   "fieldtype": "Table",
+   "options": "Pre Costing Fabric Item",
+   "label": "Fabric Breakdown"
+  },
+  {
+   "fieldname": "trims",
+   "fieldtype": "Table",
+   "options": "Pre Costing Trim Item",
+   "label": "Trim Breakdown"
+  },
+  {
+   "fieldname": "amended_from",
+   "fieldtype": "Link",
+   "options": "Pre Costing Sheet",
+   "label": "Amended From",
+   "read_only": 1
+  }
+ ]
+}

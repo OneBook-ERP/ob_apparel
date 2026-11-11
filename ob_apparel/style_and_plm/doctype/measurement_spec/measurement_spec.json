@@ -1,0 +1,48 @@
+{
+ "doctype": "DocType",
+ "name": "Measurement Spec",
+ "module": "Style and PLM",
+ "custom": 0,
+ "is_submittable": 0,
+ "istable": 1,
+ "autoname": null,
+ "naming_rule": "Random",
+ "permissions": [],
+ "fields": [
+  {
+   "fieldname": "pom_code",
+   "fieldtype": "Data",
+   "label": "POM Code",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "point_of_measure",
+   "fieldtype": "Data",
+   "label": "Point of Measure",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "size",
+   "fieldtype": "Data",
+   "label": "Size",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "target_dimension_cm",
+   "fieldtype": "Float",
+   "label": "Target (cm)",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "tolerance_plus_minus_cm",
+   "fieldtype": "Float",
+   "label": "Tolerance (+/- cm)",
+   "default": 0.5,
+   "in_list_view": 1
+  }
+ ]
+}
