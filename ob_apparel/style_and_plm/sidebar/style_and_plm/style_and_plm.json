@@ -3,7 +3,7 @@
  "creation": "2026-11-11 10:00:00.000000",
  "docstatus": 0,
  "doctype": "Sidebar",
- "header_icon": "shirt-duotone",
+ "header_icon": "shirt",
  "idx": 0,
  "items": [
   {
@@ -132,7 +132,7 @@
    "show_arrow": 0,
    "type": "Link",
    "link_to": "Sample Approval",
-   "icon": "check-circle"
+   "icon": "circle-check"
   },
   {
    "added": 0,
@@ -148,10 +148,10 @@
    "show_arrow": 0,
    "type": "Link",
    "link_to": "Production Handover",
-   "icon": "check-square"
+   "icon": "square-check"
   }
  ],
- "modified": "2026-11-11 11:10:00.000000",
+ "modified": "2026-11-11 11:15:00.000000",
  "modified_by": "Administrator",
  "module": "Style and PLM",
  "name": "Style and PLM",

@@ -230,7 +230,7 @@
    "open_in_new_tab": 0,
    "show_arrow": 0,
    "type": "Section Break",
-   "icon": "check-circle"
+   "icon": "circle-check"
   },
   {
    "added": 0,
@@ -398,7 +398,7 @@
    "link_to": "Yarn Quality and CSP Matrix Report"
   }
  ],
- "modified": "2026-11-11 11:10:00.000000",
+ "modified": "2026-11-11 11:15:00.000000",
  "modified_by": "Administrator",
  "module": "Fibre Spinning and Yarn",
  "name": "Fibre Spinning and Yarn",

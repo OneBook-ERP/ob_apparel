@@ -3,7 +3,7 @@
  "creation": "2026-11-11 10:00:00.000000",
  "docstatus": 0,
  "doctype": "Sidebar",
- "header_icon": "box-duotone",
+ "header_icon": "box",
  "idx": 0,
  "items": [
   {
@@ -203,7 +203,7 @@
    "link_to": "Roll Weight vs Delivery Variance"
   }
  ],
- "modified": "2026-11-11 11:10:00.000000",
+ "modified": "2026-11-11 11:15:00.000000",
  "modified_by": "Administrator",
  "module": "Fabric and Roll Control",
  "name": "Fabric and Roll Control",
