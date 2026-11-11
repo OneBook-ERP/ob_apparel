@@ -50,13 +50,10 @@ This skill codifies the architectural discipline for developing enterprise Frapp
 - **Module Def Scrubbing:**
   Module names must match folder names under `frappe.scrub(module_name)`. Avoid commas in module definitions (e.g. `Fibre Spinning and Yarn` maps cleanly to `fibre_spinning_and_yarn`).
 
-### 2.2 Frappe v16 Standard Dock & Sidebar Architecture
-- **Dock Integration:** Every standalone or host app in Frappe v16 must define its standard Dock record at `apps/<app>/<app>/dock/<app>/<app>.json`.
+### 2.2 Frappe v16 Standard Dock Integration
+- Every standalone or host app in Frappe v16 must define its standard Dock record at `apps/<app>/<app>/dock/<app>/<app>.json`.
 - Navigation items must specify `link_type` ("Sidebar" or "Workspace"), `link_to`, `title`, and `icon`.
 - Route in `hooks.py` must point to `/desk/<workspace_slug>` rather than legacy `/app/<workspace_slug>`.
-- **Standard Module Sidebars:** Every module linked from Dock must ship an explicit standard `Sidebar` document under `apps/<app>/<app>/<module>/sidebar/<sidebar>/<sidebar>.json`.
-- **Preventing Flat Fallback UI:** Without a standard `Sidebar` JSON, Frappe defaults to a 'computed sidebar' that flattens all module DocTypes into an unorganized alphabetical list with plain bullet icons.
-- **Hierarchical Navigation Pattern:** Define `Section Break` entries (`type: "Section Break"`, `collapsible: 1`, `indent: 1`, `icon: "<icon>"`) followed by child links (`child: 1`, `link_type: "DocType"` or `"Report"`) to group models into logical clusters (e.g. Raw Materials, Operations, Quality Approvals, Reports) with clean chevron toggles.
 
 ### 2.3 Submittable Document Lifecycle
 - Submittable documents must have `is_submittable: 1` and `amended_from` link field.

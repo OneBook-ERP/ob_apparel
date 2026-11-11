@@ -1,0 +1,30 @@
+{
+  "name": "ob_apparel",
+  "version": "1.0.0",
+  "description": "Textile and Apparel Manufacturing ERP for Frappe / ERPNext",
+  "main": "index.js",
+  "directories": {
+    "doc": "docs"
+  },
+  "scripts": {
+    "test:e2e": "playwright test",
+    "test:e2e:ui": "playwright test --ui",
+    "test:e2e:headed": "playwright test --headed",
+    "test:e2e:report": "playwright show-report"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/OneBook-ERP/ob_apparel.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/OneBook-ERP/ob_apparel/issues"
+  },
+  "homepage": "https://github.com/OneBook-ERP/ob_apparel#readme",
+  "devDependencies": {
+    "@playwright/test": "^1.65.0"
+  }
+}

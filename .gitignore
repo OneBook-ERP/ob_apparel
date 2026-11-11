@@ -53,3 +53,8 @@ jspm_packages/
 
 # Aider AI Chat
 .aider*
+
+# Playwright Test Artifacts
+playwright-report/
+test-results/
+tests/e2e_playwright/.auth/
