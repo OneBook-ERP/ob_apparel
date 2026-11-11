@@ -1,67 +1,69 @@
 {
- "doctype": "DocType",
- "name": "Production Handover",
- "module": "Style and PLM",
- "custom": 0,
- "is_submittable": 1,
- "istable": 0,
+ "actions": [],
  "autoname": "naming_series:",
- "naming_rule": "By \"Naming Series\" field",
- "permissions": [
-  {
-   "role": "System Manager",
-   "read": 1,
-   "write": 1,
-   "create": 1,
-   "delete": 1,
-   "submit": 1,
-   "cancel": 1
-  }
+ "creation": "2026-11-11 16:32:58.197042",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "naming_series",
+  "style",
+  "customer_inquiry",
+  "approved_tech_pack",
+  "approved_sample",
+  "buyer_po",
+  "sales_order",
+  "order_quantity",
+  "delivery_date",
+  "stitch_spi",
+  "seam_type",
+  "fabric_details",
+  "status",
+  "amended_from"
  ],
  "fields": [
   {
    "fieldname": "naming_series",
    "fieldtype": "Select",
-   "options": "PHO-.YYYY.-.#####",
    "label": "Series",
+   "options": "PHO-.YYYY.-.#####",
    "reqd": 1
   },
   {
    "fieldname": "style",
    "fieldtype": "Link",
-   "options": "Style Master",
+   "in_list_view": 1,
    "label": "Style Master",
-   "reqd": 1,
-   "in_list_view": 1
+   "options": "Style Master",
+   "reqd": 1
   },
   {
    "fieldname": "customer_inquiry",
    "fieldtype": "Link",
-   "options": "Customer Inquiry",
+   "in_list_view": 1,
    "label": "Source Customer Inquiry",
-   "in_list_view": 1
+   "options": "Customer Inquiry"
   },
   {
    "fieldname": "approved_tech_pack",
    "fieldtype": "Link",
-   "options": "Tech Pack",
+   "in_list_view": 1,
    "label": "Approved Tech Pack",
-   "reqd": 1,
-   "in_list_view": 1
+   "options": "Tech Pack",
+   "reqd": 1
   },
   {
    "fieldname": "approved_sample",
    "fieldtype": "Link",
-   "options": "Sample Approval",
+   "in_list_view": 1,
    "label": "Approved Sample (Gate G3)",
-   "reqd": 1,
-   "in_list_view": 1
+   "options": "Sample Approval",
+   "reqd": 1
   },
   {
    "fieldname": "buyer_po",
    "fieldtype": "Data",
-   "label": "Buyer PO Number",
-   "in_list_view": 1
+   "in_list_view": 1,
+   "label": "Buyer PO Number"
   },
   {
    "fieldname": "sales_order",
@@ -71,16 +73,16 @@
   {
    "fieldname": "order_quantity",
    "fieldtype": "Int",
+   "in_list_view": 1,
    "label": "Bulk Order Quantity (pcs)",
-   "reqd": 1,
-   "in_list_view": 1
+   "reqd": 1
   },
   {
    "fieldname": "delivery_date",
    "fieldtype": "Date",
+   "in_list_view": 1,
    "label": "Delivery Date",
-   "reqd": 1,
-   "in_list_view": 1
+   "reqd": 1
   },
   {
    "fieldname": "stitch_spi",
@@ -100,19 +102,92 @@
    "label": "Fabric & Trims Specification Summary"
   },
   {
+   "default": "Draft",
    "fieldname": "status",
    "fieldtype": "Select",
-   "options": "Draft\nApproved for Bulk Production\nHanded Over to Factory",
+   "in_list_view": 1,
    "label": "Status",
-   "default": "Draft",
-   "in_list_view": 1
+   "options": "Draft\nApproved for Bulk Production\nHanded Over to Factory"
   },
   {
    "fieldname": "amended_from",
    "fieldtype": "Link",
-   "options": "Production Handover",
    "label": "Amended From",
+   "options": "Production Handover",
    "read_only": 1
   }
- ]
+ ],
+ "is_submittable": 1,
+ "links": [],
+ "modified": "2026-11-11 17:19:37.314270",
+ "modified_by": "Administrator",
+ "module": "Style and PLM",
+ "name": "Production Handover",
+ "naming_rule": "By \"Naming Series\" field",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "cancel": 1,
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "submit": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Apparel Merchandiser",
+   "share": 1,
+   "submit": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Cutting Supervisor",
+   "share": 1,
+   "submit": 1,
+   "write": 1
+  },
+  {
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Apparel QA Head",
+   "share": 1
+  },
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Export Officer",
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "row_format": "Dynamic",
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": []
 }

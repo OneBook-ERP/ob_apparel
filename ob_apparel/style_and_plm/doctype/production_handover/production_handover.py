@@ -33,10 +33,9 @@ class ProductionHandover(Document):
 			frappe.throw(_("Bulk Order Quantity must be greater than zero."))
 
 	def before_submit(self):
-		self.status = "Approved for Bulk Production"
+		self.status = "Handed Over to Factory"
 
 	def on_submit(self):
-		self.status = "Handed Over to Factory"
 		# Update linked Customer Inquiry status if exists
 		if self.customer_inquiry and frappe.db.exists("Customer Inquiry", self.customer_inquiry):
 			frappe.db.set_value("Customer Inquiry", self.customer_inquiry, "status", "Approved / Converted to Order")

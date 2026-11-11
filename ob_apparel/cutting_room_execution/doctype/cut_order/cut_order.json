@@ -13,9 +13,24 @@
    "read": 1,
    "write": 1,
    "create": 1,
-   "delete": 1,
    "submit": 1,
-   "cancel": 1
+   "cancel": 1,
+   "delete": 1
+  },
+  {
+   "role": "Cutting Supervisor",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "submit": 1
+  },
+  {
+   "role": "Apparel Merchandiser",
+   "read": 1
+  },
+  {
+   "role": "Apparel QA Head",
+   "read": 1
   }
  ],
  "fields": [
