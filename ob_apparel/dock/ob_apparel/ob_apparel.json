@@ -100,9 +100,17 @@
    "link_to": "Packing and Export Logistics",
    "link_type": "Sidebar",
    "title": "Packing & Export Logistics"
+  },
+  {
+   "added": 0,
+   "hidden": 0,
+   "icon": "users-switch",
+   "link_to": "Subcontracting Extension",
+   "link_type": "Sidebar",
+   "title": "Subcontracting Extension"
   }
  ],
- "modified": "2026-11-11 06:15:00.000000",
+ "modified": "2026-11-11 09:44:00.000000",
  "modified_by": "Administrator",
  "name": "ob_apparel",
  "owner": "Administrator",

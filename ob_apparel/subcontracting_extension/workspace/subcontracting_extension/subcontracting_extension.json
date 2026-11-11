@@ -1,0 +1,137 @@
+{
+ "app": "ob_apparel",
+ "charts": [],
+ "content": "[{\"id\": \"hd01\", \"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h4\\\"><b>Subcontracting Extension</b></span>\", \"col\": 12}}, {\"id\": \"sc01\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Job Work Challan\", \"col\": 3}}, {\"id\": \"sc02\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Job Work Loss Entry\", \"col\": 3}}, {\"id\": \"sc03\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Job Work Rate Card\", \"col\": 3}}, {\"id\": \"sc04\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Job Work Damage Claim\", \"col\": 3}}, {\"id\": \"sp01\", \"type\": \"spacer\", \"data\": {\"col\": 12}}, {\"id\": \"cd01\", \"type\": \"card\", \"data\": {\"card_name\": \"Subcontract Operations\", \"col\": 6}}, {\"id\": \"cd02\", \"type\": \"card\", \"data\": {\"card_name\": \"Quality & Vendor Governance\", \"col\": 6}}]",
+ "creation": "2026-11-11 09:45:00.000000",
+ "custom_blocks": [],
+ "docstatus": 0,
+ "doctype": "Workspace",
+ "for_user": "",
+ "hide_custom": 0,
+ "icon": "users-switch",
+ "idx": 0,
+ "is_hidden": 0,
+ "label": "Subcontracting Extension",
+ "links": [
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Subcontract Operations",
+   "link_count": 3,
+   "onboard": 0,
+   "type": "Card Break"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Job Work Challan",
+   "link_count": 0,
+   "link_to": "Job Work Challan",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Job Work Loss Entry",
+   "link_count": 0,
+   "link_to": "Job Work Loss Entry",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Job Work Rate Card",
+   "link_count": 0,
+   "link_to": "Job Work Rate Card",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Quality & Vendor Governance",
+   "link_count": 3,
+   "onboard": 0,
+   "type": "Card Break"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Job Work Damage Claim",
+   "link_count": 0,
+   "link_to": "Job Work Damage Claim",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Job Work Compliance",
+   "link_count": 0,
+   "link_to": "Job Work Compliance",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Job Work SLA",
+   "link_count": 0,
+   "link_to": "Job Work SLA",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  }
+ ],
+ "modified": "2026-11-11 09:45:00.000000",
+ "modified_by": "Administrator",
+ "module": "Subcontracting Extension",
+ "name": "Subcontracting Extension",
+ "owner": "Administrator",
+ "parent_page": "",
+ "public": 1,
+ "roles": [
+  {
+   "role": "System Manager"
+  }
+ ],
+ "sequence_id": 13.0,
+ "shortcuts": [
+  {
+   "color": "Blue",
+   "doc_view": "List",
+   "label": "Job Work Challan",
+   "link_to": "Job Work Challan",
+   "type": "DocType"
+  },
+  {
+   "color": "Green",
+   "doc_view": "List",
+   "label": "Job Work Loss Entry",
+   "link_to": "Job Work Loss Entry",
+   "type": "DocType"
+  },
+  {
+   "color": "Orange",
+   "doc_view": "List",
+   "label": "Job Work Rate Card",
+   "link_to": "Job Work Rate Card",
+   "type": "DocType"
+  },
+  {
+   "color": "Purple",
+   "doc_view": "List",
+   "label": "Job Work Damage Claim",
+   "link_to": "Job Work Damage Claim",
+   "type": "DocType"
+  }
+ ],
+ "title": "Subcontracting Extension"
+}

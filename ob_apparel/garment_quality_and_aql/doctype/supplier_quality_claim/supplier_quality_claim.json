@@ -1,0 +1,79 @@
+{
+ "doctype": "DocType",
+ "name": "Supplier Quality Claim",
+ "module": "Garment Quality and AQL",
+ "custom": 0,
+ "is_submittable": 1,
+ "istable": 0,
+ "permissions": [
+  {
+   "role": "System Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "submit": 1,
+   "cancel": 1
+  }
+ ],
+ "fields": [
+  {
+   "fieldname": "naming_series",
+   "fieldtype": "Select",
+   "label": "Series",
+   "options": "SQC-.YYYY.-.#####",
+   "reqd": 1
+  },
+  {
+   "fieldname": "supplier",
+   "fieldtype": "Data",
+   "label": "Supplier / Mill",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "raw_material_type",
+   "fieldtype": "Select",
+   "label": "Material Type",
+   "options": "Yarn Lot\nFabric Roll\nTrims / Accessories",
+   "default": "Fabric Roll",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "lot_or_roll_id",
+   "fieldtype": "Data",
+   "label": "Lot / Roll ID",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "rejected_quantity",
+   "fieldtype": "Float",
+   "label": "Rejected Quantity",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "claim_amount_inr",
+   "fieldtype": "Currency",
+   "label": "Claim Amount (INR)",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "reason",
+   "fieldtype": "Small Text",
+   "label": "Reason / Lab Test Failure",
+   "reqd": 1
+  },
+  {
+   "fieldname": "amended_from",
+   "fieldtype": "Link",
+   "label": "Amended From",
+   "options": "Supplier Quality Claim",
+   "read_only": 1
+  }
+ ],
+ "autoname": "naming_series:",
+ "naming_rule": "By \"Naming Series\" field"
+}

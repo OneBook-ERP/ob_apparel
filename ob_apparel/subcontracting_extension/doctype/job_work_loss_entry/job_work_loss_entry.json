@@ -1,0 +1,100 @@
+{
+ "doctype": "DocType",
+ "name": "Job Work Loss Entry",
+ "module": "Subcontracting Extension",
+ "custom": 0,
+ "is_submittable": 1,
+ "istable": 0,
+ "permissions": [
+  {
+   "role": "System Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "submit": 1,
+   "cancel": 1
+  }
+ ],
+ "fields": [
+  {
+   "fieldname": "naming_series",
+   "fieldtype": "Select",
+   "label": "Series",
+   "options": "JWLS-.YYYY.-.#####",
+   "reqd": 1
+  },
+  {
+   "fieldname": "job_work_challan",
+   "fieldtype": "Link",
+   "label": "Job Work Challan",
+   "options": "Job Work Challan",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "dispatched_panels",
+   "fieldtype": "Int",
+   "label": "Dispatched Panels",
+   "read_only": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "received_panels",
+   "fieldtype": "Int",
+   "label": "Received Panels",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "contracted_loss_cap_pct",
+   "fieldtype": "Float",
+   "label": "Contracted Loss Cap (%)",
+   "default": 2.0
+  },
+  {
+   "fieldname": "actual_loss_pct",
+   "fieldtype": "Float",
+   "label": "Actual Loss (%)",
+   "read_only": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "excess_loss_panels",
+   "fieldtype": "Int",
+   "label": "Excess Loss Panels",
+   "read_only": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "panel_cost_inr",
+   "fieldtype": "Currency",
+   "label": "Panel Cost (INR)",
+   "default": 85.0
+  },
+  {
+   "fieldname": "debit_note_amount",
+   "fieldtype": "Currency",
+   "label": "Debit Note Amount (INR)",
+   "read_only": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "label": "Status",
+   "options": "Within Tolerance\nExcess Loss Debit Triggered",
+   "read_only": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "amended_from",
+   "fieldtype": "Link",
+   "label": "Amended From",
+   "options": "Job Work Loss Entry",
+   "read_only": 1
+  }
+ ],
+ "autoname": "naming_series:",
+ "naming_rule": "By \"Naming Series\" field"
+}

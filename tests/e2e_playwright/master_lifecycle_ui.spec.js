@@ -19,8 +19,9 @@ test.describe('Human Manual Data Entry & Reactive Desk Calculations (TM01 - TM05
         }, { code: countCode });
 
         // Save form
-        await page.evaluate(() => cur_frm.save());
-        await page.waitForFunction(() => cur_frm.doc.__unsaved !== 1, { timeout: 10000 });
+        const saveButton = page.locator('.page-actions button:has-text("Save")');
+        await saveButton.click();
+        await page.waitForFunction(() => cur_frm && !cur_frm.is_dirty(), { timeout: 10000 });
 
         // Verify conversions calculated
         const denier = await page.evaluate(() => cur_frm.doc.denier);
@@ -54,8 +55,9 @@ test.describe('Human Manual Data Entry & Reactive Desk Calculations (TM01 - TM05
         });
 
         // Save doc
-        await page.evaluate(() => cur_frm.save());
-        await page.waitForFunction(() => cur_frm.doc.__unsaved !== 1, { timeout: 10000 });
+        const saveButton = page.locator('.page-actions button:has-text("Save")');
+        await saveButton.click();
+        await page.waitForFunction(() => cur_frm && !cur_frm.is_dirty(), { timeout: 10000 });
 
         const pts = await page.evaluate(() => cur_frm.doc.total_defect_points);
         const grade = await page.evaluate(() => cur_frm.doc.calculated_grade);
@@ -84,8 +86,9 @@ test.describe('Human Manual Data Entry & Reactive Desk Calculations (TM01 - TM05
         });
 
         // Save doc
-        await page.evaluate(() => cur_frm.save());
-        await page.waitForFunction(() => cur_frm.doc.__unsaved !== 1, { timeout: 10000 });
+        const saveButton = page.locator('.page-actions button:has-text("Save")');
+        await saveButton.click();
+        await page.waitForFunction(() => cur_frm && !cur_frm.is_dirty(), { timeout: 10000 });
 
         const dE = await page.evaluate(() => cur_frm.doc.delta_e);
         const g2Status = await page.evaluate(() => cur_frm.doc.gate_g2_status);

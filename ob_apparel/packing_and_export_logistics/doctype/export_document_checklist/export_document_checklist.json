@@ -1,0 +1,77 @@
+{
+ "doctype": "DocType",
+ "name": "Export Document Checklist",
+ "module": "Packing and Export Logistics",
+ "custom": 0,
+ "is_submittable": 1,
+ "istable": 0,
+ "permissions": [
+  {
+   "role": "System Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "submit": 1,
+   "cancel": 1
+  }
+ ],
+ "fields": [
+  {
+   "fieldname": "naming_series",
+   "fieldtype": "Select",
+   "label": "Series",
+   "options": "EDCK-.YYYY.-.#####",
+   "reqd": 1
+  },
+  {
+   "fieldname": "packing_list",
+   "fieldtype": "Link",
+   "label": "Export Packing List",
+   "options": "Export Packing List",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "commercial_invoice_verified",
+   "fieldtype": "Check",
+   "label": "Commercial Invoice Attached",
+   "default": 1
+  },
+  {
+   "fieldname": "customs_shipping_bill_ready",
+   "fieldtype": "Check",
+   "label": "Shipping Bill Verified",
+   "default": 1
+  },
+  {
+   "fieldname": "bill_of_lading_confirmed",
+   "fieldtype": "Check",
+   "label": "Bill of Lading Confirmed",
+   "default": 1
+  },
+  {
+   "fieldname": "certificate_of_origin_ready",
+   "fieldtype": "Check",
+   "label": "Certificate of Origin Ready",
+   "default": 1
+  },
+  {
+   "fieldname": "gate_out_clearance",
+   "fieldtype": "Select",
+   "label": "Gate-Out Status",
+   "options": "Cleared for Gate-Out\nBlocked - Docs Missing",
+   "read_only": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "amended_from",
+   "fieldtype": "Link",
+   "label": "Amended From",
+   "options": "Export Document Checklist",
+   "read_only": 1
+  }
+ ],
+ "autoname": "naming_series:",
+ "naming_rule": "By \"Naming Series\" field"
+}

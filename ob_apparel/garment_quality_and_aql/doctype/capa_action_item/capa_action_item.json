@@ -1,0 +1,48 @@
+{
+ "doctype": "DocType",
+ "name": "CAPA Action Item",
+ "module": "Garment Quality and AQL",
+ "custom": 0,
+ "is_submittable": 0,
+ "istable": 1,
+ "permissions": [],
+ "fields": [
+  {
+   "fieldname": "action_step",
+   "fieldtype": "Select",
+   "label": "Action Step",
+   "options": "Immediate Containment\nRoot Cause Elimination\nPermanent Corrective Action\nVerification of Effectiveness",
+   "default": "Immediate Containment",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "description",
+   "fieldtype": "Data",
+   "label": "Task Description",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "responsible_person",
+   "fieldtype": "Data",
+   "label": "Owner",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "target_date",
+   "fieldtype": "Date",
+   "label": "Target Date",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "label": "Status",
+   "options": "Open\nIn Progress\nCompleted",
+   "default": "Open",
+   "in_list_view": 1
+  }
+ ]
+}

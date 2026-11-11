@@ -19,6 +19,7 @@ test.describe('Workspace Content & Deep Navigation Tests', () => {
     { title: 'Garment Quality & AQL', name: 'Garment Quality and AQL' },
     { title: 'Garment Finishing', name: 'Garment Finishing' },
     { title: 'Packing & Export Logistics', name: 'Packing and Export Logistics' },
+    { title: 'Subcontracting Extension', name: 'Subcontracting Extension' },
   ];
 
   for (const ws of workspaces) {

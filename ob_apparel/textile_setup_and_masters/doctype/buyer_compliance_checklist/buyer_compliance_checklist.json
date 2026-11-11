@@ -1,0 +1,72 @@
+{
+ "doctype": "DocType",
+ "name": "Buyer Compliance Checklist",
+ "module": "Textile Setup and Masters",
+ "custom": 0,
+ "is_submittable": 0,
+ "istable": 0,
+ "permissions": [
+  {
+   "role": "System Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "submit": 0,
+   "cancel": 0
+  }
+ ],
+ "fields": [
+  {
+   "fieldname": "checklist_code",
+   "fieldtype": "Data",
+   "label": "Checklist Code",
+   "reqd": 1,
+   "unique": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "buyer",
+   "fieldtype": "Data",
+   "label": "Buyer",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "style",
+   "fieldtype": "Link",
+   "label": "Style",
+   "options": "Style Master",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "needle_detection_required",
+   "fieldtype": "Check",
+   "label": "Needle Detection 100% Required",
+   "default": 1
+  },
+  {
+   "fieldname": "rsl_mrsl_tested",
+   "fieldtype": "Check",
+   "label": "Zero Azo / Formaldehyde RSL Tested",
+   "default": 1
+  },
+  {
+   "fieldname": "barcode_scan_packing_verified",
+   "fieldtype": "Check",
+   "label": "Barcode Scan-to-Pack Verified",
+   "default": 1
+  },
+  {
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "label": "Status",
+   "options": "Compliant - Ready for Dispatch\nPending Verification",
+   "default": "Compliant - Ready for Dispatch",
+   "in_list_view": 1
+  }
+ ],
+ "autoname": "field:checklist_code",
+ "naming_rule": "By fieldname"
+}

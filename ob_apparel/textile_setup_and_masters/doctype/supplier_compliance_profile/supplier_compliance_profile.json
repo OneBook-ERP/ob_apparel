@@ -1,0 +1,74 @@
+{
+ "doctype": "DocType",
+ "name": "Supplier Compliance Profile",
+ "module": "Textile Setup and Masters",
+ "custom": 0,
+ "is_submittable": 0,
+ "istable": 0,
+ "permissions": [
+  {
+   "role": "System Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "submit": 0,
+   "cancel": 0
+  }
+ ],
+ "fields": [
+  {
+   "fieldname": "profile_code",
+   "fieldtype": "Data",
+   "label": "Profile Code",
+   "reqd": 1,
+   "unique": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "supplier",
+   "fieldtype": "Data",
+   "label": "Supplier / Subcontractor",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "supplier_tier",
+   "fieldtype": "Select",
+   "label": "Supplier Tier",
+   "options": "Tier 1: Garment Subcontractor\nTier 2: Dyeing & Finishing Mill\nTier 3: Yarn Spinning Mill",
+   "default": "Tier 1: Garment Subcontractor",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "oeko_tex_status",
+   "fieldtype": "Select",
+   "label": "OEKO-TEX Status",
+   "options": "Certified\nNot Certified\nIn Renewal",
+   "default": "Certified",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "social_audit_cleared",
+   "fieldtype": "Check",
+   "label": "SEDEX / WRAP Audit Cleared",
+   "default": 1
+  },
+  {
+   "fieldname": "child_labor_audit_passed",
+   "fieldtype": "Check",
+   "label": "Zero Child Labor Verified",
+   "default": 1
+  },
+  {
+   "fieldname": "clearance_status",
+   "fieldtype": "Select",
+   "label": "Clearance Status",
+   "options": "Approved for Orders\nQuarantine - On Hold\nBlacklisted",
+   "default": "Approved for Orders",
+   "in_list_view": 1
+  }
+ ],
+ "autoname": "field:profile_code",
+ "naming_rule": "By fieldname"
+}

@@ -1,0 +1,45 @@
+{
+ "doctype": "DocType",
+ "name": "Job Work Challan Item",
+ "module": "Subcontracting Extension",
+ "custom": 0,
+ "is_submittable": 0,
+ "istable": 1,
+ "permissions": [],
+ "fields": [
+  {
+   "fieldname": "bundle_barcode",
+   "fieldtype": "Link",
+   "label": "Cut Bundle",
+   "options": "Cut Bundle",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "style",
+   "fieldtype": "Link",
+   "label": "Style",
+   "options": "Style Master",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "colorway",
+   "fieldtype": "Data",
+   "label": "Colorway",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "panel_count",
+   "fieldtype": "Int",
+   "label": "Panel Pieces",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "gross_weight_kg",
+   "fieldtype": "Float",
+   "label": "Gross Weight (kg)",
+   "in_list_view": 1
+  }
+ ]
+}

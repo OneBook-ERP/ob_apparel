@@ -1,0 +1,67 @@
+{
+ "doctype": "DocType",
+ "name": "Certificate Master",
+ "module": "Textile Setup and Masters",
+ "custom": 0,
+ "is_submittable": 0,
+ "istable": 0,
+ "permissions": [
+  {
+   "role": "System Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "submit": 0,
+   "cancel": 0
+  }
+ ],
+ "fields": [
+  {
+   "fieldname": "certificate_code",
+   "fieldtype": "Data",
+   "label": "Certificate Code",
+   "reqd": 1,
+   "unique": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "certificate_type",
+   "fieldtype": "Select",
+   "label": "Certificate Type",
+   "options": "OEKO-TEX Standard 100\nGOTS (Global Organic Textile Standard)\nWRAP (Worldwide Responsible Accredited Production)\nSEDEX SMETA Social Audit\nFactory Operating License\nState Pollution Control Board (SPCB) CTO",
+   "default": "OEKO-TEX Standard 100",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "issuing_agency",
+   "fieldtype": "Data",
+   "label": "Issuing Agency",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "valid_from",
+   "fieldtype": "Date",
+   "label": "Valid From",
+   "reqd": 1
+  },
+  {
+   "fieldname": "valid_to",
+   "fieldtype": "Date",
+   "label": "Valid To",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "label": "Status",
+   "options": "Active\nExpiring Soon\nExpired",
+   "default": "Active",
+   "in_list_view": 1
+  }
+ ],
+ "autoname": "field:certificate_code",
+ "naming_rule": "By fieldname"
+}

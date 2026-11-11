@@ -1,0 +1,78 @@
+{
+ "doctype": "DocType",
+ "name": "Job Work Damage Claim",
+ "module": "Subcontracting Extension",
+ "custom": 0,
+ "is_submittable": 1,
+ "istable": 0,
+ "permissions": [
+  {
+   "role": "System Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "submit": 1,
+   "cancel": 1
+  }
+ ],
+ "fields": [
+  {
+   "fieldname": "naming_series",
+   "fieldtype": "Select",
+   "label": "Series",
+   "options": "JWDM-.YYYY.-.#####",
+   "reqd": 1
+  },
+  {
+   "fieldname": "job_work_challan",
+   "fieldtype": "Link",
+   "label": "Job Work Challan",
+   "options": "Job Work Challan",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "vendor",
+   "fieldtype": "Data",
+   "label": "Vendor",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "damaged_panels",
+   "fieldtype": "Int",
+   "label": "Damaged Panels",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "damage_type",
+   "fieldtype": "Select",
+   "label": "Damage Type",
+   "options": "Print Misregistration\nEmbroidery Needle Cut\nOil & Grease Stain\nHeat Press Scorching",
+   "default": "Print Misregistration",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "claim_amount",
+   "fieldtype": "Currency",
+   "label": "Claim Amount (INR)",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "remarks",
+   "fieldtype": "Small Text",
+   "label": "Remarks"
+  },
+  {
+   "fieldname": "amended_from",
+   "fieldtype": "Link",
+   "label": "Amended From",
+   "options": "Job Work Damage Claim",
+   "read_only": 1
+  }
+ ],
+ "autoname": "naming_series:",
+ "naming_rule": "By \"Naming Series\" field"
+}

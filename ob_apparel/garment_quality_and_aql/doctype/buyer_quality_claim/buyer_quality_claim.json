@@ -1,0 +1,87 @@
+{
+ "doctype": "DocType",
+ "name": "Buyer Quality Claim",
+ "module": "Garment Quality and AQL",
+ "custom": 0,
+ "is_submittable": 1,
+ "istable": 0,
+ "permissions": [
+  {
+   "role": "System Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "submit": 1,
+   "cancel": 1
+  }
+ ],
+ "fields": [
+  {
+   "fieldname": "naming_series",
+   "fieldtype": "Select",
+   "label": "Series",
+   "options": "BQC-.YYYY.-.#####",
+   "reqd": 1
+  },
+  {
+   "fieldname": "buyer",
+   "fieldtype": "Data",
+   "label": "Buyer",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "style",
+   "fieldtype": "Link",
+   "label": "Style",
+   "options": "Style Master",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "source_audit",
+   "fieldtype": "Link",
+   "label": "Source AQL Audit",
+   "options": "AQL Inspection Audit",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "defective_pieces",
+   "fieldtype": "Int",
+   "label": "Defective Pieces",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "claim_value_usd",
+   "fieldtype": "Currency",
+   "label": "Claim Value (USD)",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "capa",
+   "fieldtype": "Link",
+   "label": "Linked CAPA",
+   "options": "CAPA"
+  },
+  {
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "label": "Status",
+   "options": "Open\nUnder Dispute\nSettled",
+   "default": "Open",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "amended_from",
+   "fieldtype": "Link",
+   "label": "Amended From",
+   "options": "Buyer Quality Claim",
+   "read_only": 1
+  }
+ ],
+ "autoname": "naming_series:",
+ "naming_rule": "By \"Naming Series\" field"
+}

@@ -246,6 +246,39 @@ def run_phase3_lifecycle():
 	cwaste.submit()
 
 	# -------------------------------------------------------------------------
+	# STAGE 3.5: TM06 Subcontracting Extension (Panel Embroidery Dispatch & Loss Reconciliation)
+	# -------------------------------------------------------------------------
+	print("[STAGE 3.5] TM06: Subcontracting Annexure Challan & Process Loss Verification...")
+	jwc = frappe.get_doc({
+		"doctype": "Job Work Challan",
+		"vendor": "Apex Embroidery Hub",
+		"vendor_gstin": "33AABCT1332L1Z1",
+		"operation_type": "Computer Embroidery",
+		"dispatch_date": today(),
+		"vehicle_no": "TN-38-BZ-4412",
+		"items": [
+			{
+				"bundle_barcode": bundles[0].name,
+				"style": style.name,
+				"colorway": cw_code,
+				"panel_count": 25,
+				"gross_weight_kg": 6.2
+			}
+		]
+	}).insert(ignore_permissions=True)
+	jwc.submit()
+	print(f"  --> Job Work Challan {jwc.name}: Dispatched 25 panels for Embroidery. Status: {jwc.status}")
+
+	jw_loss = frappe.get_doc({
+		"doctype": "Job Work Loss Entry",
+		"job_work_challan": jwc.name,
+		"received_panels": 25,
+		"contracted_loss_cap_pct": 2.0,
+		"panel_cost_inr": 85.0
+	}).insert(ignore_permissions=True)
+	print(f"  --> Job Work Return Reconciled: Received {jw_loss.received_panels}/25 panels. Status: {jw_loss.status}")
+
+	# -------------------------------------------------------------------------
 	# STAGE 4: TM10 Sewing Floor Execution & Gate G6 Sequential QR Scanning
 	# -------------------------------------------------------------------------
 	print("[STAGE 4/7] TM10: Line Loading, Sewing Floor Issue & Gate G6 Sequential Bundle Scans...")
@@ -478,6 +511,29 @@ def run_phase3_lifecycle():
 	plist.submit()
 	audit_trail["packing_list"] = plist.name
 	print(f"  --> Export Packing List {plist.name}: Gate G8 Clearance = {plist.gate_g8_status}")
+
+	# Buyer & Export Compliance Checklist Verification
+	bcomp = frappe.get_doc({
+		"doctype": "Buyer Compliance Checklist",
+		"checklist_code": f"BCHK-{rnd}",
+		"buyer": style.buyer,
+		"style": style.name,
+		"needle_detection_required": 1,
+		"rsl_mrsl_tested": 1,
+		"barcode_scan_packing_verified": 1
+	}).insert(ignore_permissions=True)
+	print(f"  --> Buyer Compliance Checklist {bcomp.name}: Status = {bcomp.status}")
+
+	edck = frappe.get_doc({
+		"doctype": "Export Document Checklist",
+		"packing_list": plist.name,
+		"commercial_invoice_verified": 1,
+		"customs_shipping_bill_ready": 1,
+		"bill_of_lading_confirmed": 1,
+		"certificate_of_origin_ready": 1
+	}).insert(ignore_permissions=True)
+	edck.submit()
+	print(f"  --> Export Document Checklist {edck.name}: Gate-Out Clearance = {edck.gate_out_clearance}")
 
 	# Commercial Export Invoice
 	cinv = frappe.get_doc({

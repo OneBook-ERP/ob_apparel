@@ -1,0 +1,47 @@
+{
+ "doctype": "DocType",
+ "name": "Sewing Line Allocation Item",
+ "module": "Sewing Floor",
+ "custom": 0,
+ "is_submittable": 0,
+ "istable": 1,
+ "permissions": [],
+ "fields": [
+  {
+   "fieldname": "workstation_no",
+   "fieldtype": "Int",
+   "label": "Workstation No",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "operator_id",
+   "fieldtype": "Link",
+   "label": "Operator",
+   "options": "Operator Skill Matrix",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "machine_type",
+   "fieldtype": "Select",
+   "label": "Machine",
+   "options": "Single Needle Lockstitch\nOverlock 4-Thread\nFlatlock 5-Thread\nButtonhole Machine\nFeed Off the Arm\nManual Iron",
+   "default": "Single Needle Lockstitch",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "operation_sequence",
+   "fieldtype": "Int",
+   "label": "Op Seq",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "operation_name",
+   "fieldtype": "Data",
+   "label": "Operation Name",
+   "in_list_view": 1
+  }
+ ]
+}

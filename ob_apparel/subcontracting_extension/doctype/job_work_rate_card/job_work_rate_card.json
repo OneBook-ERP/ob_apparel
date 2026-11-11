@@ -1,0 +1,65 @@
+{
+ "doctype": "DocType",
+ "name": "Job Work Rate Card",
+ "module": "Subcontracting Extension",
+ "custom": 0,
+ "is_submittable": 0,
+ "istable": 0,
+ "permissions": [
+  {
+   "role": "System Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "submit": 0,
+   "cancel": 0
+  }
+ ],
+ "fields": [
+  {
+   "fieldname": "rate_card_code",
+   "fieldtype": "Data",
+   "label": "Rate Card Code",
+   "reqd": 1,
+   "unique": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "vendor",
+   "fieldtype": "Data",
+   "label": "Subcontractor / Vendor",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "operation_type",
+   "fieldtype": "Select",
+   "label": "Operation",
+   "options": "Computer Embroidery\nScreen Printing\nDigital Sublimation\nGarment Washing\nHand Beading / Sequins\nPleating",
+   "default": "Computer Embroidery",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "rate_per_piece",
+   "fieldtype": "Currency",
+   "label": "Rate per Piece (INR)",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "process_loss_allowance_pct",
+   "fieldtype": "Float",
+   "label": "Process Loss Cap (%)",
+   "default": 2.0
+  },
+  {
+   "fieldname": "effective_from",
+   "fieldtype": "Date",
+   "label": "Effective From",
+   "reqd": 1
+  }
+ ],
+ "autoname": "field:rate_card_code",
+ "naming_rule": "By fieldname"
+}
