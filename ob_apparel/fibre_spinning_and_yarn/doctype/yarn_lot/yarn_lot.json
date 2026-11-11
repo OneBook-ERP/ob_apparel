@@ -1,6 +1,7 @@
 {
  "actions": [],
- "creation": "2026-11-11 10:00:00.000000",
+ "autoname": "field:lot_number",
+ "creation": "2026-11-11 10:00:00",
  "doctype": "DocType",
  "engine": "InnoDB",
  "field_order": [
@@ -28,18 +29,18 @@
   {
    "fieldname": "lot_number",
    "fieldtype": "Data",
+   "in_list_view": 1,
    "label": "Lot Number",
    "reqd": 1,
-   "unique": 1,
-   "in_list_view": 1
+   "unique": 1
   },
   {
    "fieldname": "yarn_item",
    "fieldtype": "Link",
+   "in_list_view": 1,
    "label": "Yarn Item",
    "options": "Yarn Item",
-   "reqd": 1,
-   "in_list_view": 1
+   "reqd": 1
   },
   {
    "fieldname": "production_order",
@@ -55,59 +56,59 @@
    "reqd": 1
   },
   {
+   "default": "Quarantine Hold",
    "fieldname": "qc_status",
    "fieldtype": "Select",
+   "in_list_view": 1,
    "label": "QC Status",
    "options": "Quarantine Hold\nReleased\nRejected",
-   "default": "Quarantine Hold",
-   "reqd": 1,
-   "in_list_view": 1
+   "reqd": 1
   },
   {
    "fieldname": "column_break_yl",
    "fieldtype": "Column Break"
   },
   {
+   "default": "0",
    "fieldname": "total_cartons",
    "fieldtype": "Int",
-   "label": "Total Cartons",
-   "default": "0",
-   "in_list_view": 1
+   "in_list_view": 1,
+   "label": "Total Cartons"
   },
   {
+   "default": "0",
    "fieldname": "total_cones",
    "fieldtype": "Int",
-   "label": "Total Cones",
-   "default": "0"
+   "label": "Total Cones"
   },
   {
+   "default": "0.0",
    "fieldname": "gross_weight_kg",
    "fieldtype": "Float",
    "label": "Gross Weight (kg)",
-   "precision": "2",
-   "default": "0.0"
+   "precision": "2"
   },
   {
+   "default": "0.0",
    "fieldname": "tare_weight_kg",
    "fieldtype": "Float",
    "label": "Tare Weight (kg)",
-   "precision": "2",
-   "default": "0.0"
+   "precision": "2"
   },
   {
+   "default": "0.0",
    "fieldname": "net_weight_kg",
    "fieldtype": "Float",
+   "in_list_view": 1,
    "label": "Total Net Weight (kg)",
-   "precision": "2",
-   "default": "0.0",
-   "in_list_view": 1
+   "precision": "2"
   },
   {
    "fieldname": "erpnext_batch",
    "fieldtype": "Link",
+   "in_list_view": 1,
    "label": "ERPNext Batch",
-   "options": "Batch",
-   "in_list_view": 1
+   "options": "Batch"
   },
   {
    "fieldname": "section_qc",
@@ -131,10 +132,10 @@
   {
    "fieldname": "average_csp",
    "fieldtype": "Float",
+   "in_list_view": 1,
    "label": "Average CSP",
    "precision": "1",
-   "read_only": 1,
-   "in_list_view": 1
+   "read_only": 1
   },
   {
    "fieldname": "average_cv_percent",
@@ -157,9 +158,8 @@
    "read_only": 1
   }
  ],
- "issingle": 0,
- "istable": 0,
- "modified": "2026-11-11 10:00:00.000000",
+ "links": [],
+ "modified": "2026-11-11 17:29:15.545986",
  "modified_by": "Administrator",
  "module": "Fibre Spinning and Yarn",
  "name": "Yarn Lot",
@@ -167,11 +167,34 @@
  "permissions": [
   {
    "create": 1,
-   "read": 1,
-   "write": 1,
    "delete": 1,
-   "role": "System Manager"
+   "read": 1,
+   "role": "System Manager",
+   "write": 1
+  },
+  {
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Director / Owner",
+   "share": 1
+  },
+  {
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Spinning Supervisor",
+   "share": 1
   }
  ],
- "autoname": "field:lot_number"
+ "row_format": "Dynamic",
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": []
 }

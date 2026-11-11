@@ -1,7 +1,7 @@
 {
  "actions": [],
  "autoname": "field:lot_number",
- "creation": "2026-11-05 10:00:00.000000",
+ "creation": "2026-11-05 10:00:00",
  "doctype": "DocType",
  "engine": "InnoDB",
  "field_order": [
@@ -21,25 +21,25 @@
   {
    "fieldname": "lot_number",
    "fieldtype": "Data",
+   "in_list_view": 1,
    "label": "Lot Number",
    "reqd": 1,
-   "unique": 1,
-   "in_list_view": 1
+   "unique": 1
   },
   {
    "fieldname": "fabric_item",
    "fieldtype": "Link",
+   "in_list_view": 1,
    "label": "Fabric Item",
    "options": "Fabric Item",
-   "reqd": 1,
-   "in_list_view": 1
+   "reqd": 1
   },
   {
    "fieldname": "shade",
    "fieldtype": "Link",
+   "in_list_view": 1,
    "label": "Shade",
-   "options": "Shade Master",
-   "in_list_view": 1
+   "options": "Shade Master"
   },
   {
    "fieldname": "supplier",
@@ -54,39 +54,39 @@
   {
    "fieldname": "total_rolls",
    "fieldtype": "Int",
+   "in_list_view": 1,
    "label": "Total Rolls",
-   "read_only": 1,
-   "in_list_view": 1
+   "read_only": 1
   },
   {
    "fieldname": "total_weight_kg",
    "fieldtype": "Float",
+   "in_list_view": 1,
    "label": "Total Net Weight (kg)",
-   "read_only": 1,
    "precision": "2",
-   "in_list_view": 1
+   "read_only": 1
   },
   {
    "fieldname": "total_length_meters",
    "fieldtype": "Float",
    "label": "Total Length (m)",
-   "read_only": 1,
-   "precision": "2"
+   "precision": "2",
+   "read_only": 1
   },
   {
    "fieldname": "average_gsm",
    "fieldtype": "Float",
    "label": "Average GSM",
-   "read_only": 1,
-   "precision": "2"
+   "precision": "2",
+   "read_only": 1
   },
   {
+   "default": "Active",
    "fieldname": "status",
    "fieldtype": "Select",
+   "in_list_view": 1,
    "label": "Status",
-   "options": "Active\nClosed\nRejected",
-   "default": "Active",
-   "in_list_view": 1
+   "options": "Active\nClosed\nRejected"
   },
   {
    "fieldname": "erpnext_batch",
@@ -95,9 +95,8 @@
    "options": "Batch"
   }
  ],
- "issingle": 0,
- "istable": 0,
- "modified": "2026-11-05 10:00:00.000000",
+ "links": [],
+ "modified": "2026-11-11 17:29:16.275349",
  "modified_by": "Administrator",
  "module": "Fabric and Roll Control",
  "name": "Fabric Lot",
@@ -105,10 +104,26 @@
  "permissions": [
   {
    "create": 1,
-   "read": 1,
-   "write": 1,
    "delete": 1,
-   "role": "System Manager"
+   "read": 1,
+   "role": "System Manager",
+   "write": 1
+  },
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Fabric Manager",
+   "share": 1,
+   "write": 1
   }
- ]
+ ],
+ "row_format": "Dynamic",
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": []
 }

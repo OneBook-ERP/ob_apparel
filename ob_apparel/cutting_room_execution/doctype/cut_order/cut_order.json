@@ -1,118 +1,190 @@
 {
- "doctype": "DocType",
- "name": "Cut Order",
- "module": "Cutting Room Execution",
- "custom": 0,
- "is_submittable": 1,
- "istable": 0,
+ "actions": [],
  "autoname": "naming_series:",
- "naming_rule": "By \"Naming Series\" field",
- "permissions": [
-  {
-   "role": "System Manager",
-   "read": 1,
-   "write": 1,
-   "create": 1,
-   "submit": 1,
-   "cancel": 1,
-   "delete": 1
-  },
-  {
-   "role": "Cutting Supervisor",
-   "read": 1,
-   "write": 1,
-   "create": 1,
-   "submit": 1
-  },
-  {
-   "role": "Apparel Merchandiser",
-   "read": 1
-  },
-  {
-   "role": "Apparel QA Head",
-   "read": 1
-  }
+ "creation": "2026-11-11 16:18:20.585689",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "naming_series",
+  "style",
+  "lay_plan",
+  "order_quantity",
+  "production_handover",
+  "sample_approval_pp",
+  "gate_g3_status",
+  "gate_g5_status",
+  "cut_quantity",
+  "status",
+  "amended_from"
  ],
  "fields": [
   {
    "fieldname": "naming_series",
    "fieldtype": "Select",
-   "options": "CO-.YYYY.-.#####",
    "label": "Series",
+   "options": "CO-.YYYY.-.#####",
    "reqd": 1
   },
   {
    "fieldname": "style",
    "fieldtype": "Link",
-   "options": "Style Master",
+   "in_list_view": 1,
    "label": "Style",
-   "reqd": 1,
-   "in_list_view": 1
+   "options": "Style Master",
+   "reqd": 1
   },
   {
    "fieldname": "lay_plan",
    "fieldtype": "Link",
-   "options": "Lay Plan",
+   "in_list_view": 1,
    "label": "Lay Plan",
-   "reqd": 1,
-   "in_list_view": 1
+   "options": "Lay Plan",
+   "reqd": 1
   },
   {
    "fieldname": "order_quantity",
    "fieldtype": "Int",
+   "in_list_view": 1,
    "label": "Order Quantity",
-   "reqd": 1,
-   "in_list_view": 1
+   "reqd": 1
   },
   {
    "fieldname": "production_handover",
    "fieldtype": "Link",
-   "options": "Production Handover",
-   "label": "Production Handover"
+   "label": "Production Handover",
+   "options": "Production Handover"
   },
   {
    "fieldname": "sample_approval_pp",
    "fieldtype": "Link",
-   "options": "Sample Approval",
-   "label": "PP Sample Approval"
+   "label": "PP Sample Approval",
+   "options": "Sample Approval"
   },
   {
    "fieldname": "gate_g3_status",
    "fieldtype": "Select",
-   "options": "Gate G3 Cleared\nGate G3 Blocked",
+   "in_list_view": 1,
    "label": "Gate G3 PP Clearance",
-   "read_only": 1,
-   "in_list_view": 1
+   "options": "Gate G3 Cleared\nGate G3 Blocked",
+   "read_only": 1
   },
   {
    "fieldname": "gate_g5_status",
    "fieldtype": "Select",
-   "options": "Gate G5 Cleared for Cutting\nGate G5 Blocked",
+   "in_list_view": 1,
    "label": "Gate G5 Cutting Clearance",
-   "read_only": 1,
-   "in_list_view": 1
+   "options": "Gate G5 Cleared for Cutting\nGate G5 Blocked",
+   "read_only": 1
   },
   {
    "fieldname": "cut_quantity",
    "fieldtype": "Int",
+   "in_list_view": 1,
    "label": "Total Cut Quantity",
-   "read_only": 1,
-   "in_list_view": 1
+   "read_only": 1
   },
   {
+   "default": "Draft",
    "fieldname": "status",
    "fieldtype": "Select",
-   "options": "Draft\nPlanned\nCut In Progress\nCompleted\nCancelled",
+   "in_list_view": 1,
    "label": "Status",
-   "default": "Draft",
-   "in_list_view": 1
+   "options": "Draft\nPlanned\nCut In Progress\nCompleted\nCancelled"
   },
   {
    "fieldname": "amended_from",
    "fieldtype": "Link",
-   "options": "Cut Order",
    "label": "Amended From",
+   "options": "Cut Order",
    "read_only": 1
   }
- ]
+ ],
+ "is_submittable": 1,
+ "links": [],
+ "modified": "2026-11-11 17:29:23.593569",
+ "modified_by": "Administrator",
+ "module": "Cutting Room Execution",
+ "name": "Cut Order",
+ "naming_rule": "By \"Naming Series\" field",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "cancel": 1,
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "submit": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Cutting Supervisor",
+   "share": 1,
+   "submit": 1,
+   "write": 1
+  },
+  {
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Apparel Merchandiser",
+   "share": 1
+  },
+  {
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Apparel QA Head",
+   "share": 1
+  },
+  {
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Director / Owner",
+   "share": 1
+  },
+  {
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Sewing Operator / Line Lead",
+   "share": 1
+  },
+  {
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Finance / Compliance",
+   "share": 1
+  }
+ ],
+ "row_format": "Dynamic",
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": []
 }

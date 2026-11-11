@@ -1,7 +1,7 @@
 {
  "actions": [],
  "autoname": "FINW-.YYYY.-.#####",
- "creation": "2026-11-05 10:00:00.000000",
+ "creation": "2026-11-05 10:00:00",
  "doctype": "DocType",
  "engine": "InnoDB",
  "field_order": [
@@ -21,26 +21,26 @@
  ],
  "fields": [
   {
+   "default": "Today",
    "fieldname": "posting_date",
    "fieldtype": "Date",
+   "in_list_view": 1,
    "label": "Posting Date",
-   "default": "Today",
-   "reqd": 1,
-   "in_list_view": 1
+   "reqd": 1
   },
   {
    "fieldname": "supplier",
    "fieldtype": "Link",
+   "in_list_view": 1,
    "label": "Supplier / Mill",
-   "options": "Supplier",
-   "in_list_view": 1
+   "options": "Supplier"
   },
   {
    "fieldname": "mill_delivery_note",
    "fieldtype": "Data",
+   "in_list_view": 1,
    "label": "Mill Delivery Note / Challan",
-   "reqd": 1,
-   "in_list_view": 1
+   "reqd": 1
   },
   {
    "fieldname": "default_warehouse",
@@ -55,41 +55,41 @@
   {
    "fieldname": "mill_invoiced_weight_kg",
    "fieldtype": "Float",
+   "in_list_view": 1,
    "label": "Mill Invoiced Net Wt (kg)",
-   "reqd": 1,
    "precision": "3",
-   "in_list_view": 1
+   "reqd": 1
   },
   {
    "fieldname": "physical_scale_weight_kg",
    "fieldtype": "Float",
+   "in_list_view": 1,
    "label": "Scale Weighbridge Wt (kg)",
-   "reqd": 1,
    "precision": "3",
-   "in_list_view": 1
+   "reqd": 1
   },
   {
    "fieldname": "weight_variance_kg",
    "fieldtype": "Float",
    "label": "Variance (kg)",
-   "read_only": 1,
-   "precision": "3"
+   "precision": "3",
+   "read_only": 1
   },
   {
    "fieldname": "weight_variance_percent",
    "fieldtype": "Percent",
+   "in_list_view": 1,
    "label": "Variance %",
-   "read_only": 1,
-   "in_list_view": 1
+   "read_only": 1
   },
   {
+   "default": "Within Tolerance",
    "fieldname": "variance_status",
    "fieldtype": "Select",
+   "in_list_view": 1,
    "label": "Tolerance Status",
    "options": "Within Tolerance\nExcess Deviation Alert\nRejected",
-   "default": "Within Tolerance",
-   "read_only": 1,
-   "in_list_view": 1
+   "read_only": 1
   },
   {
    "fieldname": "rolls_section",
@@ -107,28 +107,55 @@
    "fieldname": "amended_from",
    "fieldtype": "Link",
    "label": "Amended From",
-   "options": "Fabric Inward",
    "no_copy": 1,
+   "options": "Fabric Inward",
    "print_hide": 1,
    "read_only": 1
   }
  ],
  "is_submittable": 1,
- "issingle": 0,
- "istable": 0,
- "modified": "2026-11-05 10:00:00.000000",
+ "links": [],
+ "modified": "2026-11-11 17:28:45.363275",
  "modified_by": "Administrator",
  "module": "Fabric and Roll Control",
  "name": "Fabric Inward",
  "owner": "Administrator",
  "permissions": [
   {
+   "cancel": 1,
    "create": 1,
    "read": 1,
-   "write": 1,
+   "role": "System Manager",
    "submit": 1,
-   "cancel": 1,
-   "role": "System Manager"
+   "write": 1
+  },
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Textile Purchasing",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Stores / Receiving",
+   "share": 1,
+   "write": 1
   }
- ]
+ ],
+ "row_format": "Dynamic",
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": []
 }

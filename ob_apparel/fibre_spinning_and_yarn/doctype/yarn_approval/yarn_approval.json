@@ -1,6 +1,7 @@
 {
  "actions": [],
- "creation": "2026-11-11 10:00:00.000000",
+ "autoname": "YAP-.YYYY.-.#####",
+ "creation": "2026-11-11 10:00:00",
  "doctype": "DocType",
  "engine": "InnoDB",
  "field_order": [
@@ -18,57 +19,57 @@
  ],
  "fields": [
   {
+   "default": "Today",
    "fieldname": "posting_date",
    "fieldtype": "Date",
+   "in_list_view": 1,
    "label": "Posting Date",
-   "default": "Today",
-   "reqd": 1,
-   "in_list_view": 1
+   "reqd": 1
   },
   {
    "fieldname": "yarn_lot",
    "fieldtype": "Link",
+   "in_list_view": 1,
    "label": "Yarn Lot",
    "options": "Yarn Lot",
-   "reqd": 1,
-   "in_list_view": 1
+   "reqd": 1
   },
   {
    "fieldname": "yarn_item",
    "fieldtype": "Link",
+   "in_list_view": 1,
    "label": "Yarn Item",
    "options": "Yarn Item",
-   "read_only": 1,
-   "in_list_view": 1
+   "read_only": 1
   },
   {
    "fieldname": "yarn_test_report",
    "fieldtype": "Link",
+   "in_list_view": 1,
    "label": "Yarn Test Report",
    "options": "Yarn Test Report",
-   "reqd": 1,
-   "in_list_view": 1
+   "reqd": 1
   },
   {
    "fieldname": "average_csp",
    "fieldtype": "Float",
+   "in_list_view": 1,
    "label": "Average CSP",
    "precision": "1",
-   "read_only": 1,
-   "in_list_view": 1
+   "read_only": 1
   },
   {
    "fieldname": "column_break_yap",
    "fieldtype": "Column Break"
   },
   {
+   "default": "Released",
    "fieldname": "approval_status",
    "fieldtype": "Select",
+   "in_list_view": 1,
    "label": "Approval Status",
    "options": "Released\nConditional Release With Concession\nRejected",
-   "default": "Released",
-   "reqd": 1,
-   "in_list_view": 1
+   "reqd": 1
   },
   {
    "fieldname": "approved_by",
@@ -90,30 +91,72 @@
    "fieldname": "amended_from",
    "fieldtype": "Link",
    "label": "Amended From",
-   "options": "Yarn Approval",
    "no_copy": 1,
+   "options": "Yarn Approval",
    "print_hide": 1,
    "read_only": 1
   }
  ],
- "issingle": 0,
- "istable": 0,
- "modified": "2026-11-11 10:00:00.000000",
+ "is_submittable": 1,
+ "links": [],
+ "modified": "2026-11-11 17:29:23.233798",
  "modified_by": "Administrator",
  "module": "Fibre Spinning and Yarn",
  "name": "Yarn Approval",
  "owner": "Administrator",
  "permissions": [
   {
-   "create": 1,
-   "read": 1,
-   "write": 1,
-   "submit": 1,
    "cancel": 1,
+   "create": 1,
    "delete": 1,
-   "role": "System Manager"
+   "read": 1,
+   "role": "System Manager",
+   "submit": 1,
+   "write": 1
+  },
+  {
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Textile Purchasing",
+   "share": 1
+  },
+  {
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Stores / Receiving",
+   "share": 1
+  },
+  {
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Spinning Supervisor",
+   "share": 1
+  },
+  {
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Finance / Compliance",
+   "share": 1
   }
  ],
- "autoname": "YAP-.YYYY.-.#####",
- "is_submittable": 1
+ "row_format": "Dynamic",
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": []
 }

@@ -1,46 +1,46 @@
 {
- "doctype": "DocType",
- "name": "Order Budget",
- "module": "Costing and Budgeting",
- "custom": 0,
- "is_submittable": 1,
- "istable": 0,
+ "actions": [],
  "autoname": "naming_series:",
- "naming_rule": "By \"Naming Series\" field",
- "permissions": [
-  {
-   "role": "System Manager",
-   "read": 1,
-   "write": 1,
-   "create": 1,
-   "delete": 1,
-   "submit": 1,
-   "cancel": 1
-  }
+ "creation": "2026-11-11 13:37:42.942317",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "naming_series",
+  "style",
+  "costing_sheet",
+  "order_quantity",
+  "budgeted_fabric_cost",
+  "budgeted_trim_cost",
+  "budgeted_cm_cost",
+  "total_budget",
+  "actual_cost_incurred",
+  "variance",
+  "status",
+  "amended_from"
  ],
  "fields": [
   {
    "fieldname": "naming_series",
    "fieldtype": "Select",
-   "options": "OBDG-.YYYY.-.#####",
    "label": "Series",
+   "options": "OBDG-.YYYY.-.#####",
    "reqd": 1
   },
   {
    "fieldname": "style",
    "fieldtype": "Link",
-   "options": "Style Master",
+   "in_list_view": 1,
    "label": "Style",
-   "reqd": 1,
-   "in_list_view": 1
+   "options": "Style Master",
+   "reqd": 1
   },
   {
    "fieldname": "costing_sheet",
    "fieldtype": "Link",
-   "options": "Pre Costing Sheet",
+   "in_list_view": 1,
    "label": "Costing Sheet",
-   "reqd": 1,
-   "in_list_view": 1
+   "options": "Pre Costing Sheet",
+   "reqd": 1
   },
   {
    "fieldname": "order_quantity",
@@ -69,16 +69,16 @@
   {
    "fieldname": "total_budget",
    "fieldtype": "Float",
+   "in_list_view": 1,
    "label": "Total Budget",
-   "read_only": 1,
-   "in_list_view": 1
+   "read_only": 1
   },
   {
+   "default": "0",
    "fieldname": "actual_cost_incurred",
    "fieldtype": "Float",
-   "label": "Actual Cost Incurred",
-   "default": 0.0,
-   "in_list_view": 1
+   "in_list_view": 1,
+   "label": "Actual Cost Incurred"
   },
   {
    "fieldname": "variance",
@@ -87,19 +87,67 @@
    "read_only": 1
   },
   {
+   "default": "Active",
    "fieldname": "status",
    "fieldtype": "Select",
-   "options": "Active\nClosed\nOver-Budget Alert",
+   "in_list_view": 1,
    "label": "Status",
-   "default": "Active",
-   "in_list_view": 1
+   "options": "Active\nClosed\nOver-Budget Alert"
   },
   {
    "fieldname": "amended_from",
    "fieldtype": "Link",
-   "options": "Order Budget",
    "label": "Amended From",
+   "options": "Order Budget",
    "read_only": 1
   }
- ]
+ ],
+ "is_submittable": 1,
+ "links": [],
+ "modified": "2026-11-11 17:28:42.269215",
+ "modified_by": "Administrator",
+ "module": "Costing and Budgeting",
+ "name": "Order Budget",
+ "naming_rule": "By \"Naming Series\" field",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "cancel": 1,
+   "create": 1,
+   "delete": 1,
+   "read": 1,
+   "role": "System Manager",
+   "submit": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Director / Owner",
+   "share": 1,
+   "submit": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Textile Purchasing",
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "row_format": "Dynamic",
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": []
 }

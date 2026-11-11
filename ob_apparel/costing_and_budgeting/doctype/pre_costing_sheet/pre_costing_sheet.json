@@ -1,118 +1,168 @@
 {
- "doctype": "DocType",
- "name": "Pre Costing Sheet",
- "module": "Costing and Budgeting",
- "custom": 0,
- "is_submittable": 1,
- "istable": 0,
+ "actions": [],
  "autoname": "naming_series:",
- "naming_rule": "By \"Naming Series\" field",
- "permissions": [
-  {
-   "role": "System Manager",
-   "read": 1,
-   "write": 1,
-   "create": 1,
-   "delete": 1,
-   "submit": 1,
-   "cancel": 1
-  }
+ "creation": "2026-11-11 13:37:42.086979",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "naming_series",
+  "style",
+  "order_quantity",
+  "currency",
+  "total_fabric_cost",
+  "total_trim_cost",
+  "total_cm_cost",
+  "other_costs",
+  "margin_pct",
+  "fob_price",
+  "status",
+  "fabrics",
+  "trims",
+  "amended_from"
  ],
  "fields": [
   {
    "fieldname": "naming_series",
    "fieldtype": "Select",
-   "options": "COST-.YYYY.-.#####",
    "label": "Series",
+   "options": "COST-.YYYY.-.#####",
    "reqd": 1
   },
   {
    "fieldname": "style",
    "fieldtype": "Link",
-   "options": "Style Master",
+   "in_list_view": 1,
    "label": "Style",
-   "reqd": 1,
-   "in_list_view": 1
+   "options": "Style Master",
+   "reqd": 1
   },
   {
    "fieldname": "order_quantity",
    "fieldtype": "Int",
+   "in_list_view": 1,
    "label": "Order Quantity",
-   "reqd": 1,
-   "in_list_view": 1
+   "reqd": 1
   },
   {
+   "default": "USD",
    "fieldname": "currency",
    "fieldtype": "Data",
-   "label": "Currency",
-   "default": "USD"
+   "label": "Currency"
   },
   {
    "fieldname": "total_fabric_cost",
    "fieldtype": "Float",
+   "in_list_view": 1,
    "label": "Total Fabric Cost / Pc",
-   "read_only": 1,
-   "in_list_view": 1
+   "read_only": 1
   },
   {
    "fieldname": "total_trim_cost",
    "fieldtype": "Float",
+   "in_list_view": 1,
    "label": "Total Trim Cost / Pc",
-   "read_only": 1,
-   "in_list_view": 1
+   "read_only": 1
   },
   {
    "fieldname": "total_cm_cost",
    "fieldtype": "Float",
+   "in_list_view": 1,
    "label": "Total CM Cost / Pc",
-   "reqd": 1,
-   "in_list_view": 1
+   "reqd": 1
   },
   {
+   "default": "0",
    "fieldname": "other_costs",
    "fieldtype": "Float",
-   "label": "Other Direct Costs / Pc",
-   "default": 0.0
+   "label": "Other Direct Costs / Pc"
   },
   {
+   "default": "15",
    "fieldname": "margin_pct",
    "fieldtype": "Float",
-   "label": "Profit Margin %",
-   "default": 15.0
+   "label": "Profit Margin %"
   },
   {
    "fieldname": "fob_price",
    "fieldtype": "Float",
+   "in_list_view": 1,
    "label": "Calculated FOB Price / Pc",
-   "read_only": 1,
-   "in_list_view": 1
+   "read_only": 1
   },
   {
+   "default": "Draft",
    "fieldname": "status",
    "fieldtype": "Select",
-   "options": "Draft\nSubmitted\nApproved\nRejected",
+   "in_list_view": 1,
    "label": "Status",
-   "default": "Draft",
-   "in_list_view": 1
+   "options": "Draft\nSubmitted\nApproved\nRejected"
   },
   {
    "fieldname": "fabrics",
    "fieldtype": "Table",
-   "options": "Pre Costing Fabric Item",
-   "label": "Fabric Breakdown"
+   "label": "Fabric Breakdown",
+   "options": "Pre Costing Fabric Item"
   },
   {
    "fieldname": "trims",
    "fieldtype": "Table",
-   "options": "Pre Costing Trim Item",
-   "label": "Trim Breakdown"
+   "label": "Trim Breakdown",
+   "options": "Pre Costing Trim Item"
   },
   {
    "fieldname": "amended_from",
    "fieldtype": "Link",
-   "options": "Pre Costing Sheet",
    "label": "Amended From",
+   "options": "Pre Costing Sheet",
    "read_only": 1
   }
- ]
+ ],
+ "is_submittable": 1,
+ "links": [],
+ "modified": "2026-11-11 17:28:41.911283",
+ "modified_by": "Administrator",
+ "module": "Costing and Budgeting",
+ "name": "Pre Costing Sheet",
+ "naming_rule": "By \"Naming Series\" field",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "cancel": 1,
+   "create": 1,
+   "delete": 1,
+   "read": 1,
+   "role": "System Manager",
+   "submit": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Director / Owner",
+   "share": 1,
+   "submit": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Textile Purchasing",
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "row_format": "Dynamic",
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": []
 }

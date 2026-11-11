@@ -1,6 +1,7 @@
 {
  "actions": [],
- "creation": "2026-11-11 10:00:00.000000",
+ "autoname": "FIB-INW-.YYYY.-.#####",
+ "creation": "2026-11-11 10:00:00",
  "doctype": "DocType",
  "engine": "InnoDB",
  "field_order": [
@@ -28,12 +29,12 @@
  ],
  "fields": [
   {
+   "default": "Today",
    "fieldname": "posting_date",
    "fieldtype": "Date",
+   "in_list_view": 1,
    "label": "Posting Date",
-   "default": "Today",
-   "reqd": 1,
-   "in_list_view": 1
+   "reqd": 1
   },
   {
    "fieldname": "posting_time",
@@ -43,18 +44,18 @@
   {
    "fieldname": "fibre_lot",
    "fieldtype": "Link",
+   "in_list_view": 1,
    "label": "Fibre Lot",
    "options": "Fibre Lot",
-   "reqd": 1,
-   "in_list_view": 1
+   "reqd": 1
   },
   {
    "fieldname": "fibre_type",
    "fieldtype": "Link",
+   "in_list_view": 1,
    "label": "Fibre Type",
    "options": "Fibre Type",
-   "reqd": 1,
-   "in_list_view": 1
+   "reqd": 1
   },
   {
    "fieldname": "fibre_origin",
@@ -65,17 +66,17 @@
   {
    "fieldname": "supplier",
    "fieldtype": "Link",
+   "in_list_view": 1,
    "label": "Supplier / Ginning Mill",
    "options": "Supplier",
-   "reqd": 1,
-   "in_list_view": 1
+   "reqd": 1
   },
   {
    "fieldname": "delivery_note_no",
    "fieldtype": "Data",
+   "in_list_view": 1,
    "label": "Delivery Note / Challan No",
-   "reqd": 1,
-   "in_list_view": 1
+   "reqd": 1
   },
   {
    "fieldname": "warehouse",
@@ -87,9 +88,9 @@
   {
    "fieldname": "bales_count",
    "fieldtype": "Int",
+   "in_list_view": 1,
    "label": "Bales Count",
-   "reqd": 1,
-   "in_list_view": 1
+   "reqd": 1
   },
   {
    "fieldname": "column_break_inw",
@@ -98,49 +99,49 @@
   {
    "fieldname": "gross_weight_kg",
    "fieldtype": "Float",
+   "in_list_view": 1,
    "label": "Scale Gross Weight (kg)",
    "precision": "2",
-   "reqd": 1,
-   "in_list_view": 1
+   "reqd": 1
   },
   {
+   "default": "0.0",
    "fieldname": "tare_weight_kg",
    "fieldtype": "Float",
    "label": "Scale Tare Weight (kg)",
    "precision": "2",
-   "reqd": 1,
-   "default": "0.0"
+   "reqd": 1
   },
   {
    "fieldname": "net_weight_kg",
    "fieldtype": "Float",
+   "in_list_view": 1,
    "label": "Physical Net Weight (kg)",
    "precision": "2",
-   "read_only": 1,
-   "in_list_view": 1
+   "read_only": 1
   },
   {
    "fieldname": "moisture_probe_percent",
    "fieldtype": "Float",
+   "in_list_view": 1,
    "label": "Moisture Probe %",
    "precision": "2",
-   "reqd": 1,
-   "in_list_view": 1
+   "reqd": 1
   },
   {
+   "default": "8.5",
    "fieldname": "standard_moisture_regain_percent",
    "fieldtype": "Float",
    "label": "Std Moisture Regain %",
-   "precision": "2",
-   "default": "8.5"
+   "precision": "2"
   },
   {
    "fieldname": "commercial_dry_weight_kg",
    "fieldtype": "Float",
+   "in_list_view": 1,
    "label": "Commercial Dry Weight (kg)",
    "precision": "2",
-   "read_only": 1,
-   "in_list_view": 1
+   "read_only": 1
   },
   {
    "fieldname": "invoice_weight_kg",
@@ -171,30 +172,66 @@
    "fieldname": "amended_from",
    "fieldtype": "Link",
    "label": "Amended From",
-   "options": "Fibre Inward",
    "no_copy": 1,
+   "options": "Fibre Inward",
    "print_hide": 1,
    "read_only": 1
   }
  ],
- "issingle": 0,
- "istable": 0,
- "modified": "2026-11-11 10:00:00.000000",
+ "is_submittable": 1,
+ "links": [],
+ "modified": "2026-11-11 17:29:14.752690",
  "modified_by": "Administrator",
  "module": "Fibre Spinning and Yarn",
  "name": "Fibre Inward",
  "owner": "Administrator",
  "permissions": [
   {
-   "create": 1,
-   "read": 1,
-   "write": 1,
-   "submit": 1,
    "cancel": 1,
+   "create": 1,
    "delete": 1,
-   "role": "System Manager"
+   "read": 1,
+   "role": "System Manager",
+   "submit": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Textile Purchasing",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Stores / Receiving",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Spinning Supervisor",
+   "share": 1
   }
  ],
- "autoname": "FIB-INW-.YYYY.-.#####",
- "is_submittable": 1
+ "row_format": "Dynamic",
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": []
 }

@@ -1,6 +1,7 @@
 {
  "actions": [],
- "creation": "2026-11-11 10:00:00.000000",
+ "autoname": "SPO-.YYYY.-.#####",
+ "creation": "2026-11-11 10:00:00",
  "doctype": "DocType",
  "engine": "InnoDB",
  "field_order": [
@@ -24,28 +25,28 @@
  ],
  "fields": [
   {
+   "default": "Today",
    "fieldname": "order_date",
    "fieldtype": "Date",
+   "in_list_view": 1,
    "label": "Order Date",
-   "default": "Today",
-   "reqd": 1,
-   "in_list_view": 1
+   "reqd": 1
   },
   {
    "fieldname": "yarn_count",
    "fieldtype": "Link",
+   "in_list_view": 1,
    "label": "Yarn Count",
    "options": "Yarn Count Master",
-   "reqd": 1,
-   "in_list_view": 1
+   "reqd": 1
   },
   {
    "fieldname": "blend_recipe",
    "fieldtype": "Link",
+   "in_list_view": 1,
    "label": "Blend Recipe",
    "options": "Blend Recipe",
-   "reqd": 1,
-   "in_list_view": 1
+   "reqd": 1
   },
   {
    "fieldname": "process_route",
@@ -57,29 +58,29 @@
   {
    "fieldname": "target_tpi",
    "fieldtype": "Float",
+   "in_list_view": 1,
    "label": "Twist Per Inch (TPI)",
-   "precision": "2",
-   "in_list_view": 1
+   "precision": "2"
   },
   {
+   "default": "Z Twist",
    "fieldname": "twist_direction",
    "fieldtype": "Select",
    "label": "Twist Direction",
-   "options": "Z Twist\nS Twist",
-   "default": "Z Twist"
+   "options": "Z Twist\nS Twist"
   },
   {
+   "default": "18000",
    "fieldname": "spindle_speed_rpm",
    "fieldtype": "Int",
-   "label": "Spindle Speed (RPM)",
-   "default": "18000"
+   "label": "Spindle Speed (RPM)"
   },
   {
    "fieldname": "allocated_spindles",
    "fieldtype": "Int",
+   "in_list_view": 1,
    "label": "Allocated Spindles",
-   "reqd": 1,
-   "in_list_view": 1
+   "reqd": 1
   },
   {
    "fieldname": "column_break_spo",
@@ -94,10 +95,10 @@
   {
    "fieldname": "planned_quantity_kg",
    "fieldtype": "Float",
+   "in_list_view": 1,
    "label": "Planned Quantity (kg)",
    "precision": "2",
-   "reqd": 1,
-   "in_list_view": 1
+   "reqd": 1
   },
   {
    "fieldname": "planned_start_date",
@@ -112,19 +113,19 @@
    "reqd": 1
   },
   {
+   "default": "Draft",
    "fieldname": "status",
    "fieldtype": "Select",
+   "in_list_view": 1,
    "label": "Status",
-   "options": "Draft\nScheduled\nIn Progress\nCompleted\nCancelled",
-   "default": "Draft",
-   "in_list_view": 1
+   "options": "Draft\nScheduled\nIn Progress\nCompleted\nCancelled"
   },
   {
+   "default": "0.0",
    "fieldname": "produced_quantity_kg",
    "fieldtype": "Float",
    "label": "Produced Quantity (kg)",
    "precision": "2",
-   "default": "0.0",
    "read_only": 1
   },
   {
@@ -136,30 +137,45 @@
    "fieldname": "amended_from",
    "fieldtype": "Link",
    "label": "Amended From",
-   "options": "Spinning Production Order",
    "no_copy": 1,
+   "options": "Spinning Production Order",
    "print_hide": 1,
    "read_only": 1
   }
  ],
- "issingle": 0,
- "istable": 0,
- "modified": "2026-11-11 10:00:00.000000",
+ "is_submittable": 1,
+ "links": [],
+ "modified": "2026-11-11 17:28:48.328618",
  "modified_by": "Administrator",
  "module": "Fibre Spinning and Yarn",
  "name": "Spinning Production Order",
  "owner": "Administrator",
  "permissions": [
   {
-   "create": 1,
-   "read": 1,
-   "write": 1,
-   "submit": 1,
    "cancel": 1,
+   "create": 1,
    "delete": 1,
-   "role": "System Manager"
+   "read": 1,
+   "role": "System Manager",
+   "submit": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Spinning Supervisor",
+   "share": 1,
+   "submit": 1,
+   "write": 1
   }
  ],
- "autoname": "SPO-.YYYY.-.#####",
- "is_submittable": 1
+ "row_format": "Dynamic",
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": []
 }

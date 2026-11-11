@@ -1,20 +1,22 @@
 {
+ "actions": [],
+ "autoname": "naming_series:",
+ "creation": "2026-11-11 14:51:22.776869",
  "doctype": "DocType",
- "name": "Commercial Export Invoice",
- "module": "Packing and Export Logistics",
- "custom": 0,
- "is_submittable": 1,
- "istable": 0,
- "permissions": [
-  {
-   "role": "System Manager",
-   "read": 1,
-   "write": 1,
-   "create": 1,
-   "delete": 1,
-   "submit": 1,
-   "cancel": 1
-  }
+ "engine": "InnoDB",
+ "field_order": [
+  "naming_series",
+  "packing_list",
+  "invoice_no",
+  "buyer",
+  "incoterms",
+  "total_pieces",
+  "unit_price_usd",
+  "total_fob_usd",
+  "export_incentive_rate",
+  "export_incentive_usd",
+  "status",
+  "amended_from"
  ],
  "fields": [
   {
@@ -27,32 +29,32 @@
   {
    "fieldname": "packing_list",
    "fieldtype": "Link",
+   "in_list_view": 1,
    "label": "Packing List",
    "options": "Export Packing List",
-   "reqd": 1,
-   "in_list_view": 1
+   "reqd": 1
   },
   {
    "fieldname": "invoice_no",
    "fieldtype": "Data",
+   "in_list_view": 1,
    "label": "Invoice No",
-   "reqd": 1,
-   "in_list_view": 1
+   "reqd": 1
   },
   {
    "fieldname": "buyer",
    "fieldtype": "Data",
+   "in_list_view": 1,
    "label": "Buyer",
-   "reqd": 1,
-   "in_list_view": 1
+   "reqd": 1
   },
   {
+   "default": "FOB (Free On Board)",
    "fieldname": "incoterms",
    "fieldtype": "Select",
+   "in_list_view": 1,
    "label": "Incoterms",
-   "options": "FOB (Free On Board)\nCIF (Cost, Insurance & Freight)\nCFR (Cost & Freight)\nEXW (Ex Works)",
-   "default": "FOB (Free On Board)",
-   "in_list_view": 1
+   "options": "FOB (Free On Board)\nCIF (Cost, Insurance & Freight)\nCFR (Cost & Freight)\nEXW (Ex Works)"
   },
   {
    "fieldname": "total_pieces",
@@ -69,15 +71,15 @@
   {
    "fieldname": "total_fob_usd",
    "fieldtype": "Currency",
+   "in_list_view": 1,
    "label": "Total FOB Value (USD)",
-   "read_only": 1,
-   "in_list_view": 1
+   "read_only": 1
   },
   {
+   "default": "3.5",
    "fieldname": "export_incentive_rate",
    "fieldtype": "Float",
-   "label": "Incentive Rate (% RoDTEP)",
-   "default": 3.5
+   "label": "Incentive Rate (% RoDTEP)"
   },
   {
    "fieldname": "export_incentive_usd",
@@ -86,12 +88,12 @@
    "read_only": 1
   },
   {
+   "default": "Draft",
    "fieldname": "status",
    "fieldtype": "Select",
+   "in_list_view": 1,
    "label": "Status",
-   "options": "Draft\nSubmitted\nPaid",
-   "default": "Draft",
-   "in_list_view": 1
+   "options": "Draft\nSubmitted\nPaid"
   },
   {
    "fieldname": "amended_from",
@@ -101,6 +103,60 @@
    "read_only": 1
   }
  ],
- "autoname": "naming_series:",
- "naming_rule": "By \"Naming Series\" field"
+ "is_submittable": 1,
+ "links": [],
+ "modified": "2026-11-11 17:29:21.704372",
+ "modified_by": "Administrator",
+ "module": "Packing and Export Logistics",
+ "name": "Commercial Export Invoice",
+ "naming_rule": "By \"Naming Series\" field",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "cancel": 1,
+   "create": 1,
+   "delete": 1,
+   "read": 1,
+   "role": "System Manager",
+   "submit": 1,
+   "write": 1
+  },
+  {
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Director / Owner",
+   "share": 1
+  },
+  {
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Stores / Receiving",
+   "share": 1
+  },
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Finance / Compliance",
+   "share": 1,
+   "submit": 1,
+   "write": 1
+  }
+ ],
+ "row_format": "Dynamic",
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": []
 }

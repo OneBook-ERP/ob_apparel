@@ -1,20 +1,19 @@
 {
+ "actions": [],
+ "autoname": "naming_series:",
+ "creation": "2026-11-11 15:13:31.742019",
  "doctype": "DocType",
- "name": "Buyer Quality Claim",
- "module": "Garment Quality and AQL",
- "custom": 0,
- "is_submittable": 1,
- "istable": 0,
- "permissions": [
-  {
-   "role": "System Manager",
-   "read": 1,
-   "write": 1,
-   "create": 1,
-   "delete": 1,
-   "submit": 1,
-   "cancel": 1
-  }
+ "engine": "InnoDB",
+ "field_order": [
+  "naming_series",
+  "buyer",
+  "style",
+  "source_audit",
+  "defective_pieces",
+  "claim_value_usd",
+  "capa",
+  "status",
+  "amended_from"
  ],
  "fields": [
   {
@@ -27,38 +26,38 @@
   {
    "fieldname": "buyer",
    "fieldtype": "Data",
+   "in_list_view": 1,
    "label": "Buyer",
-   "reqd": 1,
-   "in_list_view": 1
+   "reqd": 1
   },
   {
    "fieldname": "style",
    "fieldtype": "Link",
+   "in_list_view": 1,
    "label": "Style",
    "options": "Style Master",
-   "reqd": 1,
-   "in_list_view": 1
+   "reqd": 1
   },
   {
    "fieldname": "source_audit",
    "fieldtype": "Link",
+   "in_list_view": 1,
    "label": "Source AQL Audit",
-   "options": "AQL Inspection Audit",
-   "in_list_view": 1
+   "options": "AQL Inspection Audit"
   },
   {
    "fieldname": "defective_pieces",
    "fieldtype": "Int",
+   "in_list_view": 1,
    "label": "Defective Pieces",
-   "reqd": 1,
-   "in_list_view": 1
+   "reqd": 1
   },
   {
    "fieldname": "claim_value_usd",
    "fieldtype": "Currency",
+   "in_list_view": 1,
    "label": "Claim Value (USD)",
-   "reqd": 1,
-   "in_list_view": 1
+   "reqd": 1
   },
   {
    "fieldname": "capa",
@@ -67,12 +66,12 @@
    "options": "CAPA"
   },
   {
+   "default": "Open",
    "fieldname": "status",
    "fieldtype": "Select",
+   "in_list_view": 1,
    "label": "Status",
-   "options": "Open\nUnder Dispute\nSettled",
-   "default": "Open",
-   "in_list_view": 1
+   "options": "Open\nUnder Dispute\nSettled"
   },
   {
    "fieldname": "amended_from",
@@ -82,6 +81,53 @@
    "read_only": 1
   }
  ],
- "autoname": "naming_series:",
- "naming_rule": "By \"Naming Series\" field"
+ "is_submittable": 1,
+ "links": [],
+ "modified": "2026-11-11 17:29:22.055415",
+ "modified_by": "Administrator",
+ "module": "Garment Quality and AQL",
+ "name": "Buyer Quality Claim",
+ "naming_rule": "By \"Naming Series\" field",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "cancel": 1,
+   "create": 1,
+   "delete": 1,
+   "read": 1,
+   "role": "System Manager",
+   "submit": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Director / Owner",
+   "share": 1,
+   "submit": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Finance / Compliance",
+   "share": 1,
+   "submit": 1,
+   "write": 1
+  }
+ ],
+ "row_format": "Dynamic",
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": []
 }

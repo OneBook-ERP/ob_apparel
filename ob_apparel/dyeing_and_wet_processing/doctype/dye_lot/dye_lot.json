@@ -1,6 +1,7 @@
 {
  "actions": [],
- "creation": "2026-11-11 06:00:00.000000",
+ "autoname": "naming_series:",
+ "creation": "2026-11-11 06:00:00",
  "doctype": "DocType",
  "engine": "InnoDB",
  "field_order": [
@@ -20,45 +21,45 @@
  ],
  "fields": [
   {
+   "default": "DLOT-.YYYY.-.#####",
    "fieldname": "naming_series",
    "fieldtype": "Select",
    "label": "Series",
    "options": "DLOT-.YYYY.-.#####",
-   "default": "DLOT-.YYYY.-.#####",
    "reqd": 1
   },
   {
    "fieldname": "recipe",
    "fieldtype": "Link",
+   "in_list_view": 1,
    "label": "Dyeing Recipe",
    "options": "Dyeing Recipe",
-   "reqd": 1,
-   "in_list_view": 1
+   "reqd": 1
   },
   {
    "fieldname": "lab_dip",
    "fieldtype": "Link",
+   "in_list_view": 1,
    "label": "Approved Lab Dip",
    "options": "Lab Dip",
-   "reqd": 1,
-   "in_list_view": 1
+   "reqd": 1
   },
   {
+   "fetch_from": "recipe.target_shade",
    "fieldname": "target_shade",
    "fieldtype": "Link",
    "label": "Target Shade",
    "options": "Shade Master",
-   "fetch_from": "recipe.target_shade",
    "read_only": 1
   },
   {
+   "allow_on_submit": 1,
+   "default": "Planned",
    "fieldname": "status",
    "fieldtype": "Select",
-   "label": "Status",
-   "options": "Planned\nScheduled\nIn Process\nCompleted\nOff-Shade\nCancelled",
-   "default": "Planned",
    "in_list_view": 1,
-   "allow_on_submit": 1
+   "label": "Status",
+   "options": "Planned\nScheduled\nIn Process\nCompleted\nOff-Shade\nCancelled"
   },
   {
    "fieldname": "col_brk_mass",
@@ -67,25 +68,25 @@
   {
    "fieldname": "total_fabric_weight_kg",
    "fieldtype": "Float",
-   "label": "Total Fabric Weight (kg)",
-   "reqd": 1,
    "in_list_view": 1,
-   "precision": "3"
+   "label": "Total Fabric Weight (kg)",
+   "precision": "3",
+   "reqd": 1
   },
   {
+   "fetch_from": "recipe.liquor_ratio_numeric",
    "fieldname": "liquor_ratio_numeric",
    "fieldtype": "Float",
    "label": "Liquor Ratio Numeric",
-   "fetch_from": "recipe.liquor_ratio_numeric",
    "read_only": 1
   },
   {
    "fieldname": "total_liquor_litres",
    "fieldtype": "Float",
+   "in_list_view": 1,
    "label": "Total Liquor (Litres)",
-   "read_only": 1,
    "precision": "2",
-   "in_list_view": 1
+   "read_only": 1
   },
   {
    "fieldname": "sec_disp",
@@ -96,15 +97,15 @@
    "fieldname": "total_dyestuff_kg",
    "fieldtype": "Float",
    "label": "Total Dyestuff (kg)",
-   "read_only": 1,
-   "precision": "4"
+   "precision": "4",
+   "read_only": 1
   },
   {
    "fieldname": "total_auxiliaries_kg",
    "fieldtype": "Float",
    "label": "Total Auxiliaries (kg)",
-   "read_only": 1,
-   "precision": "4"
+   "precision": "4",
+   "read_only": 1
   },
   {
    "fieldname": "amended_from",
@@ -116,34 +117,47 @@
  ],
  "index_web_pages_for_search": 1,
  "is_submittable": 1,
- "istable": 0,
- "modified": "2026-11-11 06:00:00.000000",
+ "links": [],
+ "modified": "2026-11-11 17:29:17.395927",
  "modified_by": "Administrator",
  "module": "Dyeing and Wet Processing",
  "name": "Dye Lot",
  "owner": "Administrator",
  "permissions": [
   {
-   "role": "System Manager",
-   "read": 1,
-   "write": 1,
+   "cancel": 1,
    "create": 1,
    "delete": 1,
+   "read": 1,
+   "role": "System Manager",
    "submit": 1,
-   "cancel": 1
+   "write": 1
   },
   {
-   "role": "Quality Manager",
-   "read": 1,
-   "write": 1,
+   "cancel": 1,
    "create": 1,
    "delete": 1,
+   "read": 1,
+   "role": "Quality Manager",
    "submit": 1,
-   "cancel": 1
+   "write": 1
+  },
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Fabric Manager",
+   "share": 1,
+   "submit": 1,
+   "write": 1
   }
  ],
+ "row_format": "Dynamic",
  "sort_field": "modified",
  "sort_order": "DESC",
- "states": [],
- "autoname": "naming_series:"
+ "states": []
 }

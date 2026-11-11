@@ -1,6 +1,7 @@
 {
  "actions": [],
- "creation": "2026-11-11 06:00:00.000000",
+ "autoname": "naming_series:",
+ "creation": "2026-11-11 06:00:00",
  "doctype": "DocType",
  "engine": "InnoDB",
  "field_order": [
@@ -26,27 +27,27 @@
  ],
  "fields": [
   {
+   "default": "FINSP-.YYYY.-.#####",
    "fieldname": "naming_series",
    "fieldtype": "Select",
    "label": "Series",
    "options": "FINSP-.YYYY.-.#####",
-   "default": "FINSP-.YYYY.-.#####",
    "reqd": 1
   },
   {
    "fieldname": "fabric_roll",
    "fieldtype": "Link",
+   "in_list_view": 1,
    "label": "Fabric Roll",
    "options": "Fabric Roll",
-   "reqd": 1,
-   "in_list_view": 1
+   "reqd": 1
   },
   {
+   "fetch_from": "fabric_roll.fabric_item",
    "fieldname": "fabric_item",
    "fieldtype": "Link",
    "label": "Fabric Item",
    "options": "Fabric Item",
-   "fetch_from": "fabric_roll.fabric_item",
    "read_only": 1
   },
   {
@@ -57,10 +58,10 @@
    "reqd": 1
   },
   {
+   "default": "Today",
    "fieldname": "inspection_date",
    "fieldtype": "Date",
    "label": "Inspection Date",
-   "default": "Today",
    "reqd": 1
   },
   {
@@ -76,16 +77,16 @@
   {
    "fieldname": "inspected_length_m",
    "fieldtype": "Float",
+   "in_list_view": 1,
    "label": "Inspected Length (m)",
-   "reqd": 1,
-   "in_list_view": 1
+   "reqd": 1
   },
   {
    "fieldname": "fabric_width_inches",
    "fieldtype": "Float",
+   "in_list_view": 1,
    "label": "Fabric Width (inches)",
-   "reqd": 1,
-   "in_list_view": 1
+   "reqd": 1
   },
   {
    "fieldname": "measured_gsm",
@@ -100,17 +101,17 @@
   {
    "fieldname": "total_defect_points",
    "fieldtype": "Int",
+   "in_list_view": 1,
    "label": "Total Defect Points",
-   "read_only": 1,
-   "in_list_view": 1
+   "read_only": 1
   },
   {
    "fieldname": "points_per_100_sq_yds",
    "fieldtype": "Float",
-   "label": "Points per 100 sq yds",
-   "read_only": 1,
    "in_list_view": 1,
-   "precision": "2"
+   "label": "Points per 100 sq yds",
+   "precision": "2",
+   "read_only": 1
   },
   {
    "fieldname": "column_break_res",
@@ -119,18 +120,18 @@
   {
    "fieldname": "calculated_grade",
    "fieldtype": "Select",
+   "in_list_view": 1,
    "label": "Calculated Grade",
    "options": "Grade A\nGrade B\nGrade C / Reject",
-   "read_only": 1,
-   "in_list_view": 1
+   "read_only": 1
   },
   {
    "fieldname": "overall_status",
    "fieldtype": "Select",
+   "in_list_view": 1,
    "label": "Overall Status",
    "options": "Passed\nConditionally Passed\nRejected",
-   "read_only": 1,
-   "in_list_view": 1
+   "read_only": 1
   },
   {
    "fieldname": "defects_section",
@@ -153,34 +154,74 @@
  ],
  "index_web_pages_for_search": 1,
  "is_submittable": 1,
- "istable": 0,
- "modified": "2026-11-11 06:00:00.000000",
+ "links": [],
+ "modified": "2026-11-11 17:29:22.769524",
  "modified_by": "Administrator",
  "module": "Fabric Inspection",
  "name": "Fabric Inspection",
  "owner": "Administrator",
  "permissions": [
   {
-   "role": "System Manager",
-   "read": 1,
-   "write": 1,
+   "cancel": 1,
    "create": 1,
    "delete": 1,
+   "read": 1,
+   "role": "System Manager",
    "submit": 1,
-   "cancel": 1
+   "write": 1
   },
   {
-   "role": "Quality Manager",
-   "read": 1,
-   "write": 1,
+   "cancel": 1,
    "create": 1,
    "delete": 1,
+   "read": 1,
+   "role": "Quality Manager",
    "submit": 1,
-   "cancel": 1
+   "write": 1
+  },
+  {
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Textile Purchasing",
+   "share": 1
+  },
+  {
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Stores / Receiving",
+   "share": 1
+  },
+  {
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Fabric Manager",
+   "share": 1
+  },
+  {
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Finance / Compliance",
+   "share": 1
   }
  ],
+ "row_format": "Dynamic",
  "sort_field": "modified",
  "sort_order": "DESC",
- "states": [],
- "autoname": "naming_series:"
+ "states": []
 }

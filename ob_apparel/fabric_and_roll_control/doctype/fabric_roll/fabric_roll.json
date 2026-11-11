@@ -1,7 +1,7 @@
 {
  "actions": [],
  "autoname": "field:roll_barcode",
- "creation": "2026-11-05 10:00:00.000000",
+ "creation": "2026-11-05 10:00:00",
  "doctype": "DocType",
  "engine": "InnoDB",
  "field_order": [
@@ -30,41 +30,41 @@
   {
    "fieldname": "roll_barcode",
    "fieldtype": "Data",
+   "in_list_view": 1,
    "label": "Roll Barcode",
    "reqd": 1,
-   "unique": 1,
-   "in_list_view": 1
+   "unique": 1
   },
   {
    "fieldname": "fabric_item",
    "fieldtype": "Link",
+   "in_list_view": 1,
    "label": "Fabric Item",
    "options": "Fabric Item",
-   "reqd": 1,
-   "in_list_view": 1
+   "reqd": 1
   },
   {
    "fieldname": "fabric_lot",
    "fieldtype": "Link",
+   "in_list_view": 1,
    "label": "Fabric Lot",
-   "options": "Fabric Lot",
-   "in_list_view": 1
+   "options": "Fabric Lot"
   },
   {
+   "default": "Quarantine",
    "fieldname": "status",
    "fieldtype": "Select",
+   "in_list_view": 1,
    "label": "Status",
-   "options": "Quarantine\nAvailable\nReserved\nIn Spreading\nConsumed\nRemnant\nScrapped",
-   "default": "Quarantine",
-   "in_list_view": 1
+   "options": "Quarantine\nAvailable\nReserved\nIn Spreading\nConsumed\nRemnant\nScrapped"
   },
   {
+   "default": "Quarantine",
    "fieldname": "qc_grade",
    "fieldtype": "Select",
+   "in_list_view": 1,
    "label": "QC Grade",
-   "options": "Quarantine\nGrade A\nGrade B\nGrade C / Seconds\nRejected",
-   "default": "Quarantine",
-   "in_list_view": 1
+   "options": "Quarantine\nGrade A\nGrade B\nGrade C / Seconds\nRejected"
   },
   {
    "fieldname": "column_break_fr",
@@ -77,34 +77,34 @@
    "precision": "3"
   },
   {
+   "default": "0.500",
    "fieldname": "tare_weight_kg",
    "fieldtype": "Float",
    "label": "Tare Weight (kg)",
-   "default": "0.500",
    "precision": "3"
   },
   {
    "fieldname": "net_weight_kg",
    "fieldtype": "Float",
+   "in_list_view": 1,
    "label": "Net Weight (kg)",
-   "reqd": 1,
    "precision": "3",
-   "in_list_view": 1
+   "reqd": 1
   },
   {
    "fieldname": "length_meters",
    "fieldtype": "Float",
+   "in_list_view": 1,
    "label": "Length (m)",
-   "reqd": 1,
    "precision": "2",
-   "in_list_view": 1
+   "reqd": 1
   },
   {
    "fieldname": "measured_gsm",
    "fieldtype": "Float",
+   "in_list_view": 1,
    "label": "Measured GSM",
-   "precision": "2",
-   "in_list_view": 1
+   "precision": "2"
   },
   {
    "fieldname": "cuttable_width_cm",
@@ -120,15 +120,15 @@
   {
    "fieldname": "current_warehouse",
    "fieldtype": "Link",
+   "in_list_view": 1,
    "label": "Warehouse",
-   "options": "Warehouse",
-   "in_list_view": 1
+   "options": "Warehouse"
   },
   {
    "fieldname": "rack_location",
    "fieldtype": "Data",
-   "label": "Rack / Bin Location",
-   "in_list_view": 1
+   "in_list_view": 1,
+   "label": "Rack / Bin Location"
   },
   {
    "fieldname": "column_break_loc",
@@ -158,9 +158,8 @@
    "options": "Serial No"
   }
  ],
- "issingle": 0,
- "istable": 0,
- "modified": "2026-11-05 10:00:00.000000",
+ "links": [],
+ "modified": "2026-11-11 17:29:16.605694",
  "modified_by": "Administrator",
  "module": "Fabric and Roll Control",
  "name": "Fabric Roll",
@@ -168,10 +167,36 @@
  "permissions": [
   {
    "create": 1,
-   "read": 1,
-   "write": 1,
    "delete": 1,
-   "role": "System Manager"
+   "read": 1,
+   "role": "System Manager",
+   "write": 1
+  },
+  {
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Director / Owner",
+   "share": 1
+  },
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Fabric Manager",
+   "share": 1,
+   "write": 1
   }
- ]
+ ],
+ "row_format": "Dynamic",
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": []
 }

@@ -1,6 +1,7 @@
 {
  "actions": [],
- "creation": "2026-11-11 10:00:00.000000",
+ "autoname": "field:lot_number",
+ "creation": "2026-11-11 10:00:00",
  "doctype": "DocType",
  "engine": "InnoDB",
  "field_order": [
@@ -30,92 +31,92 @@
   {
    "fieldname": "lot_number",
    "fieldtype": "Data",
+   "in_list_view": 1,
    "label": "Lot Number",
    "reqd": 1,
-   "unique": 1,
-   "in_list_view": 1
+   "unique": 1
   },
   {
    "fieldname": "fibre_type",
    "fieldtype": "Link",
+   "in_list_view": 1,
    "label": "Fibre Type",
    "options": "Fibre Type",
-   "reqd": 1,
-   "in_list_view": 1
+   "reqd": 1
   },
   {
    "fieldname": "fibre_origin",
    "fieldtype": "Link",
+   "in_list_view": 1,
    "label": "Fibre Origin",
-   "options": "Fibre Origin",
-   "in_list_view": 1
+   "options": "Fibre Origin"
   },
   {
    "fieldname": "supplier",
    "fieldtype": "Link",
+   "in_list_view": 1,
    "label": "Supplier / Ginning Mill",
    "options": "Supplier",
-   "reqd": 1,
-   "in_list_view": 1
+   "reqd": 1
   },
   {
    "fieldname": "supplier_lot_no",
    "fieldtype": "Data",
-   "label": "Supplier Lot / PR No",
-   "in_list_view": 1
+   "in_list_view": 1,
+   "label": "Supplier Lot / PR No"
   },
   {
+   "default": "Quarantine Hold",
    "fieldname": "status",
    "fieldtype": "Select",
+   "in_list_view": 1,
    "label": "Status",
    "options": "Quarantine Hold\nReleased\nRejected\nConsumed",
-   "default": "Quarantine Hold",
-   "reqd": 1,
-   "in_list_view": 1
+   "reqd": 1
   },
   {
    "fieldname": "column_break_fl",
    "fieldtype": "Column Break"
   },
   {
+   "default": "0",
    "fieldname": "total_bales",
    "fieldtype": "Int",
+   "in_list_view": 1,
    "label": "Total Bales",
-   "default": "0",
-   "read_only": 1,
-   "in_list_view": 1
+   "read_only": 1
   },
   {
+   "default": "0.0",
    "fieldname": "gross_weight_kg",
    "fieldtype": "Float",
    "label": "Total Gross Wt (kg)",
    "precision": "2",
-   "default": "0.0",
    "read_only": 1
   },
   {
+   "default": "0.0",
    "fieldname": "tare_weight_kg",
    "fieldtype": "Float",
    "label": "Total Tare Wt (kg)",
    "precision": "2",
-   "default": "0.0",
    "read_only": 1
   },
   {
+   "default": "0.0",
    "fieldname": "net_weight_kg",
    "fieldtype": "Float",
+   "in_list_view": 1,
    "label": "Total Net Wt (kg)",
    "precision": "2",
-   "default": "0.0",
-   "read_only": 1,
-   "in_list_view": 1
+   "read_only": 1
   },
   {
+   "default": "0.0",
    "fieldname": "commercial_weight_kg",
    "fieldtype": "Float",
    "label": "Commercial Dry Wt (kg)",
    "precision": "2",
-   "default": "0.0",
    "read_only": 1
   },
   {
@@ -138,10 +139,10 @@
   {
    "fieldname": "average_micronaire",
    "fieldtype": "Float",
+   "in_list_view": 1,
    "label": "Average Micronaire",
    "precision": "2",
-   "read_only": 1,
-   "in_list_view": 1
+   "read_only": 1
   },
   {
    "fieldname": "average_staple_length_mm",
@@ -179,9 +180,8 @@
    "read_only": 1
   }
  ],
- "issingle": 0,
- "istable": 0,
- "modified": "2026-11-11 10:00:00.000000",
+ "links": [],
+ "modified": "2026-11-11 17:29:15.136223",
  "modified_by": "Administrator",
  "module": "Fibre Spinning and Yarn",
  "name": "Fibre Lot",
@@ -189,11 +189,34 @@
  "permissions": [
   {
    "create": 1,
-   "read": 1,
-   "write": 1,
    "delete": 1,
-   "role": "System Manager"
+   "read": 1,
+   "role": "System Manager",
+   "write": 1
+  },
+  {
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Director / Owner",
+   "share": 1
+  },
+  {
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Spinning Supervisor",
+   "share": 1
   }
  ],
- "autoname": "field:lot_number"
+ "row_format": "Dynamic",
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": []
 }

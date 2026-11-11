@@ -1,6 +1,7 @@
 {
  "actions": [],
- "creation": "2026-11-11 10:00:00.000000",
+ "autoname": "SML-.YYYY.-.#####",
+ "creation": "2026-11-11 10:00:00",
  "doctype": "DocType",
  "engine": "InnoDB",
  "field_order": [
@@ -23,34 +24,34 @@
  ],
  "fields": [
   {
+   "default": "Today",
    "fieldname": "log_date",
    "fieldtype": "Date",
+   "in_list_view": 1,
    "label": "Log Date",
-   "default": "Today",
-   "reqd": 1,
-   "in_list_view": 1
+   "reqd": 1
   },
   {
    "fieldname": "shift",
    "fieldtype": "Link",
+   "in_list_view": 1,
    "label": "Shift",
    "options": "Shift Master",
-   "reqd": 1,
-   "in_list_view": 1
+   "reqd": 1
   },
   {
    "fieldname": "machine",
    "fieldtype": "Link",
+   "in_list_view": 1,
    "label": "Machine",
    "options": "Machine Master",
-   "reqd": 1,
-   "in_list_view": 1
+   "reqd": 1
   },
   {
    "fieldname": "operator_name",
    "fieldtype": "Data",
-   "label": "Operator Name",
-   "in_list_view": 1
+   "in_list_view": 1,
+   "label": "Operator Name"
   },
   {
    "fieldname": "production_order",
@@ -65,32 +66,32 @@
   {
    "fieldname": "run_hours",
    "fieldtype": "Float",
+   "in_list_view": 1,
    "label": "Run Hours",
    "precision": "2",
-   "reqd": 1,
-   "in_list_view": 1
+   "reqd": 1
   },
   {
+   "default": "0.0",
    "fieldname": "idle_hours",
    "fieldtype": "Float",
    "label": "Idle Hours",
-   "precision": "2",
-   "default": "0.0"
+   "precision": "2"
   },
   {
+   "default": "0",
    "fieldname": "doff_count",
    "fieldtype": "Int",
+   "in_list_view": 1,
    "label": "Doff Count",
-   "reqd": 1,
-   "default": "0",
-   "in_list_view": 1
+   "reqd": 1
   },
   {
    "fieldname": "gps_production_rate",
    "fieldtype": "Float",
+   "in_list_view": 1,
    "label": "GPS (Grams/Spindle/8h)",
-   "precision": "2",
-   "in_list_view": 1
+   "precision": "2"
   },
   {
    "fieldname": "total_hank_reading",
@@ -117,11 +118,11 @@
    "precision": "2"
   },
   {
+   "default": "None",
    "fieldname": "stoppage_reason",
    "fieldtype": "Select",
    "label": "Stoppage Reason",
-   "options": "None\nPower Failure\nRoving Runout\nTape Breakage\nMechanical Breakdown\nElectrical Fault\nCleaning / Doffing",
-   "default": "None"
+   "options": "None\nPower Failure\nRoving Runout\nTape Breakage\nMechanical Breakdown\nElectrical Fault\nCleaning / Doffing"
   },
   {
    "fieldname": "remarks",
@@ -129,9 +130,8 @@
    "label": "Remarks"
   }
  ],
- "issingle": 0,
- "istable": 0,
- "modified": "2026-11-11 10:00:00.000000",
+ "links": [],
+ "modified": "2026-11-11 17:29:13.746005",
  "modified_by": "Administrator",
  "module": "Fibre Spinning and Yarn",
  "name": "Spinning Machine Log",
@@ -139,11 +139,26 @@
  "permissions": [
   {
    "create": 1,
-   "read": 1,
-   "write": 1,
    "delete": 1,
-   "role": "System Manager"
+   "read": 1,
+   "role": "System Manager",
+   "write": 1
+  },
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Spinning Supervisor",
+   "share": 1,
+   "write": 1
   }
  ],
- "autoname": "SML-.YYYY.-.#####"
+ "row_format": "Dynamic",
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": []
 }

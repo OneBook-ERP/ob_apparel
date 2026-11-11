@@ -1,20 +1,25 @@
 {
+ "actions": [],
+ "autoname": "naming_series:",
+ "creation": "2026-11-11 14:51:19.923503",
  "doctype": "DocType",
- "name": "AQL Inspection Audit",
- "module": "Garment Quality and AQL",
- "custom": 0,
- "is_submittable": 1,
- "istable": 0,
- "permissions": [
-  {
-   "role": "System Manager",
-   "read": 1,
-   "write": 1,
-   "create": 1,
-   "delete": 1,
-   "submit": 1,
-   "cancel": 1
-  }
+ "engine": "InnoDB",
+ "field_order": [
+  "naming_series",
+  "audit_date",
+  "style",
+  "buyer_po",
+  "lot_quantity",
+  "inspection_level",
+  "sample_size",
+  "critical_defects",
+  "major_defects",
+  "minor_defects",
+  "allowed_major_defects",
+  "aql_decision",
+  "gate_g7_status",
+  "auto_created_capa",
+  "amended_from"
  ],
  "fields": [
   {
@@ -27,85 +32,85 @@
   {
    "fieldname": "audit_date",
    "fieldtype": "Date",
+   "in_list_view": 1,
    "label": "Audit Date",
-   "reqd": 1,
-   "in_list_view": 1
+   "reqd": 1
   },
   {
    "fieldname": "style",
    "fieldtype": "Link",
+   "in_list_view": 1,
    "label": "Style",
    "options": "Style Master",
-   "reqd": 1,
-   "in_list_view": 1
+   "reqd": 1
   },
   {
    "fieldname": "buyer_po",
    "fieldtype": "Data",
-   "label": "Buyer PO / Order",
-   "in_list_view": 1
+   "in_list_view": 1,
+   "label": "Buyer PO / Order"
   },
   {
    "fieldname": "lot_quantity",
    "fieldtype": "Int",
+   "in_list_view": 1,
    "label": "Lot Quantity",
-   "reqd": 1,
-   "in_list_view": 1
+   "reqd": 1
   },
   {
+   "default": "General Level II",
    "fieldname": "inspection_level",
    "fieldtype": "Select",
    "label": "Inspection Level",
-   "options": "General Level I\nGeneral Level II\nGeneral Level III",
-   "default": "General Level II"
+   "options": "General Level I\nGeneral Level II\nGeneral Level III"
   },
   {
    "fieldname": "sample_size",
    "fieldtype": "Int",
+   "in_list_view": 1,
    "label": "Sample Size",
-   "reqd": 1,
-   "in_list_view": 1
+   "reqd": 1
   },
   {
+   "default": "0",
    "fieldname": "critical_defects",
    "fieldtype": "Int",
-   "label": "Critical Defects",
-   "default": 0,
-   "in_list_view": 1
+   "in_list_view": 1,
+   "label": "Critical Defects"
   },
   {
+   "default": "0",
    "fieldname": "major_defects",
    "fieldtype": "Int",
-   "label": "Major Defects",
-   "default": 0,
-   "in_list_view": 1
+   "in_list_view": 1,
+   "label": "Major Defects"
   },
   {
+   "default": "0",
    "fieldname": "minor_defects",
    "fieldtype": "Int",
-   "label": "Minor Defects",
-   "default": 0
+   "label": "Minor Defects"
   },
   {
+   "default": "5",
    "fieldname": "allowed_major_defects",
    "fieldtype": "Int",
-   "label": "Allowed Major (Ac)",
-   "default": 5
+   "label": "Allowed Major (Ac)"
   },
   {
    "fieldname": "aql_decision",
    "fieldtype": "Select",
+   "in_list_view": 1,
    "label": "AQL Decision",
-   "options": "Pass\nFail",
-   "in_list_view": 1
+   "options": "Pass\nFail"
   },
   {
    "fieldname": "gate_g7_status",
    "fieldtype": "Select",
+   "in_list_view": 1,
    "label": "Gate G7 Status",
    "options": "Gate G7 Cleared\nGate G7 Rejected",
-   "read_only": 1,
-   "in_list_view": 1
+   "read_only": 1
   },
   {
    "fieldname": "auto_created_capa",
@@ -122,6 +127,37 @@
    "read_only": 1
   }
  ],
- "autoname": "naming_series:",
- "naming_rule": "By \"Naming Series\" field"
+ "is_submittable": 1,
+ "links": [],
+ "modified": "2026-11-11 17:29:20.707783",
+ "modified_by": "Administrator",
+ "module": "Garment Quality and AQL",
+ "name": "AQL Inspection Audit",
+ "naming_rule": "By \"Naming Series\" field",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "cancel": 1,
+   "create": 1,
+   "delete": 1,
+   "read": 1,
+   "role": "System Manager",
+   "submit": 1,
+   "write": 1
+  },
+  {
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Sewing Operator / Line Lead",
+   "share": 1
+  }
+ ],
+ "row_format": "Dynamic",
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": []
 }
