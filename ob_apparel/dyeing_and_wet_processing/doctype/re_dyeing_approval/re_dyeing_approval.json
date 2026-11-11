@@ -1,0 +1,130 @@
+{
+ "actions": [],
+ "creation": "2026-11-11 06:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "naming_series",
+  "dye_lot",
+  "reason_for_re_dye",
+  "correction_strategy",
+  "new_recipe",
+  "col_brk_rd",
+  "additional_chemical_cost",
+  "additional_cycle_time_min",
+  "authorized_by",
+  "approval_status",
+  "amended_from"
+ ],
+ "fields": [
+  {
+   "fieldname": "naming_series",
+   "fieldtype": "Select",
+   "label": "Series",
+   "options": "RDYE-.YYYY.-.#####",
+   "default": "RDYE-.YYYY.-.#####",
+   "reqd": 1
+  },
+  {
+   "fieldname": "dye_lot",
+   "fieldtype": "Link",
+   "label": "Dye Lot",
+   "options": "Dye Lot",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "reason_for_re_dye",
+   "fieldtype": "Select",
+   "label": "Reason for Re-Dye",
+   "options": "Shade Too Light (Topping Required)\nShade Too Dark (Stripping Required)\nUneven / Patchy Dyeing\nChemical / Oil Spotting",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "correction_strategy",
+   "fieldtype": "Select",
+   "label": "Correction Strategy",
+   "options": "Topping\nStripping and Re-dyeing\nOver-dye to Darker Shade (Navy/Black)",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "new_recipe",
+   "fieldtype": "Link",
+   "label": "New Recipe",
+   "options": "Dyeing Recipe",
+   "reqd": 1
+  },
+  {
+   "fieldname": "col_brk_rd",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "additional_chemical_cost",
+   "fieldtype": "Currency",
+   "label": "Additional Chemical Cost",
+   "default": "0.0",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "additional_cycle_time_min",
+   "fieldtype": "Int",
+   "label": "Additional Cycle Time (mins)",
+   "default": "120"
+  },
+  {
+   "fieldname": "authorized_by",
+   "fieldtype": "Link",
+   "label": "Authorized By",
+   "options": "User"
+  },
+  {
+   "fieldname": "approval_status",
+   "fieldtype": "Select",
+   "label": "Approval Status",
+   "options": "Pending\nApproved\nRejected",
+   "default": "Approved",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "amended_from",
+   "fieldtype": "Link",
+   "label": "Amended From",
+   "options": "Re-Dyeing Approval",
+   "read_only": 1
+  }
+ ],
+ "index_web_pages_for_search": 1,
+ "is_submittable": 1,
+ "istable": 0,
+ "modified": "2026-11-11 06:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Dyeing and Wet Processing",
+ "name": "Re-Dyeing Approval",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "role": "System Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "submit": 1,
+   "cancel": 1
+  },
+  {
+   "role": "Quality Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "submit": 1,
+   "cancel": 1
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "autoname": "naming_series:"
+}

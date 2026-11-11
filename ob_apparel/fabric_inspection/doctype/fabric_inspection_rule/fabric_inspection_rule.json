@@ -1,0 +1,91 @@
+{
+ "actions": [],
+ "creation": "2026-11-11 06:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "rule_name",
+  "fabric_type",
+  "buyer",
+  "grade_a_max_points",
+  "grade_b_max_points",
+  "is_default",
+  "description"
+ ],
+ "fields": [
+  {
+   "fieldname": "rule_name",
+   "fieldtype": "Data",
+   "label": "Rule Name",
+   "reqd": 1,
+   "unique": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "fabric_type",
+   "fieldtype": "Link",
+   "label": "Fabric Type",
+   "options": "Fabric Type"
+  },
+  {
+   "fieldname": "buyer",
+   "fieldtype": "Data",
+   "label": "Buyer"
+  },
+  {
+   "fieldname": "grade_a_max_points",
+   "fieldtype": "Float",
+   "label": "Grade A Max Points / 100 sq yds",
+   "default": "28.0",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "grade_b_max_points",
+   "fieldtype": "Float",
+   "label": "Grade B Max Points / 100 sq yds",
+   "default": "40.0",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "is_default",
+   "fieldtype": "Check",
+   "label": "Is Default Rule",
+   "default": "0"
+  },
+  {
+   "fieldname": "description",
+   "fieldtype": "Small Text",
+   "label": "Description"
+  }
+ ],
+ "index_web_pages_for_search": 1,
+ "is_submittable": 0,
+ "istable": 0,
+ "modified": "2026-11-11 06:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Fabric Inspection",
+ "name": "Fabric Inspection Rule",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "role": "System Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1
+  },
+  {
+   "role": "Quality Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "autoname": "field:rule_name"
+}

@@ -1,0 +1,186 @@
+{
+ "actions": [],
+ "creation": "2026-11-11 06:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "naming_series",
+  "fabric_roll",
+  "fabric_item",
+  "inspection_rule",
+  "inspection_date",
+  "inspector",
+  "column_break_dim",
+  "inspected_length_m",
+  "fabric_width_inches",
+  "measured_gsm",
+  "points_section",
+  "total_defect_points",
+  "points_per_100_sq_yds",
+  "column_break_res",
+  "calculated_grade",
+  "overall_status",
+  "defects_section",
+  "defect_lines",
+  "amended_from"
+ ],
+ "fields": [
+  {
+   "fieldname": "naming_series",
+   "fieldtype": "Select",
+   "label": "Series",
+   "options": "FINSP-.YYYY.-.#####",
+   "default": "FINSP-.YYYY.-.#####",
+   "reqd": 1
+  },
+  {
+   "fieldname": "fabric_roll",
+   "fieldtype": "Link",
+   "label": "Fabric Roll",
+   "options": "Fabric Roll",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "fabric_item",
+   "fieldtype": "Link",
+   "label": "Fabric Item",
+   "options": "Fabric Item",
+   "fetch_from": "fabric_roll.fabric_item",
+   "read_only": 1
+  },
+  {
+   "fieldname": "inspection_rule",
+   "fieldtype": "Link",
+   "label": "Inspection Rule",
+   "options": "Fabric Inspection Rule",
+   "reqd": 1
+  },
+  {
+   "fieldname": "inspection_date",
+   "fieldtype": "Date",
+   "label": "Inspection Date",
+   "default": "Today",
+   "reqd": 1
+  },
+  {
+   "fieldname": "inspector",
+   "fieldtype": "Link",
+   "label": "Inspector",
+   "options": "User"
+  },
+  {
+   "fieldname": "column_break_dim",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "inspected_length_m",
+   "fieldtype": "Float",
+   "label": "Inspected Length (m)",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "fabric_width_inches",
+   "fieldtype": "Float",
+   "label": "Fabric Width (inches)",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "measured_gsm",
+   "fieldtype": "Float",
+   "label": "Measured GSM"
+  },
+  {
+   "fieldname": "points_section",
+   "fieldtype": "Section Break",
+   "label": "ASTM D5430 4-Point Results"
+  },
+  {
+   "fieldname": "total_defect_points",
+   "fieldtype": "Int",
+   "label": "Total Defect Points",
+   "read_only": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "points_per_100_sq_yds",
+   "fieldtype": "Float",
+   "label": "Points per 100 sq yds",
+   "read_only": 1,
+   "in_list_view": 1,
+   "precision": "2"
+  },
+  {
+   "fieldname": "column_break_res",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "calculated_grade",
+   "fieldtype": "Select",
+   "label": "Calculated Grade",
+   "options": "Grade A\nGrade B\nGrade C / Reject",
+   "read_only": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "overall_status",
+   "fieldtype": "Select",
+   "label": "Overall Status",
+   "options": "Passed\nConditionally Passed\nRejected",
+   "read_only": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "defects_section",
+   "fieldtype": "Section Break",
+   "label": "Defect Entries"
+  },
+  {
+   "fieldname": "defect_lines",
+   "fieldtype": "Table",
+   "label": "Defect Lines",
+   "options": "Fabric Inspection Line"
+  },
+  {
+   "fieldname": "amended_from",
+   "fieldtype": "Link",
+   "label": "Amended From",
+   "options": "Fabric Inspection",
+   "read_only": 1
+  }
+ ],
+ "index_web_pages_for_search": 1,
+ "is_submittable": 1,
+ "istable": 0,
+ "modified": "2026-11-11 06:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Fabric Inspection",
+ "name": "Fabric Inspection",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "role": "System Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "submit": 1,
+   "cancel": 1
+  },
+  {
+   "role": "Quality Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "submit": 1,
+   "cancel": 1
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "autoname": "naming_series:"
+}

@@ -1,0 +1,191 @@
+{
+ "actions": [],
+ "creation": "2026-11-11 06:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "naming_series",
+  "shade_name",
+  "customer",
+  "fabric_type",
+  "recipe",
+  "dip_option",
+  "col_brk_targ",
+  "target_l",
+  "target_a",
+  "target_b",
+  "col_brk_meas",
+  "measured_l",
+  "measured_a",
+  "measured_b",
+  "sec_eval",
+  "delta_e",
+  "gate_g2_status",
+  "approval_status",
+  "amended_from"
+ ],
+ "fields": [
+  {
+   "fieldname": "naming_series",
+   "fieldtype": "Select",
+   "label": "Series",
+   "options": "LDIP-.YYYY.-.#####",
+   "default": "LDIP-.YYYY.-.#####",
+   "reqd": 1
+  },
+  {
+   "fieldname": "shade_name",
+   "fieldtype": "Link",
+   "label": "Target Shade",
+   "options": "Shade Master",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "customer",
+   "fieldtype": "Data",
+   "label": "Customer / Buyer",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "fabric_type",
+   "fieldtype": "Link",
+   "label": "Fabric Type",
+   "options": "Fabric Type",
+   "reqd": 1
+  },
+  {
+   "fieldname": "recipe",
+   "fieldtype": "Link",
+   "label": "Dyeing Recipe",
+   "options": "Dyeing Recipe"
+  },
+  {
+   "fieldname": "dip_option",
+   "fieldtype": "Select",
+   "label": "Option",
+   "options": "Option A\nOption B\nOption C\nOption D",
+   "default": "Option A",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "col_brk_targ",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "target_l",
+   "fieldtype": "Float",
+   "label": "Target L*",
+   "default": "50.0",
+   "reqd": 1
+  },
+  {
+   "fieldname": "target_a",
+   "fieldtype": "Float",
+   "label": "Target a*",
+   "default": "0.0",
+   "reqd": 1
+  },
+  {
+   "fieldname": "target_b",
+   "fieldtype": "Float",
+   "label": "Target b*",
+   "default": "0.0",
+   "reqd": 1
+  },
+  {
+   "fieldname": "col_brk_meas",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "measured_l",
+   "fieldtype": "Float",
+   "label": "Measured L*",
+   "default": "50.0",
+   "reqd": 1
+  },
+  {
+   "fieldname": "measured_a",
+   "fieldtype": "Float",
+   "label": "Measured a*",
+   "default": "0.0",
+   "reqd": 1
+  },
+  {
+   "fieldname": "measured_b",
+   "fieldtype": "Float",
+   "label": "Measured b*",
+   "default": "0.0",
+   "reqd": 1
+  },
+  {
+   "fieldname": "sec_eval",
+   "fieldtype": "Section Break",
+   "label": "Spectrophotometer Evaluation"
+  },
+  {
+   "fieldname": "delta_e",
+   "fieldtype": "Float",
+   "label": "Total Color Difference (dE)",
+   "read_only": 1,
+   "in_list_view": 1,
+   "precision": "3"
+  },
+  {
+   "fieldname": "gate_g2_status",
+   "fieldtype": "Select",
+   "label": "Gate G2 Status",
+   "options": "Approved for Bulk (dE <= 0.8)\nRejected / Off-Shade (dE > 0.8)",
+   "read_only": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "approval_status",
+   "fieldtype": "Select",
+   "label": "Approval Status",
+   "options": "Draft\nPending Buyer Approval\nApproved\nRejected",
+   "default": "Draft",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "amended_from",
+   "fieldtype": "Link",
+   "label": "Amended From",
+   "options": "Lab Dip",
+   "read_only": 1
+  }
+ ],
+ "index_web_pages_for_search": 1,
+ "is_submittable": 1,
+ "istable": 0,
+ "modified": "2026-11-11 06:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Dyeing and Wet Processing",
+ "name": "Lab Dip",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "role": "System Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "submit": 1,
+   "cancel": 1
+  },
+  {
+   "role": "Quality Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "submit": 1,
+   "cancel": 1
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "autoname": "naming_series:"
+}

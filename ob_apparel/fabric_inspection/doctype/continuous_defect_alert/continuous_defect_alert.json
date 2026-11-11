@@ -1,0 +1,124 @@
+{
+ "actions": [],
+ "creation": "2026-11-11 06:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "naming_series",
+  "fabric_inspection",
+  "fabric_roll",
+  "defect",
+  "start_meter",
+  "end_meter",
+  "defect_length_m",
+  "machine_stop_triggered",
+  "qc_acknowledged",
+  "qc_reviewer",
+  "resolution_notes"
+ ],
+ "fields": [
+  {
+   "fieldname": "naming_series",
+   "fieldtype": "Select",
+   "label": "Series",
+   "options": "CDA-.YYYY.-.#####",
+   "default": "CDA-.YYYY.-.#####",
+   "reqd": 1
+  },
+  {
+   "fieldname": "fabric_inspection",
+   "fieldtype": "Link",
+   "label": "Fabric Inspection",
+   "options": "Fabric Inspection",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "fabric_roll",
+   "fieldtype": "Link",
+   "label": "Fabric Roll",
+   "options": "Fabric Roll",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "defect",
+   "fieldtype": "Link",
+   "label": "Defect",
+   "options": "Fabric Defect Master",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "start_meter",
+   "fieldtype": "Float",
+   "label": "Start Meter",
+   "reqd": 1
+  },
+  {
+   "fieldname": "end_meter",
+   "fieldtype": "Float",
+   "label": "End Meter",
+   "reqd": 1
+  },
+  {
+   "fieldname": "defect_length_m",
+   "fieldtype": "Float",
+   "label": "Defect Length (m)",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "machine_stop_triggered",
+   "fieldtype": "Check",
+   "label": "Machine Stop Triggered",
+   "default": "1",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "qc_acknowledged",
+   "fieldtype": "Check",
+   "label": "QC Acknowledged",
+   "default": "0",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "qc_reviewer",
+   "fieldtype": "Link",
+   "label": "QC Reviewer",
+   "options": "User"
+  },
+  {
+   "fieldname": "resolution_notes",
+   "fieldtype": "Small Text",
+   "label": "Resolution Notes"
+  }
+ ],
+ "index_web_pages_for_search": 1,
+ "is_submittable": 0,
+ "istable": 0,
+ "modified": "2026-11-11 06:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Fabric Inspection",
+ "name": "Continuous Defect Alert",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "role": "System Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1
+  },
+  {
+   "role": "Quality Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "autoname": "naming_series:"
+}

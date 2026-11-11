@@ -1,0 +1,175 @@
+{
+ "actions": [],
+ "creation": "2026-11-11 06:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "naming_series",
+  "dye_lot",
+  "machine_type",
+  "process_date",
+  "operator",
+  "col_brk_fp1",
+  "machine_speed_mpm",
+  "padder_pressure_bar",
+  "overfeed_pct",
+  "sec_temp",
+  "chamber_1_temp_c",
+  "chamber_2_temp_c",
+  "chamber_3_temp_c",
+  "chamber_4_temp_c",
+  "sec_target",
+  "target_finished_gsm",
+  "target_finished_width_inches",
+  "amended_from"
+ ],
+ "fields": [
+  {
+   "fieldname": "naming_series",
+   "fieldtype": "Select",
+   "label": "Series",
+   "options": "FPAR-.YYYY.-.#####",
+   "default": "FPAR-.YYYY.-.#####",
+   "reqd": 1
+  },
+  {
+   "fieldname": "dye_lot",
+   "fieldtype": "Link",
+   "label": "Dye Lot",
+   "options": "Dye Lot",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "machine_type",
+   "fieldtype": "Select",
+   "label": "Finishing Machine Type",
+   "options": "Stenter\nCompactor\nDryer\nDecatizing Machine",
+   "default": "Stenter",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "process_date",
+   "fieldtype": "Date",
+   "label": "Process Date",
+   "default": "Today",
+   "reqd": 1
+  },
+  {
+   "fieldname": "operator",
+   "fieldtype": "Link",
+   "label": "Operator",
+   "options": "User"
+  },
+  {
+   "fieldname": "col_brk_fp1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "machine_speed_mpm",
+   "fieldtype": "Float",
+   "label": "Speed (m/min)",
+   "default": "25.0"
+  },
+  {
+   "fieldname": "padder_pressure_bar",
+   "fieldtype": "Float",
+   "label": "Padder Pressure (bar)",
+   "default": "3.5"
+  },
+  {
+   "fieldname": "overfeed_pct",
+   "fieldtype": "Float",
+   "label": "Overfeed %",
+   "default": "15.0"
+  },
+  {
+   "fieldname": "sec_temp",
+   "fieldtype": "Section Break",
+   "label": "Chamber Temperatures (\u00b0C)"
+  },
+  {
+   "fieldname": "chamber_1_temp_c",
+   "fieldtype": "Float",
+   "label": "Chamber 1 Temp (\u00b0C)",
+   "default": "140.0"
+  },
+  {
+   "fieldname": "chamber_2_temp_c",
+   "fieldtype": "Float",
+   "label": "Chamber 2 Temp (\u00b0C)",
+   "default": "160.0"
+  },
+  {
+   "fieldname": "chamber_3_temp_c",
+   "fieldtype": "Float",
+   "label": "Chamber 3 Temp (\u00b0C)",
+   "default": "170.0"
+  },
+  {
+   "fieldname": "chamber_4_temp_c",
+   "fieldtype": "Float",
+   "label": "Chamber 4 Temp (\u00b0C)",
+   "default": "165.0"
+  },
+  {
+   "fieldname": "sec_target",
+   "fieldtype": "Section Break",
+   "label": "Target Quality Output"
+  },
+  {
+   "fieldname": "target_finished_gsm",
+   "fieldtype": "Float",
+   "label": "Target Finished GSM",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "target_finished_width_inches",
+   "fieldtype": "Float",
+   "label": "Target Finished Width (inches)",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "amended_from",
+   "fieldtype": "Link",
+   "label": "Amended From",
+   "options": "Finishing Process Parameter",
+   "read_only": 1
+  }
+ ],
+ "index_web_pages_for_search": 1,
+ "is_submittable": 1,
+ "istable": 0,
+ "modified": "2026-11-11 06:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Dyeing and Wet Processing",
+ "name": "Finishing Process Parameter",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "role": "System Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "submit": 1,
+   "cancel": 1
+  },
+  {
+   "role": "Quality Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "submit": 1,
+   "cancel": 1
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "autoname": "naming_series:"
+}

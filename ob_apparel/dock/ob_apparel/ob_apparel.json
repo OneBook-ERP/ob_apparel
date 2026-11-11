@@ -28,9 +28,25 @@
    "link_to": "Fabric and Roll Control",
    "link_type": "Sidebar",
    "title": "Fabric & Roll Control"
+  },
+  {
+   "added": 0,
+   "hidden": 0,
+   "icon": "shield-check",
+   "link_to": "Fabric Inspection",
+   "link_type": "Sidebar",
+   "title": "Fabric Inspection"
+  },
+  {
+   "added": 0,
+   "hidden": 0,
+   "icon": "droplet",
+   "link_to": "Dyeing and Wet Processing",
+   "link_type": "Sidebar",
+   "title": "Dyeing & Wet Processing"
   }
  ],
- "modified": "2026-11-11 05:45:00.000000",
+ "modified": "2026-11-11 06:15:00.000000",
  "modified_by": "Administrator",
  "name": "ob_apparel",
  "owner": "Administrator",

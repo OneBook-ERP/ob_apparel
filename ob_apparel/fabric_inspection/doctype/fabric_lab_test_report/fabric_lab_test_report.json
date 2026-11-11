@@ -1,0 +1,193 @@
+{
+ "actions": [],
+ "creation": "2026-11-11 06:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "naming_series",
+  "fabric_roll",
+  "fabric_item",
+  "test_date",
+  "testing_standard",
+  "col_brk_phys",
+  "length_shrinkage_pct",
+  "width_shrinkage_pct",
+  "spirality_pct",
+  "bursting_strength_kpa",
+  "pilling_grade",
+  "col_brk_chem",
+  "wash_fastness_grade",
+  "rubbing_fastness_dry",
+  "rubbing_fastness_wet",
+  "mrsl_compliant",
+  "sec_results",
+  "overall_result",
+  "gate_g4_released",
+  "amended_from"
+ ],
+ "fields": [
+  {
+   "fieldname": "naming_series",
+   "fieldtype": "Select",
+   "label": "Series",
+   "options": "FLTR-.YYYY.-.#####",
+   "default": "FLTR-.YYYY.-.#####",
+   "reqd": 1
+  },
+  {
+   "fieldname": "fabric_roll",
+   "fieldtype": "Link",
+   "label": "Fabric Roll",
+   "options": "Fabric Roll",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "fabric_item",
+   "fieldtype": "Link",
+   "label": "Fabric Item",
+   "options": "Fabric Item",
+   "fetch_from": "fabric_roll.fabric_item",
+   "read_only": 1
+  },
+  {
+   "fieldname": "test_date",
+   "fieldtype": "Date",
+   "label": "Test Date",
+   "default": "Today",
+   "reqd": 1
+  },
+  {
+   "fieldname": "testing_standard",
+   "fieldtype": "Select",
+   "label": "Testing Standard",
+   "options": "ISO Standard\nAATCC Standard\nASTM Standard",
+   "default": "ISO Standard"
+  },
+  {
+   "fieldname": "col_brk_phys",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "length_shrinkage_pct",
+   "fieldtype": "Float",
+   "label": "Length Shrinkage %",
+   "default": "0.0"
+  },
+  {
+   "fieldname": "width_shrinkage_pct",
+   "fieldtype": "Float",
+   "label": "Width Shrinkage %",
+   "default": "0.0"
+  },
+  {
+   "fieldname": "spirality_pct",
+   "fieldtype": "Float",
+   "label": "Spirality %",
+   "default": "0.0"
+  },
+  {
+   "fieldname": "bursting_strength_kpa",
+   "fieldtype": "Float",
+   "label": "Bursting Strength (kPa)",
+   "default": "250.0"
+  },
+  {
+   "fieldname": "pilling_grade",
+   "fieldtype": "Select",
+   "label": "Pilling Grade",
+   "options": "Grade 5 (No Change)\nGrade 4 (Slight Surface Fuzz)\nGrade 3 (Moderate Pilling)\nGrade 2 (Distinct Pilling)\nGrade 1 (Severe Pilling)",
+   "default": "Grade 4 (Slight Surface Fuzz)"
+  },
+  {
+   "fieldname": "col_brk_chem",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "wash_fastness_grade",
+   "fieldtype": "Select",
+   "label": "Color Fastness to Washing",
+   "options": "Grade 5\nGrade 4-5\nGrade 4\nGrade 3-4\nGrade 3\nGrade 2\nGrade 1",
+   "default": "Grade 4"
+  },
+  {
+   "fieldname": "rubbing_fastness_dry",
+   "fieldtype": "Select",
+   "label": "Rubbing Fastness Dry",
+   "options": "Grade 5\nGrade 4-5\nGrade 4\nGrade 3-4\nGrade 3\nGrade 2\nGrade 1",
+   "default": "Grade 4"
+  },
+  {
+   "fieldname": "rubbing_fastness_wet",
+   "fieldtype": "Select",
+   "label": "Rubbing Fastness Wet",
+   "options": "Grade 5\nGrade 4-5\nGrade 4\nGrade 3-4\nGrade 3\nGrade 2\nGrade 1",
+   "default": "Grade 3-4"
+  },
+  {
+   "fieldname": "mrsl_compliant",
+   "fieldtype": "Check",
+   "label": "MRSL / RSL Chemical Compliant (Zero Banned Azo/Heavy Metals)",
+   "default": "1"
+  },
+  {
+   "fieldname": "sec_results",
+   "fieldtype": "Section Break",
+   "label": "Compliance & Clearance"
+  },
+  {
+   "fieldname": "overall_result",
+   "fieldtype": "Select",
+   "label": "Overall Result",
+   "options": "Passed\nFailed",
+   "read_only": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "gate_g4_released",
+   "fieldtype": "Check",
+   "label": "Gate G4 Cutting Clearance Released",
+   "read_only": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "amended_from",
+   "fieldtype": "Link",
+   "label": "Amended From",
+   "options": "Fabric Lab Test Report",
+   "read_only": 1
+  }
+ ],
+ "index_web_pages_for_search": 1,
+ "is_submittable": 1,
+ "istable": 0,
+ "modified": "2026-11-11 06:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Fabric Inspection",
+ "name": "Fabric Lab Test Report",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "role": "System Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "submit": 1,
+   "cancel": 1
+  },
+  {
+   "role": "Quality Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "submit": 1,
+   "cancel": 1
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "autoname": "naming_series:"
+}
