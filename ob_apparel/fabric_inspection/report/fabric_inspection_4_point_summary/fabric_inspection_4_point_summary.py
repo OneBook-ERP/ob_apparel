@@ -79,3 +79,4 @@ def get_report_summary(data):
 		{"value": round(total_meters, 2), "indicator": "Green", "label": _("Total Inspected Length (m)"), "datatype": "Float"},
 		{"value": f"{pass_rate:.1f}%", "indicator": "Green" if pass_rate >= 80 else "Orange", "label": _("Grade A Pass Rate"), "datatype": "Percent"}
 	]
+

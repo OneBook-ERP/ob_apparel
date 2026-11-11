@@ -52,3 +52,4 @@ def check_gate_g4_cutting_release(roll_barcode):
 			)
 
 	return True
+

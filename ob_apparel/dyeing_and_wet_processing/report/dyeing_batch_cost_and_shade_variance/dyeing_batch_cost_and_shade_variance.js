@@ -14,3 +14,4 @@ frappe.query_reports["Dyeing Batch Cost and Shade Variance"] = {
 		}
 	]
 };
+

@@ -14,3 +14,4 @@ frappe.query_reports["Fabric Inspection 4-Point Summary"] = {
 		}
 	]
 };
+

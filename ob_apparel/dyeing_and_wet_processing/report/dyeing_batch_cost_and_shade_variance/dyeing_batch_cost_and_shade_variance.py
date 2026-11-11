@@ -85,3 +85,4 @@ def get_report_summary(data):
 		{"value": round(total_liquor, 2), "indicator": "Blue", "label": _("Total Liquor (L)"), "datatype": "Float"},
 		{"value": f"{ftr_rate:.1f}%", "indicator": "Green" if ftr_rate >= 80 else "Orange", "label": _("First Time Right %"), "datatype": "Percent"}
 	]
+
