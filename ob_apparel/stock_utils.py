@@ -125,6 +125,37 @@ def create_stock_entry(stock_entry_type, items, company=None, posting_date=None,
 
     return se
 
+def record_primary_fibre_extrusion_entry(feedstock_items, output_fibre_item, output_qty, output_lot, target_warehouse, company=None, remarks=None):
+    """
+    Records Primary Man-Made Fibre Manufacturing (Route 3):
+    Consumes polymer chips, delustrants (TiO2), spin finishes, and optional dope-dyeing masterbatch.
+    Produces staple fibre bales with output lot into target warehouse.
+    """
+    stock_items = []
+    for row in feedstock_items:
+        stock_items.append({
+            "item_code": row.get("item_code"),
+            "qty": flt(row.get("qty")),
+            "s_warehouse": row.get("s_warehouse"),
+            "batch_no": row.get("batch_no"),
+            "basic_rate": row.get("basic_rate")
+        })
+
+    stock_items.append({
+        "item_code": output_fibre_item,
+        "qty": flt(output_qty),
+        "t_warehouse": target_warehouse,
+        "batch_no": output_lot,
+        "is_finished_item": 1
+    })
+
+    return create_stock_entry(
+        stock_entry_type="Manufacture",
+        items=stock_items,
+        company=company,
+        remarks=remarks or f"Primary Man-Made Fibre Extrusion -> Lot {output_lot}"
+    )
+
 def cancel_stock_entry(stock_entry_name):
     """Safely cancel standard ERPNext Stock Entry and reverse Stock Ledger Entries."""
     if not stock_entry_name or not frappe.db.exists("Stock Entry", stock_entry_name):

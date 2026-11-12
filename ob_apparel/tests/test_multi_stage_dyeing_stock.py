@@ -449,3 +449,4 @@ class TestMultiStageDyeingStock(FrappeTestCase):
 				res.stdout.strip(), "",
 				f"Gravitas Rule Violation: Uncommitted core changes found in apps/{core_app}:\n{res.stdout}"
 			)
+
