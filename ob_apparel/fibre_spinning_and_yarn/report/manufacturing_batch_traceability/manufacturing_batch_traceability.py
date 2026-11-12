@@ -159,3 +159,4 @@ def execute(filters=None):
     ]
 
     return SmartReportResult((columns, data, None, None, summary))
+

@@ -53,3 +53,4 @@ frappe.query_reports["Manufacturing Batch Traceability"] = {
         return value;
     }
 };
+
