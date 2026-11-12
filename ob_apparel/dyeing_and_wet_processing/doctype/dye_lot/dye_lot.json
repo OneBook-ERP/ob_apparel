@@ -6,6 +6,15 @@
  "engine": "InnoDB",
  "field_order": [
   "naming_series",
+  "dyeing_stage",
+  "manufacturing_division",
+  "dyeing_method",
+  "col_exec",
+  "processing_type",
+  "subcontractor",
+  "chemicals_supplied_by",
+  "re_dye_reference",
+  "sec_recipe",
   "recipe",
   "lab_dip",
   "target_shade",
@@ -14,6 +23,26 @@
   "total_fabric_weight_kg",
   "liquor_ratio_numeric",
   "total_liquor_litres",
+  "sec_io",
+  "input_item",
+  "input_lot",
+  "input_qty",
+  "source_warehouse",
+  "col_output",
+  "output_item",
+  "output_lot",
+  "output_qty",
+  "target_warehouse",
+  "sec_variance",
+  "process_loss_kg",
+  "recoverable_waste_kg",
+  "waste_warehouse",
+  "col_qc",
+  "qc_status",
+  "stock_entry",
+  "work_order",
+  "sec_chemicals",
+  "chemicals",
   "sec_disp",
   "total_dyestuff_kg",
   "total_auxiliaries_kg",
@@ -27,6 +56,65 @@
    "label": "Series",
    "options": "DLOT-.YYYY.-.#####",
    "reqd": 1
+  },
+  {
+   "default": "Fabric",
+   "fieldname": "dyeing_stage",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "label": "Dyeing Stage",
+   "options": "Fibre\nYarn\nFabric\nGarment",
+   "reqd": 1
+  },
+  {
+   "default": "Phase 2: Yarn to Fabric",
+   "fieldname": "manufacturing_division",
+   "fieldtype": "Select",
+   "label": "Manufacturing Division",
+   "options": "Phase 1: Fibre to Yarn\nPhase 2: Yarn to Fabric\nPhase 3: Garments & Export"
+  },
+  {
+   "default": "Exhaust Dyeing",
+   "fieldname": "dyeing_method",
+   "fieldtype": "Select",
+   "label": "Dyeing Method",
+   "options": "Exhaust Dyeing\nContinuous Dyeing\nCold Pad Batch\nYarn Package Dyeing\nGarment Paddle Dyeing"
+  },
+  {
+   "fieldname": "col_exec",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "In-house",
+   "fieldname": "processing_type",
+   "fieldtype": "Select",
+   "label": "Processing Type",
+   "options": "In-house\nSubcontractor"
+  },
+  {
+   "depends_on": "eval:doc.processing_type=='Subcontractor'",
+   "fieldname": "subcontractor",
+   "fieldtype": "Link",
+   "label": "Subcontractor / Dyer",
+   "options": "Supplier"
+  },
+  {
+   "default": "Company",
+   "fieldname": "chemicals_supplied_by",
+   "fieldtype": "Select",
+   "label": "Chemicals Supplied By",
+   "options": "Company\nSubcontractor"
+  },
+  {
+   "fieldname": "re_dye_reference",
+   "fieldtype": "Link",
+   "label": "Re-Dye Reference",
+   "options": "Dye Lot"
+  },
+  {
+   "fieldname": "sec_recipe",
+   "fieldtype": "Section Break",
+   "label": "Recipe & Target Shade"
   },
   {
    "fieldname": "recipe",
@@ -69,7 +157,7 @@
    "fieldname": "total_fabric_weight_kg",
    "fieldtype": "Float",
    "in_list_view": 1,
-   "label": "Total Fabric Weight (kg)",
+   "label": "Total Batch / Fabric Weight (kg)",
    "precision": "3",
    "reqd": 1
   },
@@ -87,6 +175,122 @@
    "label": "Total Liquor (Litres)",
    "precision": "2",
    "read_only": 1
+  },
+  {
+   "fieldname": "sec_io",
+   "fieldtype": "Section Break",
+   "label": "Material Transformation & Inventory"
+  },
+  {
+   "fieldname": "input_item",
+   "fieldtype": "Link",
+   "label": "Input Item",
+   "options": "Item"
+  },
+  {
+   "fieldname": "input_lot",
+   "fieldtype": "Data",
+   "label": "Input Lot / Batch No"
+  },
+  {
+   "fieldname": "input_qty",
+   "fieldtype": "Float",
+   "label": "Input Quantity (kg)",
+   "precision": "3"
+  },
+  {
+   "fieldname": "source_warehouse",
+   "fieldtype": "Link",
+   "label": "Source Warehouse",
+   "options": "Warehouse"
+  },
+  {
+   "fieldname": "col_output",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "output_item",
+   "fieldtype": "Link",
+   "label": "Output Item",
+   "options": "Item"
+  },
+  {
+   "fieldname": "output_lot",
+   "fieldtype": "Data",
+   "label": "Output Lot / Batch No"
+  },
+  {
+   "fieldname": "output_qty",
+   "fieldtype": "Float",
+   "label": "Output Quantity (kg)",
+   "precision": "3"
+  },
+  {
+   "fieldname": "target_warehouse",
+   "fieldtype": "Link",
+   "label": "Target Warehouse",
+   "options": "Warehouse"
+  },
+  {
+   "fieldname": "sec_variance",
+   "fieldtype": "Section Break",
+   "label": "Loss, Variance & QC Disposition"
+  },
+  {
+   "fieldname": "process_loss_kg",
+   "fieldtype": "Float",
+   "label": "Process Loss (kg)",
+   "precision": "3",
+   "read_only": 1
+  },
+  {
+   "fieldname": "recoverable_waste_kg",
+   "fieldtype": "Float",
+   "label": "Recoverable Waste (kg)",
+   "precision": "3"
+  },
+  {
+   "fieldname": "waste_warehouse",
+   "fieldtype": "Link",
+   "label": "Waste Warehouse",
+   "options": "Warehouse"
+  },
+  {
+   "fieldname": "col_qc",
+   "fieldtype": "Column Break"
+  },
+  {
+   "allow_on_submit": 1,
+   "default": "Pending QC",
+   "fieldname": "qc_status",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "label": "QC Status",
+   "options": "Pending QC\nAccepted\nHold\nRejected\nRe-Dye"
+  },
+  {
+   "fieldname": "stock_entry",
+   "fieldtype": "Link",
+   "label": "Linked Stock Entry",
+   "options": "Stock Entry",
+   "read_only": 1
+  },
+  {
+   "fieldname": "work_order",
+   "fieldtype": "Link",
+   "label": "Work Order Reference",
+   "options": "Work Order"
+  },
+  {
+   "fieldname": "sec_chemicals",
+   "fieldtype": "Section Break",
+   "label": "Chemical Items & Actual Consumption"
+  },
+  {
+   "fieldname": "chemicals",
+   "fieldtype": "Table",
+   "label": "Chemicals & Auxiliaries",
+   "options": "Dyeing Job Chemical Item"
   },
   {
    "fieldname": "sec_disp",
@@ -118,7 +322,7 @@
  "index_web_pages_for_search": 1,
  "is_submittable": 1,
  "links": [],
- "modified": "2026-11-11 17:29:17.395927",
+ "modified": "2026-11-12 12:00:00.000000",
  "modified_by": "Administrator",
  "module": "Dyeing and Wet Processing",
  "name": "Dye Lot",

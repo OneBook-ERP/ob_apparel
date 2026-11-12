@@ -19,3 +19,6 @@ class DyeingProcessRun(Document):
 	def on_submit(self):
 		if self.dye_lot and frappe.db.exists("Dye Lot", self.dye_lot):
 			frappe.db.set_value("Dye Lot", self.dye_lot, "status", "Completed")
+			qc_curr = frappe.db.get_value("Dye Lot", self.dye_lot, "qc_status")
+			if qc_curr == "Pending QC":
+				frappe.db.set_value("Dye Lot", self.dye_lot, "qc_status", "Accepted")
