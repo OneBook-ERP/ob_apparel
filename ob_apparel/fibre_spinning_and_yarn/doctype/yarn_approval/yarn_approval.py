@@ -2,6 +2,7 @@ import frappe
 from frappe import _
 from frappe.model.document import Document
 from frappe.utils import flt
+from ob_apparel.stock_utils import create_stock_entry, cancel_stock_entry, resolve_erpnext_item
 
 class YarnApproval(Document):
     def validate(self):
@@ -31,6 +32,38 @@ class YarnApproval(Document):
         if self.approval_status in ["Released", "Conditional Release With Concession"]:
             lot.qc_status = "Released"
             lot.quality_hold_reason = ""
+
+            # Core ERPNext Stock Entry creation on release
+            item_code = resolve_erpnext_item("Yarn Item", lot.yarn_item)
+            if item_code and lot.warehouse and flt(lot.net_weight_kg) > 0:
+                se = create_stock_entry(
+                    stock_entry_type="Material Receipt",
+                    items=[{
+                        "item_code": item_code,
+                        "qty": flt(lot.net_weight_kg),
+                        "t_warehouse": lot.warehouse,
+                        "batch_no": lot.erpnext_batch or lot.lot_number
+                    }],
+                    remarks=f"Spun yarn receipt from Yarn Lot {lot.lot_number} via {self.name}"
+                )
+                if se:
+                    self.db_set("stock_entry", se.name)
+                    if hasattr(lot, "stock_entry"):
+                        lot.stock_entry = se.name
+
         elif self.approval_status == "Rejected":
             lot.qc_status = "Rejected"
+            
         lot.save(ignore_permissions=True)
+
+    def on_cancel(self):
+        if self.stock_entry:
+            cancel_stock_entry(self.stock_entry)
+            self.db_set("stock_entry", None)
+
+        if self.yarn_lot and frappe.db.exists("Yarn Lot", self.yarn_lot):
+            lot = frappe.get_doc("Yarn Lot", self.yarn_lot)
+            lot.qc_status = "Quarantine Hold"
+            if hasattr(lot, "stock_entry"):
+                lot.stock_entry = None
+            lot.save(ignore_permissions=True)

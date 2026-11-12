@@ -14,6 +14,7 @@
   "bales_issued",
   "net_weight_issued_kg",
   "average_micronaire",
+  "stock_entry",
   "remarks",
   "amended_from"
  ],
@@ -81,6 +82,13 @@
    "in_list_view": 1,
    "label": "Average Micronaire",
    "precision": "2",
+   "read_only": 1
+  },
+  {
+   "fieldname": "stock_entry",
+   "fieldtype": "Link",
+   "label": "ERPNext Stock Entry",
+   "options": "Stock Entry",
    "read_only": 1
   },
   {

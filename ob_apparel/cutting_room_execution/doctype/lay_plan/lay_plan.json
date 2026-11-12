@@ -79,6 +79,13 @@
    "label": "Spreading Rolls"
   },
   {
+   "fieldname": "stock_entry",
+   "fieldtype": "Link",
+   "options": "Stock Entry",
+   "label": "ERPNext Stock Entry",
+   "read_only": 1
+  },
+  {
    "fieldname": "amended_from",
    "fieldtype": "Link",
    "options": "Lay Plan",
