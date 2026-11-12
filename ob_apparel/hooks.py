@@ -4,6 +4,7 @@ app_publisher = "OneBook"
 app_description = "Textile and Apparel Manufacturing ERP for Frappe / ERPNext"
 app_email = "pavithran.s@onebook.app"
 app_license = "mit"
+app_logo_url = "/assets/ob_apparel/images/logo.svg?v=2"
 
 # Apps
 # ------------------
@@ -14,7 +15,7 @@ app_license = "mit"
 add_to_apps_screen = [
 	{
 		"name": "ob_apparel",
-		"logo": "/assets/ob_apparel/images/logo.svg",
+		"logo": "/assets/ob_apparel/images/logo.svg?v=2",
 		"title": "OneBook Apparel",
 		"route": "/desk/textile-setup-and-masters",
 		"sequence_id": 2,
