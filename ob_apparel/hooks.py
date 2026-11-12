@@ -10,13 +10,11 @@ app_license = "mit"
 
 # required_apps = []
 
-app_logo_url = "/assets/ob_apparel/images/app_logo.png"
-
 # Each item in the list will be shown as an app in the apps page
 add_to_apps_screen = [
 	{
 		"name": "ob_apparel",
-		"logo": "/assets/ob_apparel/images/app_logo.png",
+		"logo": "/assets/ob_apparel/images/logo.svg",
 		"title": "OneBook Apparel",
 		"route": "/desk/textile-setup-and-masters",
 		"sequence_id": 2,
