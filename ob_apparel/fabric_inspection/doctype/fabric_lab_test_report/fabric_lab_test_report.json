@@ -46,7 +46,7 @@
    "fieldname": "fabric_item",
    "fieldtype": "Link",
    "label": "Fabric Item",
-   "options": "Fabric Item",
+   "options": "Item",
    "fetch_from": "fabric_roll.fabric_item",
    "read_only": 1
   },

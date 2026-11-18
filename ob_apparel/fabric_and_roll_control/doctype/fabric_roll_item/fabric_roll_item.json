@@ -1,0 +1,98 @@
+{
+ "actions": [],
+ "creation": "2026-11-18 10:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "roll_barcode",
+  "fabric_item",
+  "fabric_lot",
+  "gross_weight_kg",
+  "tare_weight_kg",
+  "net_weight_kg",
+  "length_meters",
+  "measured_gsm",
+  "cuttable_width_cm",
+  "rack_location"
+ ],
+ "fields": [
+  {
+   "fieldname": "roll_barcode",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Roll Barcode",
+   "reqd": 1
+  },
+  {
+   "fieldname": "fabric_item",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Fabric Item",
+   "options": "Item",
+   "reqd": 1
+  },
+  {
+   "fieldname": "fabric_lot",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Fabric Lot",
+   "options": "Fabric Lot"
+  },
+  {
+   "fieldname": "gross_weight_kg",
+   "fieldtype": "Float",
+   "label": "Gross Wt (kg)",
+   "precision": "3"
+  },
+  {
+   "default": "0.5",
+   "fieldname": "tare_weight_kg",
+   "fieldtype": "Float",
+   "label": "Tare Wt (kg)",
+   "precision": "3"
+  },
+  {
+   "fieldname": "net_weight_kg",
+   "fieldtype": "Float",
+   "in_list_view": 1,
+   "label": "Net Wt (kg)",
+   "precision": "3",
+   "reqd": 1
+  },
+  {
+   "fieldname": "length_meters",
+   "fieldtype": "Float",
+   "in_list_view": 1,
+   "label": "Length (m)",
+   "precision": "2",
+   "reqd": 1
+  },
+  {
+   "fieldname": "measured_gsm",
+   "fieldtype": "Float",
+   "in_list_view": 1,
+   "label": "GSM",
+   "precision": "2"
+  },
+  {
+   "fieldname": "cuttable_width_cm",
+   "fieldtype": "Float",
+   "label": "Width (cm)",
+   "precision": "2"
+  },
+  {
+   "fieldname": "rack_location",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Rack"
+  }
+ ],
+ "issingle": 0,
+ "istable": 1,
+ "modified": "2026-11-18 10:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Fabric and Roll Control",
+ "name": "Fabric Roll Item",
+ "owner": "Administrator",
+ "permissions": []
+}

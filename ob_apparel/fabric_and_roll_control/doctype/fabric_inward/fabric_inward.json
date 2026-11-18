@@ -7,6 +7,7 @@
  "field_order": [
   "posting_date",
   "supplier",
+  "purchase_order",
   "mill_delivery_note",
   "default_warehouse",
   "column_break_finw",
@@ -35,6 +36,13 @@
    "in_list_view": 1,
    "label": "Supplier / Mill",
    "options": "Supplier"
+  },
+  {
+   "fieldname": "purchase_order",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Purchase Order",
+   "options": "Purchase Order"
   },
   {
    "fieldname": "mill_delivery_note",

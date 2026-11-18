@@ -3,6 +3,13 @@ from frappe.model.document import Document
 from frappe.utils import flt
 
 class FabricLot(Document):
+    def autoname(self):
+        if not self.lot_number:
+            self.lot_number = frappe.model.naming.make_autoname("LOT-.#####")
+        else:
+            self.lot_number = self.lot_number.strip().upper()
+        self.name = self.lot_number
+
     def update_totals(self):
         rolls = frappe.get_all(
             "Fabric Roll",

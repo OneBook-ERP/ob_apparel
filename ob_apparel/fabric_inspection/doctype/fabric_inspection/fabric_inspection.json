@@ -47,7 +47,7 @@
    "fieldname": "fabric_item",
    "fieldtype": "Link",
    "label": "Fabric Item",
-   "options": "Fabric Item",
+   "options": "Item",
    "read_only": 1
   },
   {

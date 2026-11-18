@@ -39,7 +39,9 @@ class FabricTransfer(Document):
             })
 
             # Stock Entry item preparation
-            item_code = resolve_erpnext_item("Fabric Item", roll_data.fabric_item)
+            item_code = roll_data.fabric_item
+            if not frappe.db.exists("Item", item_code):
+                item_code = resolve_erpnext_item("Fabric Item", roll_data.fabric_item)
             if item_code and flt(roll_data.net_weight_kg) > 0:
                 batch_id = ensure_erpnext_batch(item_code, roll_data.fabric_lot) if roll_data.fabric_lot else None
                 stock_items.append({

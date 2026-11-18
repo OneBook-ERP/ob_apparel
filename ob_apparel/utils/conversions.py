@@ -189,3 +189,76 @@ def calculate_spinning_mass_balance(
         "alert": is_alert,
         "alert_message": _("Unexplained loss: Invisible loss exceeds 3.0% ({0}%)").format(invisible_loss_pct) if is_alert else None
     }
+
+
+def calculate_fabric_weight_from_linear_length(length_m: float, width_cm: float, gsm: float) -> float:
+    """
+    Computes theoretical fabric weight in kg from linear length, cuttable width, and GSM:
+      Weight (kg) = (Length (m) * Width (m) * GSM) / 1000
+                  = (Length (m) * Width (cm) * GSM) / 100000
+    """
+    l = flt(length_m)
+    w = flt(width_cm)
+    g = flt(gsm)
+
+    if l <= 0:
+        frappe.throw(_("Length must be greater than zero."))
+    if w <= 0:
+        frappe.throw(_("Width must be greater than zero."))
+    if g <= 0:
+        frappe.throw(_("GSM must be greater than zero."))
+
+    wt_kg = (l * w * g) / 100000.0
+    return round(wt_kg, 3)
+
+
+def calculate_linear_meters_from_weight(weight_kg: float, width_cm: float, gsm: float) -> float:
+    """
+    Computes theoretical linear length in meters from weight, cuttable width, and GSM:
+      Length (m) = (Weight (kg) * 100000) / (Width (cm) * GSM)
+    """
+    wt = flt(weight_kg)
+    w = flt(width_cm)
+    g = flt(gsm)
+
+    if wt <= 0:
+        frappe.throw(_("Weight must be greater than zero."))
+    if w <= 0:
+        frappe.throw(_("Width must be greater than zero."))
+    if g <= 0:
+        frappe.throw(_("GSM must be greater than zero."))
+
+    length_m = (wt * 100000.0) / (w * g)
+    return round(length_m, 2)
+
+
+def calculate_delivery_weight_variance(scale_weight_kg: float, invoiced_weight_kg: float, tolerance_pct: float = 3.0) -> dict:
+    """
+    Computes arriving delivery challan weight variance:
+      Variance Kg = Scale Weight - Invoiced Weight
+      Variance % = (Variance Kg / Invoiced Weight) * 100
+    Triggers Excess Deviation Alert when variance exceeds +-tolerance_pct (CMP-02 / G2 Gate).
+    """
+    scale = flt(scale_weight_kg)
+    invoiced = flt(invoiced_weight_kg)
+    tol = flt(tolerance_pct) or 3.0
+
+    if invoiced <= 0:
+        frappe.throw(_("Mill Invoiced Weight must be greater than zero."))
+    if scale <= 0:
+        frappe.throw(_("Physical Scale Weight must be greater than zero."))
+
+    diff_kg = round(scale - invoiced, 3)
+    var_pct = round((diff_kg / invoiced) * 100.0, 2)
+    is_excess = abs(var_pct) > tol
+
+    return {
+        "scale_weight_kg": scale,
+        "invoiced_weight_kg": invoiced,
+        "variance_kg": diff_kg,
+        "variance_percent": var_pct,
+        "tolerance_percent": tol,
+        "status": "Excess Deviation Alert" if is_excess else "Within Tolerance",
+        "is_shortage": diff_kg < 0
+    }
+

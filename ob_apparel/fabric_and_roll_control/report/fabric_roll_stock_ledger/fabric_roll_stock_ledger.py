@@ -4,7 +4,7 @@ from frappe import _
 def execute(filters=None):
     columns = [
         {"label": _("Roll Barcode"), "fieldname": "name", "fieldtype": "Link", "options": "Fabric Roll", "width": 150},
-        {"label": _("Fabric Item"), "fieldname": "fabric_item", "fieldtype": "Link", "options": "Fabric Item", "width": 180},
+        {"label": _("Fabric Item"), "fieldname": "fabric_item", "fieldtype": "Link", "options": "Item", "width": 180},
         {"label": _("Fabric Lot"), "fieldname": "fabric_lot", "fieldtype": "Link", "options": "Fabric Lot", "width": 140},
         {"label": _("Warehouse"), "fieldname": "current_warehouse", "fieldtype": "Link", "options": "Warehouse", "width": 160},
         {"label": _("Rack Location"), "fieldname": "rack_location", "fieldtype": "Data", "width": 130},

@@ -12,7 +12,7 @@
   {
    "fieldname": "fabric_item",
    "fieldtype": "Link",
-   "options": "Fabric Item",
+   "options": "Item",
    "label": "Fabric Item",
    "reqd": 1,
    "in_list_view": 1
