@@ -868,6 +868,59 @@ def evaluate_sewing_quality_gate(inspected_qty: int, defect_qty: int, defect_typ
     }
 
 
+def validate_garment_wash_shrinkage(measured_shrinkage_pct: float, max_tolerance_pct: float = 4.0, style: str = "") -> dict:
+    """
+    Excel Row 304: Validate post-wash shrinkage against style tolerance.
+    """
+    shrinkage = flt(measured_shrinkage_pct)
+    tol = flt(max_tolerance_pct) or 4.0
+
+    if shrinkage < 0.0:
+        frappe.throw(_("Shrinkage percentage cannot be negative."))
+    if shrinkage > tol:
+        frappe.throw(
+            _("Shrinkage Tolerance Exceeded: Measured post-wash shrinkage {0}% exceeds maximum tolerance {1}% for Style '{2}'.").format(
+                shrinkage, tol, style or "N/A"
+            )
+        )
+
+    return {
+        "measured_shrinkage_pct": shrinkage,
+        "max_tolerance_pct": tol,
+        "is_within_tolerance": True
+    }
+
+
+def validate_finishing_piece_count(passed_pieces: int, rework_pieces: int = 0, work_order_qty: int = 0) -> dict:
+    """
+    Excel Row 307: Validate finished piece count against work order total.
+    """
+    passed = int(passed_pieces or 0)
+    rework = int(rework_pieces or 0)
+    wo_qty = int(work_order_qty or 0)
+
+    if passed <= 0:
+        frappe.throw(_("Passed Pieces in finishing must be greater than zero."))
+    if rework < 0:
+        frappe.throw(_("Rework pieces cannot be negative."))
+
+    total_finished = passed + rework
+    if wo_qty > 0 and passed > wo_qty:
+        frappe.throw(
+            _("Finishing Count Exceeded: Passed pieces ({0}) cannot exceed Work Order total quantity ({1}).").format(
+                passed, wo_qty
+            )
+        )
+
+    return {
+        "passed_pieces": passed,
+        "rework_pieces": rework,
+        "total_finished": total_finished,
+        "ready_to_pack_qty": passed
+    }
+
+
+
 
 
 

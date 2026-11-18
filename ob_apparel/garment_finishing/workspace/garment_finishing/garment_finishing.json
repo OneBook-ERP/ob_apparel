@@ -34,6 +34,16 @@
   {
    "hidden": 0,
    "is_query_report": 0,
+   "label": "Garment Wash Batch",
+   "link_count": 0,
+   "link_to": "Garment Wash Batch",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
    "label": "Garment Wash Order",
    "link_count": 0,
    "link_to": "Garment Wash Order",
@@ -105,8 +115,8 @@
  "sequence_id": 2.0,
  "shortcuts": [
   {
-   "label": "Wash Order",
-   "link_to": "Garment Wash Order",
+   "label": "Wash Batch",
+   "link_to": "Garment Wash Batch",
    "type": "DocType",
    "color": "Blue",
    "doc_view": "List"

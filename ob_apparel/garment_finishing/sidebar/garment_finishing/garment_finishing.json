@@ -30,7 +30,7 @@
    "indent": 1,
    "is_default_module": 0,
    "keep_closed": 0,
-   "label": "Washing",
+   "label": "Wet Processing",
    "link_type": "DocType",
    "open_in_new_tab": 0,
    "show_arrow": 0,
@@ -45,12 +45,13 @@
    "indent": 0,
    "is_default_module": 0,
    "keep_closed": 0,
-   "label": "Garment Wash Recipe",
+   "label": "Garment Wash Batch",
    "link_type": "DocType",
    "open_in_new_tab": 0,
    "show_arrow": 0,
    "type": "Link",
-   "link_to": "Garment Wash Recipe"
+   "link_to": "Garment Wash Batch",
+   "icon": "layers"
   },
   {
    "added": 0,
@@ -60,12 +61,13 @@
    "indent": 0,
    "is_default_module": 0,
    "keep_closed": 0,
-   "label": "Garment Washing Run",
+   "label": "Garment Wash Order",
    "link_type": "DocType",
    "open_in_new_tab": 0,
    "show_arrow": 0,
    "type": "Link",
-   "link_to": "Garment Washing Run"
+   "link_to": "Garment Wash Order",
+   "icon": "file-text"
   },
   {
    "added": 0,
@@ -75,12 +77,12 @@
    "indent": 1,
    "is_default_module": 0,
    "keep_closed": 0,
-   "label": "Finishing",
+   "label": "Dry Finishing",
    "link_type": "DocType",
    "open_in_new_tab": 0,
    "show_arrow": 0,
    "type": "Section Break",
-   "icon": "circle-check"
+   "icon": "scissors"
   },
   {
    "added": 0,
@@ -90,49 +92,24 @@
    "indent": 0,
    "is_default_module": 0,
    "keep_closed": 0,
-   "label": "Dry Finishing Process Card",
+   "label": "Finishing Process Card",
    "link_type": "DocType",
    "open_in_new_tab": 0,
    "show_arrow": 0,
    "type": "Link",
-   "link_to": "Dry Finishing Process Card"
-  },
-  {
-   "added": 0,
-   "child": 1,
-   "collapsible": 1,
-   "hidden": 0,
-   "indent": 0,
-   "is_default_module": 0,
-   "keep_closed": 0,
-   "label": "Garment Rework Entry",
-   "link_type": "DocType",
-   "open_in_new_tab": 0,
-   "show_arrow": 0,
-   "type": "Link",
-   "link_to": "Garment Rework Entry"
-  },
-  {
-   "added": 0,
-   "child": 1,
-   "collapsible": 1,
-   "hidden": 0,
-   "indent": 0,
-   "is_default_module": 0,
-   "keep_closed": 0,
-   "label": "Garment Packing Release",
-   "link_type": "DocType",
-   "open_in_new_tab": 0,
-   "show_arrow": 0,
-   "type": "Link",
-   "link_to": "Garment Packing Release"
+   "link_to": "Finishing Process Card",
+   "icon": "check-square"
   }
  ],
- "modified": "2026-11-11 11:15:00.000000",
+ "modified": "2026-11-18 10:00:00.000000",
  "modified_by": "Administrator",
  "module": "Garment Finishing",
  "name": "Garment Finishing",
  "owner": "Administrator",
- "standard": 1,
+ "roles": [
+  {
+   "role": "System Manager"
+  }
+ ],
  "title": "Garment Finishing"
 }

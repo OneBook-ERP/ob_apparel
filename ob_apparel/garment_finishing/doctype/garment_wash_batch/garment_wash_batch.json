@@ -1,0 +1,112 @@
+{
+ "doctype": "DocType",
+ "name": "Garment Wash Batch",
+ "module": "Garment Finishing",
+ "custom": 0,
+ "is_submittable": 1,
+ "istable": 0,
+ "autoname": "naming_series:",
+ "naming_rule": "By \"Naming Series\" field",
+ "permissions": [
+  {
+   "role": "System Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "submit": 1,
+   "cancel": 1
+  },
+  {
+   "role": "Wash Master",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "submit": 1,
+   "cancel": 1
+  },
+  {
+   "role": "Production Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "submit": 1,
+   "cancel": 1
+  }
+ ],
+ "fields": [
+  {
+   "fieldname": "naming_series",
+   "fieldtype": "Select",
+   "label": "Series",
+   "options": "GWB-.YYYY.-.#####",
+   "reqd": 1
+  },
+  {
+   "fieldname": "style",
+   "fieldtype": "Link",
+   "label": "Style",
+   "options": "Style Master",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "batch_quantity",
+   "fieldtype": "Int",
+   "label": "Batch Quantity (Pcs)",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "wash_recipe_type",
+   "fieldtype": "Select",
+   "label": "Wash Recipe Type",
+   "options": "Enzyme Wash\nSilicon Softener\nStone Wash\nBleach Wash\nNormal Softener",
+   "default": "Enzyme Wash",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "wash_duration_minutes",
+   "fieldtype": "Int",
+   "label": "Wash Duration (Minutes)",
+   "default": 45,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "drying_temperature",
+   "fieldtype": "Float",
+   "label": "Drying Temperature (\u00b0C)",
+   "default": 70.0,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "shrinkage_pct",
+   "fieldtype": "Float",
+   "label": "Measured Post-Wash Shrinkage %",
+   "default": 2.5,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "shrinkage_tolerance_pct",
+   "fieldtype": "Float",
+   "label": "Max Shrinkage Tolerance %",
+   "default": 4.0
+  },
+  {
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "label": "Status",
+   "options": "Draft\nIn Washing\nCompleted",
+   "default": "Draft",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "amended_from",
+   "fieldtype": "Link",
+   "label": "Amended From",
+   "options": "Garment Wash Batch",
+   "read_only": 1
+  }
+ ]
+}
