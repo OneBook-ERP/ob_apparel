@@ -500,5 +500,51 @@ def validate_order_budget_margin(order_value: float, total_budget: float, min_ma
     }
 
 
+def validate_job_work_panel_reconciliation(issued_panels: int, received_panels: int, rejected_panels: int) -> dict:
+    """
+    Excel Row 299: Received panels plus damaged panels must equal total issued panels.
+    Throws ValidationError if received + rejected != issued.
+    """
+    issued = int(issued_panels)
+    recv = int(received_panels)
+    rej = int(rejected_panels)
+
+    if issued <= 0:
+        frappe.throw(_("Total Issued Panels must be greater than zero."))
+    if recv < 0 or rej < 0:
+        frappe.throw(_("Received and rejected panels cannot be negative."))
+
+    total_accounted = recv + rej
+    if total_accounted != issued:
+        frappe.throw(
+            _("Reconciliation Mismatch: Received panels ({0}) + Damaged/Rejected panels ({1}) = {2}, which does not equal Total Issued panels ({3}).").format(
+                recv, rej, total_accounted, issued
+            )
+        )
+
+    loss_pct = round((rej / issued) * 100.0, 2)
+
+    return {
+        "issued_panels": issued,
+        "received_panels": recv,
+        "rejected_panels": rej,
+        "loss_pct": loss_pct,
+        "balanced": True
+    }
+
+
+def calculate_job_work_debit_amount(rejected_panels: int, panel_cost: float) -> float:
+    """
+    Excel Rows 299-300: Calculate debit amount to deduct damaged cloth cost from vendor bill.
+    Debit Amount = Rejected Panels * Cost per Panel
+    """
+    rej = int(rejected_panels)
+    cost = flt(panel_cost)
+    if rej < 0 or cost < 0:
+        frappe.throw(_("Rejected panels and panel cost cannot be negative."))
+    return round(rej * cost, 2)
+
+
+
 
 

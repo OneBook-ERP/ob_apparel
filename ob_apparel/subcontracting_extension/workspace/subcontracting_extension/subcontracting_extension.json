@@ -1,7 +1,7 @@
 {
  "app": "ob_apparel",
  "charts": [],
- "content": "[{\"id\": \"hd01\", \"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h4\\\"><b>Subcontracting Extension</b></span>\", \"col\": 12}}, {\"id\": \"sc01\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Job Work Challan\", \"col\": 3}}, {\"id\": \"sc02\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Job Work Loss Entry\", \"col\": 3}}, {\"id\": \"sc03\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Job Work Rate Card\", \"col\": 3}}, {\"id\": \"sc04\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Job Work Damage Claim\", \"col\": 3}}, {\"id\": \"sp01\", \"type\": \"spacer\", \"data\": {\"col\": 12}}, {\"id\": \"cd01\", \"type\": \"card\", \"data\": {\"card_name\": \"Job Work\", \"col\": 6}}, {\"id\": \"cd02\", \"type\": \"card\", \"data\": {\"card_name\": \"Governance\", \"col\": 6}}]",
+ "content": "[{\"id\": \"hd01\", \"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h4\\\"><b>Subcontracting (Job Work)</b></span>\", \"col\": 12}}, {\"id\": \"sc01\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Job Work Challan\", \"col\": 3}}, {\"id\": \"sc02\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Job Work Receipt\", \"col\": 3}}, {\"id\": \"sc03\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Job Work Damage Claim\", \"col\": 3}}, {\"id\": \"sc04\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Job Work Rate Card\", \"col\": 3}}, {\"id\": \"sp01\", \"type\": \"spacer\", \"data\": {\"col\": 12}}, {\"id\": \"cd01\", \"type\": \"card\", \"data\": {\"card_name\": \"Job Work Operations\", \"col\": 6}}, {\"id\": \"cd02\", \"type\": \"card\", \"data\": {\"card_name\": \"Quality & Governance\", \"col\": 6}}]",
  "creation": "2026-11-11 09:45:00.000000",
  "custom_blocks": [],
  "docstatus": 0,
@@ -16,7 +16,7 @@
   {
    "hidden": 0,
    "is_query_report": 0,
-   "label": "Job Work",
+   "label": "Job Work Operations",
    "link_count": 3,
    "onboard": 0,
    "type": "Card Break"
@@ -34,9 +34,9 @@
   {
    "hidden": 0,
    "is_query_report": 0,
-   "label": "Job Work Loss Entry",
+   "label": "Job Work Receipt",
    "link_count": 0,
-   "link_to": "Job Work Loss Entry",
+   "link_to": "Job Work Receipt",
    "link_type": "DocType",
    "onboard": 0,
    "type": "Link"
@@ -54,7 +54,7 @@
   {
    "hidden": 0,
    "is_query_report": 0,
-   "label": "Governance",
+   "label": "Quality & Governance",
    "link_count": 3,
    "onboard": 0,
    "type": "Card Break"
@@ -78,9 +78,19 @@
    "link_type": "DocType",
    "onboard": 0,
    "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Job Work Loss Entry",
+   "link_count": 0,
+   "link_to": "Job Work Loss Entry",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
   }
  ],
- "modified": "2026-11-11 09:45:00.000000",
+ "modified": "2026-11-18 10:00:00.000000",
  "modified_by": "Administrator",
  "module": "Subcontracting Extension",
  "name": "Subcontracting Extension",
@@ -104,15 +114,8 @@
   {
    "color": "Green",
    "doc_view": "List",
-   "label": "Job Work Loss Entry",
-   "link_to": "Job Work Loss Entry",
-   "type": "DocType"
-  },
-  {
-   "color": "Orange",
-   "doc_view": "List",
-   "label": "Job Work Rate Card",
-   "link_to": "Job Work Rate Card",
+   "label": "Job Work Receipt",
+   "link_to": "Job Work Receipt",
    "type": "DocType"
   },
   {
@@ -120,6 +123,13 @@
    "doc_view": "List",
    "label": "Job Work Damage Claim",
    "link_to": "Job Work Damage Claim",
+   "type": "DocType"
+  },
+  {
+   "color": "Orange",
+   "doc_view": "List",
+   "label": "Job Work Rate Card",
+   "link_to": "Job Work Rate Card",
    "type": "DocType"
   }
  ],

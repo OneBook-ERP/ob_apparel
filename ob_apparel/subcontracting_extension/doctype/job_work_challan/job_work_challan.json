@@ -25,10 +25,17 @@
    "reqd": 1
   },
   {
+   "fieldname": "supplier",
+   "fieldtype": "Link",
+   "label": "Supplier / Subcontractor",
+   "options": "Supplier",
+   "in_list_view": 1
+  },
+  {
    "fieldname": "vendor",
    "fieldtype": "Data",
    "label": "Subcontractor / Vendor",
-   "reqd": 1,
+   "reqd": 0,
    "in_list_view": 1
   },
   {
@@ -41,8 +48,14 @@
    "fieldname": "operation_type",
    "fieldtype": "Select",
    "label": "Operation",
-   "options": "Computer Embroidery\nScreen Printing\nDigital Sublimation\nGarment Washing\nHand Beading / Sequins\nPleating",
-   "default": "Computer Embroidery",
+   "options": "\nComputer Embroidery\nScreen Printing\nDigital Sublimation\nGarment Washing\nHand Beading / Sequins\nPleating",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "job_work_process",
+   "fieldtype": "Select",
+   "label": "Job Work Process",
+   "options": "Screen Print\nEmbroidery\nWash\nComputer Embroidery\nScreen Printing\nGarment Washing\nPleating\nOther",
    "in_list_view": 1
   },
   {
@@ -53,10 +66,22 @@
    "in_list_view": 1
   },
   {
+   "fieldname": "delivery_date",
+   "fieldtype": "Date",
+   "label": "SLA Delivery Date",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "piece_rate",
+   "fieldtype": "Float",
+   "label": "Agreed Piece Rate",
+   "in_list_view": 1
+  },
+  {
    "fieldname": "vehicle_no",
    "fieldtype": "Data",
    "label": "Vehicle / Transport No",
-   "reqd": 1
+   "reqd": 0
   },
   {
    "fieldname": "total_bundles",

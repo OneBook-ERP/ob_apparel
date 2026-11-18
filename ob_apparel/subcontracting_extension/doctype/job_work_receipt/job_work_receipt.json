@@ -1,0 +1,124 @@
+{
+ "doctype": "DocType",
+ "name": "Job Work Receipt",
+ "module": "Subcontracting Extension",
+ "custom": 0,
+ "is_submittable": 1,
+ "istable": 0,
+ "autoname": "naming_series:",
+ "naming_rule": "By \"Naming Series\" field",
+ "permissions": [
+  {
+   "role": "System Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "submit": 1,
+   "cancel": 1,
+   "delete": 1
+  },
+  {
+   "role": "Cutting Supervisor",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "submit": 1
+  },
+  {
+   "role": "Apparel QA Head",
+   "read": 1
+  }
+ ],
+ "fields": [
+  {
+   "fieldname": "naming_series",
+   "fieldtype": "Select",
+   "label": "Series",
+   "options": "JWR-.YYYY.-.#####",
+   "reqd": 1
+  },
+  {
+   "fieldname": "job_work_challan",
+   "fieldtype": "Link",
+   "label": "Job Work Challan",
+   "options": "Job Work Challan",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "supplier",
+   "fieldtype": "Link",
+   "label": "Subcontractor / Supplier",
+   "options": "Supplier",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "receipt_date",
+   "fieldtype": "Date",
+   "label": "Receipt Date",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "total_issued_panels",
+   "fieldtype": "Int",
+   "label": "Total Issued Panels",
+   "read_only": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "received_panels",
+   "fieldtype": "Int",
+   "label": "Received Good Panels",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "rejected_panels",
+   "fieldtype": "Int",
+   "label": "Damaged / Rejected Panels",
+   "default": 0,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "damage_reason",
+   "fieldtype": "Select",
+   "label": "Damage Reason",
+   "options": "Print Misregistration\nEmbroidery Needle Cut\nOil & Grease Stain\nHeat Press Scorching\nBurnt Fabric\nShading / Color Bleed\nOther",
+   "default": "Print Misregistration"
+  },
+  {
+   "fieldname": "panel_cost",
+   "fieldtype": "Float",
+   "label": "Cost per Panel"
+  },
+  {
+   "fieldname": "debit_amount",
+   "fieldtype": "Float",
+   "label": "Debit Claim Amount",
+   "read_only": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "label": "Status",
+   "options": "Draft\nReceived & Verified\nCancelled",
+   "default": "Draft",
+   "read_only": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "remarks",
+   "fieldtype": "Small Text",
+   "label": "Remarks"
+  },
+  {
+   "fieldname": "amended_from",
+   "fieldtype": "Link",
+   "label": "Amended From",
+   "options": "Job Work Receipt",
+   "read_only": 1
+  }
+ ]
+}

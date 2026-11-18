@@ -92,7 +92,7 @@
   {
    "fieldname": "current_department",
    "fieldtype": "Select",
-   "options": "Cutting Room\nSewing Line\nFinishing\nQuality Audit",
+   "options": "Cutting Room\nSubcontractor\nSewing Line\nSewing Floor\nFinishing\nQuality Audit",
    "label": "Department",
    "default": "Cutting Room",
    "in_list_view": 1
@@ -100,7 +100,7 @@
   {
    "fieldname": "status",
    "fieldtype": "Select",
-   "options": "Cut\nIssued to Line\nIn Sewing\nCompleted\nRework",
+   "options": "Available\nCut\nAt Subcontractor\nReady for Sewing\nIssued to Line\nIn Sewing\nCompleted\nRework",
    "label": "Status",
    "default": "Cut",
    "in_list_view": 1
