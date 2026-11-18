@@ -72,16 +72,6 @@
   {
    "hidden": 0,
    "is_query_report": 0,
-   "label": "Job Work Compliance",
-   "link_count": 0,
-   "link_to": "Job Work Compliance",
-   "link_type": "DocType",
-   "onboard": 0,
-   "type": "Link"
-  },
-  {
-   "hidden": 0,
-   "is_query_report": 0,
    "label": "Job Work SLA",
    "link_count": 0,
    "link_to": "Job Work SLA",

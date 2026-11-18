@@ -1,7 +1,7 @@
 {
  "app": "ob_apparel",
  "charts": [],
- "content": "[{\"id\": \"hd01\", \"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h4\\\"><b>Dyeing & Wet Processing</b></span>\", \"col\": 12}}, {\"id\": \"sc01\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Lab Dip\", \"col\": 3}}, {\"id\": \"sc02\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Dye Lot\", \"col\": 3}}, {\"id\": \"sc03\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Dyeing Process Run\", \"col\": 3}}, {\"id\": \"sc04\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Dyeing Batch Cost and Shade Variance\", \"col\": 3}}, {\"id\": \"sp01\", \"type\": \"spacer\", \"data\": {\"col\": 12}}, {\"id\": \"cd01\", \"type\": \"card\", \"data\": {\"card_name\": \"Dyehouse Operations\", \"col\": 6}}, {\"id\": \"cd02\", \"type\": \"card\", \"data\": {\"card_name\": \"Color Lab\", \"col\": 6}}]",
+ "content": "[{\"id\": \"hd01\", \"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h4\\\"><b>Dyeing & Wet Processing</b></span>\", \"col\": 12}}, {\"id\": \"sc04\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Dyeing Batch Cost and Shade Variance\", \"col\": 3}}, {\"id\": \"sp01\", \"type\": \"spacer\", \"data\": {\"col\": 12}}, {\"id\": \"cd01\", \"type\": \"card\", \"data\": {\"card_name\": \"Dyehouse Operations\", \"col\": 6}}, {\"id\": \"cd02\", \"type\": \"card\", \"data\": {\"card_name\": \"Color Lab\", \"col\": 6}}]",
  "creation": "2026-11-11 06:00:00.000000",
  "custom_blocks": [],
  "docstatus": 0,
@@ -24,46 +24,6 @@
   {
    "hidden": 0,
    "is_query_report": 0,
-   "label": "Dye Lot",
-   "link_count": 0,
-   "link_to": "Dye Lot",
-   "link_type": "DocType",
-   "onboard": 0,
-   "type": "Link"
-  },
-  {
-   "hidden": 0,
-   "is_query_report": 0,
-   "label": "Dyeing Process Run",
-   "link_count": 0,
-   "link_to": "Dyeing Process Run",
-   "link_type": "DocType",
-   "onboard": 0,
-   "type": "Link"
-  },
-  {
-   "hidden": 0,
-   "is_query_report": 0,
-   "label": "Shade Band Approval",
-   "link_count": 0,
-   "link_to": "Shade Band Approval",
-   "link_type": "DocType",
-   "onboard": 0,
-   "type": "Link"
-  },
-  {
-   "hidden": 0,
-   "is_query_report": 0,
-   "label": "Re-Dyeing Approval",
-   "link_count": 0,
-   "link_to": "Re-Dyeing Approval",
-   "link_type": "DocType",
-   "onboard": 0,
-   "type": "Link"
-  },
-  {
-   "hidden": 0,
-   "is_query_report": 0,
    "label": "Color Lab",
    "link_count": 4,
    "onboard": 0,
@@ -72,29 +32,9 @@
   {
    "hidden": 0,
    "is_query_report": 0,
-   "label": "Lab Dip",
-   "link_count": 0,
-   "link_to": "Lab Dip",
-   "link_type": "DocType",
-   "onboard": 0,
-   "type": "Link"
-  },
-  {
-   "hidden": 0,
-   "is_query_report": 0,
    "label": "Dyeing Recipe",
    "link_count": 0,
    "link_to": "Dyeing Recipe",
-   "link_type": "DocType",
-   "onboard": 0,
-   "type": "Link"
-  },
-  {
-   "hidden": 0,
-   "is_query_report": 0,
-   "label": "Finishing Process Parameter",
-   "link_count": 0,
-   "link_to": "Finishing Process Parameter",
    "link_type": "DocType",
    "onboard": 0,
    "type": "Link"
@@ -129,36 +69,6 @@
  ],
  "sequence_id": 6.0,
  "shortcuts": [
-  {
-   "color": "Blue",
-   "doc_view": "List",
-   "format": "{}",
-   "icon": "eyedropper",
-   "label": "Lab Dip",
-   "link_to": "Lab Dip",
-   "stats_filter": "{}",
-   "type": "DocType"
-  },
-  {
-   "color": "Purple",
-   "doc_view": "List",
-   "format": "{}",
-   "icon": "layers",
-   "label": "Dye Lot",
-   "link_to": "Dye Lot",
-   "stats_filter": "{}",
-   "type": "DocType"
-  },
-  {
-   "color": "Green",
-   "doc_view": "List",
-   "format": "{}",
-   "icon": "play",
-   "label": "Dyeing Process Run",
-   "link_to": "Dyeing Process Run",
-   "stats_filter": "{}",
-   "type": "DocType"
-  },
   {
    "color": "Orange",
    "format": "{}",

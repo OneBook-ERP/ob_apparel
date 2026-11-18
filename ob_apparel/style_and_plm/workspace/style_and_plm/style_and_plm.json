@@ -1,7 +1,7 @@
 {
  "app": "ob_apparel",
  "charts": [],
- "content": "[{\"id\": \"hd01\", \"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h4\\\"><b>Style & PLM</b></span>\", \"col\": 12}}, {\"id\": \"sc01\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Customer Inquiry\", \"col\": 3}}, {\"id\": \"sc02\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Style Master\", \"col\": 3}}, {\"id\": \"sc03\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Tech Pack\", \"col\": 3}}, {\"id\": \"sc04\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Production Handover\", \"col\": 3}}, {\"id\": \"sp01\", \"type\": \"spacer\", \"data\": {\"col\": 12}}, {\"id\": \"cd01\", \"type\": \"card\", \"data\": {\"card_name\": \"Inquiries\", \"col\": 6}}, {\"id\": \"cd02\", \"type\": \"card\", \"data\": {\"card_name\": \"Style Specs\", \"col\": 6}}, {\"id\": \"cd03\", \"type\": \"card\", \"data\": {\"card_name\": \"Sampling\", \"col\": 12}}]",
+ "content": "[{\"id\": \"hd01\", \"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h4\\\"><b>Style & PLM</b></span>\", \"col\": 12}}, {\"id\": \"sc02\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Style Master\", \"col\": 3}}, {\"id\": \"sc03\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Tech Pack\", \"col\": 3}}, {\"id\": \"sp01\", \"type\": \"spacer\", \"data\": {\"col\": 12}}, {\"id\": \"cd01\", \"type\": \"card\", \"data\": {\"card_name\": \"Inquiries\", \"col\": 6}}, {\"id\": \"cd02\", \"type\": \"card\", \"data\": {\"card_name\": \"Style Specs\", \"col\": 6}}, {\"id\": \"cd03\", \"type\": \"card\", \"data\": {\"card_name\": \"Sampling\", \"col\": 12}}]",
  "creation": "2026-11-11 08:30:00.000000",
  "custom_blocks": [],
  "docstatus": 0,
@@ -20,26 +20,6 @@
    "link_count": 2,
    "onboard": 0,
    "type": "Card Break"
-  },
-  {
-   "hidden": 0,
-   "is_query_report": 0,
-   "label": "Customer Inquiry",
-   "link_count": 0,
-   "link_to": "Customer Inquiry",
-   "link_type": "DocType",
-   "onboard": 0,
-   "type": "Link"
-  },
-  {
-   "hidden": 0,
-   "is_query_report": 0,
-   "label": "Production Handover",
-   "link_count": 0,
-   "link_to": "Production Handover",
-   "link_type": "DocType",
-   "onboard": 0,
-   "type": "Link"
   },
   {
    "hidden": 0,
@@ -100,16 +80,6 @@
   {
    "hidden": 0,
    "is_query_report": 0,
-   "label": "Sample Request",
-   "link_count": 0,
-   "link_to": "Sample Request",
-   "link_type": "DocType",
-   "onboard": 0,
-   "type": "Link"
-  },
-  {
-   "hidden": 0,
-   "is_query_report": 0,
    "label": "Sample Approval",
    "link_count": 0,
    "link_to": "Sample Approval",
@@ -133,13 +103,6 @@
  "sequence_id": 2.0,
  "shortcuts": [
   {
-   "color": "Green",
-   "doc_view": "List",
-   "label": "Customer Inquiry",
-   "link_to": "Customer Inquiry",
-   "type": "DocType"
-  },
-  {
    "color": "Blue",
    "doc_view": "List",
    "label": "Style Master",
@@ -151,13 +114,6 @@
    "doc_view": "List",
    "label": "Tech Pack",
    "link_to": "Tech Pack",
-   "type": "DocType"
-  },
-  {
-   "color": "Orange",
-   "doc_view": "List",
-   "label": "Production Handover",
-   "link_to": "Production Handover",
    "type": "DocType"
   }
  ],

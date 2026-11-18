@@ -1,7 +1,7 @@
 {
  "app": "ob_apparel",
  "charts": [],
- "content": "[{\"id\": \"hd01\", \"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h4\\\"><b>Sewing Floor</b></span>\", \"col\": 12}}, {\"id\": \"sc01\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Bundle Scan Event\", \"col\": 3}}, {\"id\": \"sc02\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Line Loading Plan\", \"col\": 3}}, {\"id\": \"sc03\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Hourly Production Log\", \"col\": 3}}, {\"id\": \"sc04\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Sewing Floor Issue\", \"col\": 3}}, {\"id\": \"sp01\", \"type\": \"spacer\", \"data\": {\"col\": 12}}, {\"id\": \"cd01\", \"type\": \"card\", \"data\": {\"card_name\": \"Line Setup\", \"col\": 6}}, {\"id\": \"cd02\", \"type\": \"card\", \"data\": {\"card_name\": \"Floor Tracking\", \"col\": 6}}]",
+ "content": "[{\"id\": \"hd01\", \"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h4\\\"><b>Sewing Floor</b></span>\", \"col\": 12}}, {\"id\": \"sc04\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Sewing Floor Issue\", \"col\": 3}}, {\"id\": \"sp01\", \"type\": \"spacer\", \"data\": {\"col\": 12}}, {\"id\": \"cd01\", \"type\": \"card\", \"data\": {\"card_name\": \"Line Setup\", \"col\": 6}}, {\"id\": \"cd02\", \"type\": \"card\", \"data\": {\"card_name\": \"Floor Tracking\", \"col\": 6}}]",
  "creation": "2026-11-11 08:30:00.000000",
  "custom_blocks": [],
  "docstatus": 0,
@@ -34,26 +34,6 @@
   {
    "hidden": 0,
    "is_query_report": 0,
-   "label": "Operator Skill Matrix",
-   "link_count": 0,
-   "link_to": "Operator Skill Matrix",
-   "link_type": "DocType",
-   "onboard": 0,
-   "type": "Link"
-  },
-  {
-   "hidden": 0,
-   "is_query_report": 0,
-   "label": "Line Loading Plan",
-   "link_count": 0,
-   "link_to": "Line Loading Plan",
-   "link_type": "DocType",
-   "onboard": 0,
-   "type": "Link"
-  },
-  {
-   "hidden": 0,
-   "is_query_report": 0,
    "label": "Floor Tracking",
    "link_count": 4,
    "onboard": 0,
@@ -65,36 +45,6 @@
    "label": "Sewing Floor Issue",
    "link_count": 0,
    "link_to": "Sewing Floor Issue",
-   "link_type": "DocType",
-   "onboard": 0,
-   "type": "Link"
-  },
-  {
-   "hidden": 0,
-   "is_query_report": 0,
-   "label": "Bundle Scan Event",
-   "link_count": 0,
-   "link_to": "Bundle Scan Event",
-   "link_type": "DocType",
-   "onboard": 0,
-   "type": "Link"
-  },
-  {
-   "hidden": 0,
-   "is_query_report": 0,
-   "label": "Hourly Production Log",
-   "link_count": 0,
-   "link_to": "Hourly Production Log",
-   "link_type": "DocType",
-   "onboard": 0,
-   "type": "Link"
-  },
-  {
-   "hidden": 0,
-   "is_query_report": 0,
-   "label": "Piece Rate Log",
-   "link_count": 0,
-   "link_to": "Piece Rate Log",
    "link_type": "DocType",
    "onboard": 0,
    "type": "Link"
@@ -114,27 +64,6 @@
  ],
  "sequence_id": 2.0,
  "shortcuts": [
-  {
-   "label": "Bundle Scan Event",
-   "link_to": "Bundle Scan Event",
-   "type": "DocType",
-   "color": "Blue",
-   "doc_view": "List"
-  },
-  {
-   "label": "Line Loading Plan",
-   "link_to": "Line Loading Plan",
-   "type": "DocType",
-   "color": "Green",
-   "doc_view": "List"
-  },
-  {
-   "label": "Hourly Production Log",
-   "link_to": "Hourly Production Log",
-   "type": "DocType",
-   "color": "Purple",
-   "doc_view": "List"
-  },
   {
    "label": "Sewing Floor Issue",
    "link_to": "Sewing Floor Issue",
