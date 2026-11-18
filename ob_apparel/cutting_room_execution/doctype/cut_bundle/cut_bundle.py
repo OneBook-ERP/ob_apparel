@@ -30,7 +30,12 @@ class CutBundle(Document):
 			frappe.throw(_("Bundle Quantity must be greater than zero, or Ply End must be greater than or equal to Ply Start."))
 
 		if not self.status:
-			self.status = "Cut"
+			self.status = "Created"
+
+		if self.color and not self.colorway:
+			self.colorway = self.color
+		elif self.colorway and not self.color:
+			self.color = self.colorway
 
 		if not self.current_department:
 			self.current_department = "Cutting Room"

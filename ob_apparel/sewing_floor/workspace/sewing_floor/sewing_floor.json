@@ -1,14 +1,14 @@
 {
  "app": "ob_apparel",
  "charts": [],
- "content": "[{\"id\": \"hd01\", \"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h4\\\"><b>Sewing Floor</b></span>\", \"col\": 12}}, {\"id\": \"sc04\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Sewing Floor Issue\", \"col\": 3}}, {\"id\": \"sp01\", \"type\": \"spacer\", \"data\": {\"col\": 12}}, {\"id\": \"cd01\", \"type\": \"card\", \"data\": {\"card_name\": \"Line Setup\", \"col\": 6}}, {\"id\": \"cd02\", \"type\": \"card\", \"data\": {\"card_name\": \"Floor Tracking\", \"col\": 6}}]",
+ "content": "[{\"id\": \"hd01\", \"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h4\\\"><b>Sewing Floor</b></span>\", \"col\": 12}}, {\"id\": \"sc01\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Sewing Line\", \"col\": 3}}, {\"id\": \"sc02\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Sewing Floor Issue\", \"col\": 3}}, {\"id\": \"sc03\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Production Entry\", \"col\": 3}}, {\"id\": \"sc04\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Quality Inspection\", \"col\": 3}}, {\"id\": \"sp01\", \"type\": \"spacer\", \"data\": {\"col\": 12}}, {\"id\": \"cd01\", \"type\": \"card\", \"data\": {\"card_name\": \"Line Operations\", \"col\": 6}}, {\"id\": \"cd02\", \"type\": \"card\", \"data\": {\"card_name\": \"Floor Reports\", \"col\": 6}}]",
  "creation": "2026-11-11 08:30:00.000000",
  "custom_blocks": [],
  "docstatus": 0,
  "doctype": "Workspace",
  "for_user": "",
  "hide_custom": 0,
- "icon": "factory-soft",
+ "icon": "scissors",
  "idx": 0,
  "is_hidden": 0,
  "label": "Sewing Floor",
@@ -16,8 +16,8 @@
   {
    "hidden": 0,
    "is_query_report": 0,
-   "label": "Line Setup",
-   "link_count": 3,
+   "label": "Line Operations",
+   "link_count": 4,
    "onboard": 0,
    "type": "Card Break"
   },
@@ -34,23 +34,63 @@
   {
    "hidden": 0,
    "is_query_report": 0,
-   "label": "Floor Tracking",
-   "link_count": 4,
-   "onboard": 0,
-   "type": "Card Break"
-  },
-  {
-   "hidden": 0,
-   "is_query_report": 0,
    "label": "Sewing Floor Issue",
    "link_count": 0,
    "link_to": "Sewing Floor Issue",
    "link_type": "DocType",
    "onboard": 0,
    "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Sewing Production Entry",
+   "link_count": 0,
+   "link_to": "Sewing Production Entry",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Sewing Quality Inspection",
+   "link_count": 0,
+   "link_to": "Sewing Quality Inspection",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Floor Reports",
+   "link_count": 2,
+   "onboard": 0,
+   "type": "Card Break"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 1,
+   "label": "Sewing WIP Report",
+   "link_count": 0,
+   "link_to": "Sewing WIP Report",
+   "link_type": "Report",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 1,
+   "label": "Production Progress Report",
+   "link_count": 0,
+   "link_to": "Production Progress Report",
+   "link_type": "Report",
+   "onboard": 0,
+   "type": "Link"
   }
  ],
- "modified": "2026-11-11 08:30:00.000000",
+ "modified": "2026-11-18 10:00:00.000000",
  "modified_by": "Administrator",
  "module": "Sewing Floor",
  "name": "Sewing Floor",
@@ -65,10 +105,31 @@
  "sequence_id": 2.0,
  "shortcuts": [
   {
+   "label": "Sewing Line",
+   "link_to": "Sewing Line",
+   "type": "DocType",
+   "color": "Blue",
+   "doc_view": "List"
+  },
+  {
    "label": "Sewing Floor Issue",
    "link_to": "Sewing Floor Issue",
    "type": "DocType",
    "color": "Orange",
+   "doc_view": "List"
+  },
+  {
+   "label": "Production Entry",
+   "link_to": "Sewing Production Entry",
+   "type": "DocType",
+   "color": "Green",
+   "doc_view": "List"
+  },
+  {
+   "label": "Quality Inspection",
+   "link_to": "Sewing Quality Inspection",
+   "type": "DocType",
+   "color": "Purple",
    "doc_view": "List"
   }
  ],

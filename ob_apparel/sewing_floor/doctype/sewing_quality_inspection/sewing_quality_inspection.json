@@ -1,0 +1,153 @@
+{
+ "doctype": "DocType",
+ "name": "Sewing Quality Inspection",
+ "module": "Sewing Floor",
+ "custom": 0,
+ "is_submittable": 1,
+ "istable": 0,
+ "autoname": "naming_series:",
+ "naming_rule": "By \"Naming Series\" field",
+ "permissions": [
+  {
+   "role": "System Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "submit": 1,
+   "cancel": 1
+  },
+  {
+   "role": "Apparel QA Head",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "submit": 1,
+   "cancel": 1
+  },
+  {
+   "role": "Quality Inspector",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "submit": 1,
+   "cancel": 1
+  }
+ ],
+ "fields": [
+  {
+   "fieldname": "naming_series",
+   "fieldtype": "Select",
+   "label": "Series",
+   "options": "SQI-.YYYY.-.#####",
+   "reqd": 1
+  },
+  {
+   "fieldname": "inspection_date",
+   "fieldtype": "Date",
+   "label": "Inspection Date",
+   "default": "Today",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "sewing_line",
+   "fieldtype": "Link",
+   "label": "Sewing Line",
+   "options": "Sewing Line",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "cut_bundle",
+   "fieldtype": "Link",
+   "label": "Cut Bundle",
+   "options": "Cut Bundle",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "cut_order",
+   "fieldtype": "Link",
+   "label": "Cut Order",
+   "options": "Cut Order"
+  },
+  {
+   "fieldname": "style",
+   "fieldtype": "Link",
+   "label": "Style",
+   "options": "Style Master",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "color",
+   "fieldtype": "Data",
+   "label": "Color"
+  },
+  {
+   "fieldname": "size",
+   "fieldtype": "Data",
+   "label": "Size"
+  },
+  {
+   "fieldname": "qc_section",
+   "fieldtype": "Section Break",
+   "label": "Inspection Quantities & Defect Details"
+  },
+  {
+   "fieldname": "inspected_quantity",
+   "fieldtype": "Int",
+   "label": "Inspected Quantity",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "defect_quantity",
+   "fieldtype": "Int",
+   "label": "Defect Quantity",
+   "default": 0,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "defect_type",
+   "fieldtype": "Select",
+   "label": "Defect Type",
+   "options": "None\nStitching Fault\nTension Irregularity\nSkip Stitch\nBroken Stitch\nMeasurement Out of Tolerance\nShade Variation\nOil / Dirt Stain\nPuckering\nOpen Seam / Needle Cut",
+   "default": "None",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "inspection_result",
+   "fieldtype": "Select",
+   "label": "Inspection Result",
+   "options": "Pass\nHold\nReject",
+   "default": "Pass",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "packing_gate_cleared",
+   "fieldtype": "Check",
+   "label": "Packing Gate Cleared",
+   "default": 1,
+   "read_only": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "remarks",
+   "fieldtype": "Small Text",
+   "label": "Inspector Remarks / CAPA Notes"
+  },
+  {
+   "fieldname": "inspector",
+   "fieldtype": "Data",
+   "label": "Inspector"
+  },
+  {
+   "fieldname": "amended_from",
+   "fieldtype": "Link",
+   "label": "Amended From",
+   "options": "Sewing Quality Inspection",
+   "read_only": 1
+  }
+ ]
+}

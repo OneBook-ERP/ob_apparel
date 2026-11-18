@@ -5,15 +5,28 @@
  "custom": 0,
  "is_submittable": 0,
  "istable": 0,
+ "autoname": "field:line_code",
+ "naming_rule": "By fieldname",
  "permissions": [
   {
    "role": "System Manager",
    "read": 1,
    "write": 1,
    "create": 1,
-   "delete": 1,
-   "submit": 0,
-   "cancel": 0
+   "delete": 1
+  },
+  {
+   "role": "Production Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1
+  },
+  {
+   "role": "Sewing Operator / Line Lead",
+   "read": 1,
+   "write": 1,
+   "create": 1
   }
  ],
  "fields": [
@@ -33,23 +46,43 @@
    "in_list_view": 1
   },
   {
-   "fieldname": "workstation_count",
-   "fieldtype": "Int",
-   "label": "Workstations",
-   "default": 30,
+   "fieldname": "factory_unit",
+   "fieldtype": "Data",
+   "label": "Factory / Unit",
    "in_list_view": 1
   },
   {
    "fieldname": "supervisor",
    "fieldtype": "Data",
-   "label": "Supervisor",
+   "label": "Line Supervisor",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "workstation_count",
+   "fieldtype": "Int",
+   "label": "Workstations",
+   "default": 30
+  },
+  {
+   "fieldname": "daily_capacity",
+   "fieldtype": "Int",
+   "label": "Daily Capacity (Pcs)",
+   "default": 1000,
    "in_list_view": 1
   },
   {
    "fieldname": "standard_daily_capacity",
    "fieldtype": "Int",
-   "label": "Daily Capacity (Pcs)",
+   "label": "Standard Daily Capacity",
    "default": 1000
+  },
+  {
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "label": "Status",
+   "options": "Active\nInactive",
+   "default": "Active",
+   "in_list_view": 1
   },
   {
    "fieldname": "is_active",
@@ -57,7 +90,5 @@
    "label": "Is Active",
    "default": 1
   }
- ],
- "autoname": "field:line_code",
- "naming_rule": "By fieldname"
+ ]
 }

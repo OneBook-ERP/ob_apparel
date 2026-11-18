@@ -769,6 +769,106 @@ def calculate_cutting_wastage(total_input_kg: float, good_parts_kg: float, end_b
     }
 
 
+def validate_sewing_production_balance(input_qty: int, good_qty: int, rejected_qty: int = 0, rework_qty: int = 0) -> dict:
+    """
+    Excel Rows 172-174: Enforce exact mathematical balance on sewing production entry:
+    Input Quantity == Good Quantity + Rejected Quantity + Rework Quantity.
+    """
+    inp = int(input_qty or 0)
+    good = int(good_qty or 0)
+    rej = int(rejected_qty or 0)
+    rew = int(rework_qty or 0)
+
+    if inp <= 0:
+        frappe.throw(_("Input Quantity must be greater than zero."))
+    if good < 0 or rej < 0 or rew < 0:
+        frappe.throw(_("Quantities cannot be negative."))
+
+    accounted = good + rej + rew
+    if inp != accounted:
+        diff = inp - accounted
+        frappe.throw(
+            _("Mathematical Balance Error: Input Quantity ({0}) does not equal sum of Good ({1}) + Rejected ({2}) + Rework ({3}) = {4}. Discrepancy: {5} pcs.").format(
+                inp, good, rej, rew, accounted, diff
+            )
+        )
+
+    completion_rate = round((good / inp) * 100.0, 2)
+    rejection_rate = round((rej / inp) * 100.0, 2)
+    rework_rate = round((rew / inp) * 100.0, 2)
+
+    return {
+        "input_quantity": inp,
+        "good_quantity": good,
+        "rejected_quantity": rej,
+        "rework_quantity": rew,
+        "completion_rate_pct": completion_rate,
+        "rejection_rate_pct": rejection_rate,
+        "rework_rate_pct": rework_rate,
+        "is_balanced": True
+    }
+
+
+def calculate_sewing_wip_pending(input_qty: int, completed_qty: int) -> int:
+    """
+    Excel Row 178: Verify automated pending math:
+    Pending Quantity = Input Quantity - Completed Quantity.
+    """
+    inp = int(input_qty or 0)
+    comp = int(completed_qty or 0)
+    return max(0, inp - comp)
+
+
+def calculate_production_progress_balance(order_qty: int, packed_qty: int) -> int:
+    """
+    Excel Row 186: Verify balance quantity calculation:
+    Balance Quantity = Order Quantity - Packed Quantity.
+    """
+    order = int(order_qty or 0)
+    packed = int(packed_qty or 0)
+    return max(0, order - packed)
+
+
+def evaluate_sewing_quality_gate(inspected_qty: int, defect_qty: int, defect_type: str = None, proposed_result: str = "Pass") -> dict:
+    """
+    Excel Rows 180-183: Inspect sewn garments at line end and enforce packing gate.
+    - If defect quantity > 0, defect type is mandatory.
+    - Pass result requires defect quantity == 0.
+    - Hold or Reject garments immediately lock and block commercial packing handover (packing_gate_cleared = 0).
+    """
+    inspected = int(inspected_qty or 0)
+    defect = int(defect_qty or 0)
+    res = (proposed_result or "Pass").strip().capitalize()
+    d_type = (defect_type or "").strip()
+
+    if inspected <= 0:
+        frappe.throw(_("Inspected Quantity must be greater than zero."))
+    if defect < 0:
+        frappe.throw(_("Defect Quantity cannot be negative."))
+    if defect > inspected:
+        frappe.throw(_("Defect Quantity ({0}) cannot exceed Inspected Quantity ({1}).").format(defect, inspected))
+
+    if defect > 0 and (not d_type or d_type.lower() == "none"):
+        frappe.throw(_("Defect Type must be specified when Defect Quantity is greater than zero."))
+
+    if res == "Pass" and defect > 0:
+        frappe.throw(_("Inspection result cannot be 'Pass' when defective garments are found ({0} defective pcs). Use 'Hold' or 'Reject'.").format(defect))
+
+    if res not in ("Pass", "Hold", "Reject"):
+        frappe.throw(_("Inspection result must be one of 'Pass', 'Hold', or 'Reject'."))
+
+    packing_cleared = 1 if res == "Pass" else 0
+
+    return {
+        "inspected_quantity": inspected,
+        "defect_quantity": defect,
+        "defect_type": d_type or "None",
+        "inspection_result": res,
+        "packing_gate_cleared": packing_cleared
+    }
+
+
+
 
 
 

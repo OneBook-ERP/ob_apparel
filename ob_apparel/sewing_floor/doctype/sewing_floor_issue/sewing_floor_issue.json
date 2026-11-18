@@ -1,17 +1,39 @@
 {
- "actions": [],
- "autoname": "naming_series:",
- "creation": "2026-11-11 14:51:18.466721",
  "doctype": "DocType",
- "engine": "InnoDB",
- "field_order": [
-  "naming_series",
-  "cut_order",
-  "sewing_line",
-  "issued_bundles_count",
-  "matched_trims_cleared",
-  "status",
-  "amended_from"
+ "name": "Sewing Floor Issue",
+ "module": "Sewing Floor",
+ "custom": 0,
+ "is_submittable": 1,
+ "istable": 0,
+ "autoname": "naming_series:",
+ "naming_rule": "By \"Naming Series\" field",
+ "permissions": [
+  {
+   "role": "System Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "submit": 1,
+   "cancel": 1
+  },
+  {
+   "role": "Production Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "submit": 1,
+   "cancel": 1
+  },
+  {
+   "role": "Sewing Operator / Line Lead",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "submit": 1,
+   "cancel": 1
+  }
  ],
  "fields": [
   {
@@ -22,41 +44,132 @@
    "reqd": 1
   },
   {
-   "fieldname": "cut_order",
-   "fieldtype": "Link",
-   "in_list_view": 1,
-   "label": "Cut Order",
-   "options": "Cut Order",
-   "reqd": 1
+   "fieldname": "issue_date",
+   "fieldtype": "Date",
+   "label": "Issue Date",
+   "default": "Today",
+   "in_list_view": 1
   },
   {
    "fieldname": "sewing_line",
    "fieldtype": "Link",
-   "in_list_view": 1,
    "label": "Sewing Line",
    "options": "Sewing Line",
-   "reqd": 1
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "cut_bundle",
+   "fieldtype": "Link",
+   "label": "Cut Bundle",
+   "options": "Cut Bundle",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "cut_order",
+   "fieldtype": "Link",
+   "label": "Cut Order",
+   "options": "Cut Order"
+  },
+  {
+   "fieldname": "style",
+   "fieldtype": "Link",
+   "label": "Style",
+   "options": "Style Master",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "color",
+   "fieldtype": "Data",
+   "label": "Color"
+  },
+  {
+   "fieldname": "bundle_quantity",
+   "fieldtype": "Int",
+   "label": "Bundle Quantity",
+   "in_list_view": 1
   },
   {
    "fieldname": "issued_bundles_count",
    "fieldtype": "Int",
-   "in_list_view": 1,
-   "label": "Issued Bundles",
-   "reqd": 1
+   "label": "Issued Bundles Count",
+   "default": 1
   },
   {
-   "default": "1",
+   "fieldname": "trims_section",
+   "fieldtype": "Section Break",
+   "label": "Trims Verification Checklist"
+  },
+  {
+   "fieldname": "trims_main_label",
+   "fieldtype": "Check",
+   "label": "Main Label Verified",
+   "default": 1
+  },
+  {
+   "fieldname": "trims_size_label",
+   "fieldtype": "Check",
+   "label": "Size Label Verified",
+   "default": 1
+  },
+  {
+   "fieldname": "trims_care_label",
+   "fieldtype": "Check",
+   "label": "Care Label Verified",
+   "default": 1
+  },
+  {
+   "fieldname": "trims_thread",
+   "fieldtype": "Check",
+   "label": "Sewing Thread Verified",
+   "default": 1
+  },
+  {
+   "fieldname": "trims_buttons",
+   "fieldtype": "Check",
+   "label": "Buttons Verified",
+   "default": 1
+  },
+  {
+   "fieldname": "trims_zipper",
+   "fieldtype": "Check",
+   "label": "Zipper Verified",
+   "default": 1
+  },
+  {
+   "fieldname": "trims_elastic",
+   "fieldtype": "Check",
+   "label": "Elastic Verified",
+   "default": 1
+  },
+  {
    "fieldname": "matched_trims_cleared",
    "fieldtype": "Check",
-   "label": "Matched Trims Cleared"
+   "label": "All Matched Trims Cleared",
+   "default": 1
   },
   {
-   "default": "Draft",
+   "fieldname": "signoff_section",
+   "fieldtype": "Section Break",
+   "label": "Sign-off"
+  },
+  {
+   "fieldname": "issued_by",
+   "fieldtype": "Data",
+   "label": "Issued By"
+  },
+  {
+   "fieldname": "received_by",
+   "fieldtype": "Data",
+   "label": "Received By"
+  },
+  {
    "fieldname": "status",
    "fieldtype": "Select",
-   "in_list_view": 1,
    "label": "Status",
-   "options": "Draft\nIssued\nCompleted"
+   "options": "Draft\nIssued\nCompleted",
+   "default": "Draft",
+   "in_list_view": 1
   },
   {
    "fieldname": "amended_from",
@@ -65,41 +178,5 @@
    "options": "Sewing Floor Issue",
    "read_only": 1
   }
- ],
- "is_submittable": 1,
- "links": [],
- "modified": "2026-11-11 17:29:19.335802",
- "modified_by": "Administrator",
- "module": "Sewing Floor",
- "name": "Sewing Floor Issue",
- "naming_rule": "By \"Naming Series\" field",
- "owner": "Administrator",
- "permissions": [
-  {
-   "cancel": 1,
-   "create": 1,
-   "delete": 1,
-   "read": 1,
-   "role": "System Manager",
-   "submit": 1,
-   "write": 1
-  },
-  {
-   "create": 1,
-   "delete": 1,
-   "email": 1,
-   "export": 1,
-   "print": 1,
-   "read": 1,
-   "report": 1,
-   "role": "Sewing Operator / Line Lead",
-   "share": 1,
-   "submit": 1,
-   "write": 1
-  }
- ],
- "row_format": "Dynamic",
- "sort_field": "creation",
- "sort_order": "DESC",
- "states": []
+ ]
 }

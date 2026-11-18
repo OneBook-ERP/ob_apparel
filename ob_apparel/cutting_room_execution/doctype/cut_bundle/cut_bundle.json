@@ -60,6 +60,33 @@
    "label": "Colorway"
   },
   {
+   "fieldname": "color",
+   "fieldtype": "Data",
+   "label": "Color",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "garment_component",
+   "fieldtype": "Select",
+   "label": "Garment Component",
+   "options": "Front\nBack\nSleeve\nCollar\nCuff\nPocket\nWaistband\nBody",
+   "default": "Body",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "fabric_roll",
+   "fieldtype": "Link",
+   "options": "Fabric Roll",
+   "label": "Fabric Roll",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "lay_plan",
+   "fieldtype": "Link",
+   "options": "Lay Plan",
+   "label": "Lay Plan"
+  },
+  {
    "fieldname": "size",
    "fieldtype": "Data",
    "label": "Size",
@@ -102,9 +129,9 @@
   {
    "fieldname": "status",
    "fieldtype": "Select",
-   "options": "Available\nCut\nAt Subcontractor\nReady for Sewing\nIssued to Line\nIn Sewing\nCompleted\nRework",
+   "options": "Created\nAvailable\nCut\nReady for Sewing\nIssued to Line\nIn Sewing\nSewn\nQC Passed\nQC Hold\nQC Reject\nCompleted\nRework\nAt Subcontractor",
    "label": "Status",
-   "default": "Cut",
+   "default": "Created",
    "in_list_view": 1
   },
   {
