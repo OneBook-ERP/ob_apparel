@@ -33,11 +33,34 @@
    "in_list_view": 1
   },
   {
+   "default": "Fabric / Knitting Mill",
+   "fieldname": "vendor_category",
+   "fieldtype": "Select",
+   "label": "Vendor Category",
+   "options": "Cotton Supplier\nYarn Mill\nFabric / Knitting Mill\nDyeing & Wet Processing\nTrims & Accessories\nGarment Subcontractor",
+   "in_list_view": 1
+  },
+  {
    "fieldname": "supplier_tier",
    "fieldtype": "Select",
    "label": "Supplier Tier",
    "options": "Tier 1: Garment Subcontractor\nTier 2: Dyeing & Finishing Mill\nTier 3: Yarn Spinning Mill",
-   "default": "Tier 1: Garment Subcontractor",
+   "default": "Tier 1: Garment Subcontractor"
+  },
+  {
+   "default": "Low",
+   "fieldname": "risk_rating",
+   "fieldtype": "Select",
+   "label": "Risk Rating",
+   "options": "Low\nMedium\nHigh",
+   "in_list_view": 1
+  },
+  {
+   "default": "Approved",
+   "fieldname": "compliance_status",
+   "fieldtype": "Select",
+   "label": "Compliance Status",
+   "options": "Approved\nAt Risk\nExpired\nBlocked",
    "in_list_view": 1
   },
   {
@@ -45,8 +68,7 @@
    "fieldtype": "Select",
    "label": "OEKO-TEX Status",
    "options": "Certified\nNot Certified\nIn Renewal",
-   "default": "Certified",
-   "in_list_view": 1
+   "default": "Certified"
   },
   {
    "fieldname": "social_audit_cleared",
@@ -65,8 +87,7 @@
    "fieldtype": "Select",
    "label": "Clearance Status",
    "options": "Approved for Orders\nQuarantine - On Hold\nBlacklisted",
-   "default": "Approved for Orders",
-   "in_list_view": 1
+   "default": "Approved for Orders"
   }
  ],
  "autoname": "field:profile_code",

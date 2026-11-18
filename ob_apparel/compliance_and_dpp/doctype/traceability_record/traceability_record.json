@@ -1,0 +1,139 @@
+{
+ "actions": [],
+ "autoname": "naming_series:",
+ "creation": "2026-11-18 11:40:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "naming_series",
+  "search_barcode",
+  "style",
+  "trace_status",
+  "column_break_tr1",
+  "cotton_bale_lot",
+  "yarn_lot",
+  "fabric_roll",
+  "dye_batch",
+  "cut_bundle",
+  "packing_carton",
+  "export_shipment",
+  "section_summary",
+  "summary_report",
+  "amended_from"
+ ],
+ "fields": [
+  {
+   "fieldname": "naming_series",
+   "fieldtype": "Select",
+   "label": "Series",
+   "options": "TRC-.YYYY.-.#####",
+   "reqd": 1
+  },
+  {
+   "fieldname": "search_barcode",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Search Barcode / Carton No",
+   "reqd": 1
+  },
+  {
+   "fieldname": "style",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Style",
+   "options": "Style Master"
+  },
+  {
+   "default": "Trace Verified",
+   "fieldname": "trace_status",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "label": "Trace Status",
+   "options": "Trace Verified\nPartial Chain\nUnlinked"
+  },
+  {
+   "fieldname": "column_break_tr1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "cotton_bale_lot",
+   "fieldtype": "Data",
+   "label": "Raw Cotton Bale Lot"
+  },
+  {
+   "fieldname": "yarn_lot",
+   "fieldtype": "Data",
+   "label": "Spinning Yarn Lot"
+  },
+  {
+   "fieldname": "fabric_roll",
+   "fieldtype": "Link",
+   "label": "Knitted/Woven Fabric Roll",
+   "options": "Fabric Roll"
+  },
+  {
+   "fieldname": "dye_batch",
+   "fieldtype": "Link",
+   "label": "Dyeing & Wet Batch",
+   "options": "Dyeing Batch Card"
+  },
+  {
+   "fieldname": "cut_bundle",
+   "fieldtype": "Link",
+   "label": "Cutting Room Bundle",
+   "options": "Cut Bundle"
+  },
+  {
+   "fieldname": "packing_carton",
+   "fieldtype": "Link",
+   "label": "Packing Carton",
+   "options": "Packing Carton"
+  },
+  {
+   "fieldname": "export_shipment",
+   "fieldtype": "Link",
+   "label": "Export Shipment",
+   "options": "Export Shipment"
+  },
+  {
+   "fieldname": "section_summary",
+   "fieldtype": "Section Break",
+   "label": "Supply Chain Traceability Story"
+  },
+  {
+   "fieldname": "summary_report",
+   "fieldtype": "Small Text",
+   "label": "Traceback Summary & Origin Verification"
+  },
+  {
+   "fieldname": "amended_from",
+   "fieldtype": "Link",
+   "label": "Amended From",
+   "options": "Traceability Record",
+   "read_only": 1
+  }
+ ],
+ "is_submittable": 0,
+ "links": [],
+ "modified": "2026-11-18 11:40:00.000000",
+ "modified_by": "Administrator",
+ "module": "Compliance and DPP",
+ "name": "Traceability Record",
+ "naming_rule": "By \"Naming Series\" field",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "cancel": 0,
+   "create": 1,
+   "delete": 1,
+   "read": 1,
+   "role": "System Manager",
+   "submit": 0,
+   "write": 1
+  }
+ ],
+ "row_format": "Dynamic",
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": []
+}

@@ -1168,6 +1168,101 @@ def validate_export_compliance_readiness(
     }
 
 
+# =========================================================================
+# TM12: Supplier Compliance & DPP (Excel Rows 320-347) Pure Logic & Gates
+# =========================================================================
+
+def validate_supplier_certificate_dates(valid_from, valid_until, reference_date=None) -> dict:
+    """
+    Excel Row 320, 321, 325:
+    Check expiry date against current date and auto-update status to 'Expired'.
+    Block saving if expiry date is earlier than start date.
+    """
+    if not valid_from or not valid_until:
+        frappe.throw(_("Valid From and Valid To (Expiry Date) are mandatory for compliance certificates."))
+
+    from frappe.utils import getdate, nowdate
+    start = getdate(valid_from)
+    end = getdate(valid_until)
+    ref = getdate(reference_date or nowdate())
+
+    if end <= start:
+        frappe.throw(
+            _("Invalid Certificate Dates: Expiry date ({0}) must be strictly later than start date ({1}).").format(
+                end, start
+            )
+        )
+
+    is_expired = end < ref
+    days_left = (end - ref).days
+
+    if is_expired:
+        status = "Expired"
+    elif days_left <= 30:
+        status = "Expiring Soon"
+    else:
+        status = "Valid"
+
+    return {
+        "valid_from": start,
+        "valid_until": end,
+        "is_expired": is_expired,
+        "days_left": days_left,
+        "status": status
+    }
+
+
+def evaluate_supplier_procurement_gate(compliance_status: str, has_valid_certificate: bool = True) -> bool:
+    """
+    Excel Row 320, 322, 329:
+    Hard Gate: Blocks saving Purchase Order or receiving goods if supplier status is 'Expired' or 'Blocked',
+    or if supplier certificate is expired.
+    """
+    status = (compliance_status or "").strip().lower()
+    if status in ("expired", "blocked", "blacklisted", "quarantine"):
+        frappe.throw(
+            _("Procurement Compliance Gate Blocked: Cannot issue Purchase Order or receive goods. Supplier compliance status is '{0}'.").format(
+                compliance_status
+            )
+        )
+
+    if not has_valid_certificate:
+        frappe.throw(
+            _("Procurement Compliance Gate Blocked: Supplier has no valid unexpired certificate (GOTS, OEKO-TEX, BCI). Purchase Order locked.")
+        )
+
+    return True
+
+
+def validate_dpp_completeness(
+    fiber_composition: str,
+    country_of_origin: str,
+    wash_care_instructions: str,
+    gtin_barcode: str = None
+) -> dict:
+    """
+    Excel Row 342-345:
+    DPP Completeness Logic: Validate that 100% of required passport details
+    (fiber composition, origin country, care guide) are filled in before publishing or creating QR code.
+    """
+    missing = []
+    if not (fiber_composition and fiber_composition.strip()):
+        missing.append("Fiber Composition (e.g. 100% Organic Cotton)")
+    if not (country_of_origin and country_of_origin.strip()):
+        missing.append("Country of Origin")
+    if not (wash_care_instructions and wash_care_instructions.strip()):
+        missing.append("Washing Care Instructions")
+
+    is_complete = len(missing) == 0
+
+    return {
+        "is_complete": is_complete,
+        "missing_fields": missing,
+        "status": "Verified & Published" if is_complete else "Draft - Incomplete Details"
+    }
+
+
+
 
 
 

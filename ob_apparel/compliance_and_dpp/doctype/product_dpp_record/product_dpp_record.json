@@ -1,0 +1,183 @@
+{
+ "actions": [],
+ "autoname": "naming_series:",
+ "creation": "2026-11-18 11:40:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "naming_series",
+  "style",
+  "product_name",
+  "brand",
+  "gtin_barcode",
+  "hs_code",
+  "column_break_dpp1",
+  "country_of_origin",
+  "manufacturing_facility",
+  "estimated_wash_life",
+  "recycled_content_pct",
+  "carbon_footprint_kg_co2",
+  "completeness_status",
+  "section_fiber_care",
+  "fiber_composition",
+  "wash_care_instructions",
+  "section_qr",
+  "public_verification_url",
+  "qr_code_image",
+  "amended_from"
+ ],
+ "fields": [
+  {
+   "fieldname": "naming_series",
+   "fieldtype": "Select",
+   "label": "Series",
+   "options": "DPP-.YYYY.-.#####",
+   "reqd": 1
+  },
+  {
+   "fieldname": "style",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Style",
+   "options": "Style Master",
+   "reqd": 1
+  },
+  {
+   "fieldname": "product_name",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Product / Garment Name"
+  },
+  {
+   "fieldname": "brand",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Brand"
+  },
+  {
+   "fieldname": "gtin_barcode",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "GTIN Barcode (EAN-13)"
+  },
+  {
+   "fieldname": "hs_code",
+   "fieldtype": "Data",
+   "label": "Customs HS Code"
+  },
+  {
+   "fieldname": "column_break_dpp1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "country_of_origin",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Country of Origin",
+   "reqd": 1
+  },
+  {
+   "fieldname": "manufacturing_facility",
+   "fieldtype": "Data",
+   "label": "Manufacturing Facility"
+  },
+  {
+   "default": "50",
+   "fieldname": "estimated_wash_life",
+   "fieldtype": "Int",
+   "label": "Estimated Wash Durability (Washes)"
+  },
+  {
+   "default": "0.0",
+   "fieldname": "recycled_content_pct",
+   "fieldtype": "Float",
+   "label": "Recycled Content (%)"
+  },
+  {
+   "default": "0.0",
+   "fieldname": "carbon_footprint_kg_co2",
+   "fieldtype": "Float",
+   "label": "Carbon Footprint (kg CO2e)"
+  },
+  {
+   "default": "Draft - Incomplete Details",
+   "fieldname": "completeness_status",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "label": "DPP Completeness Status",
+   "options": "Draft - Incomplete Details\nVerified & Published"
+  },
+  {
+   "fieldname": "section_fiber_care",
+   "fieldtype": "Section Break",
+   "label": "Fiber Composition & Care Symbols"
+  },
+  {
+   "fieldname": "fiber_composition",
+   "fieldtype": "Small Text",
+   "label": "Fiber Composition (e.g. 100% Organic Cotton)",
+   "reqd": 1
+  },
+  {
+   "fieldname": "wash_care_instructions",
+   "fieldtype": "Small Text",
+   "label": "Washing Care Instructions",
+   "reqd": 1
+  },
+  {
+   "fieldname": "section_qr",
+   "fieldtype": "Section Break",
+   "label": "Digital Passport & QR Code"
+  },
+  {
+   "fieldname": "public_verification_url",
+   "fieldtype": "Data",
+   "label": "Public Verification URL",
+   "read_only": 1
+  },
+  {
+   "fieldname": "qr_code_image",
+   "fieldtype": "Attach Image",
+   "label": "Printable 2D QR Code"
+  },
+  {
+   "fieldname": "amended_from",
+   "fieldtype": "Link",
+   "label": "Amended From",
+   "options": "Product DPP Record",
+   "read_only": 1
+  }
+ ],
+ "is_submittable": 1,
+ "links": [],
+ "modified": "2026-11-18 11:40:00.000000",
+ "modified_by": "Administrator",
+ "module": "Compliance and DPP",
+ "name": "Product DPP Record",
+ "naming_rule": "By \"Naming Series\" field",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "cancel": 1,
+   "create": 1,
+   "delete": 1,
+   "read": 1,
+   "role": "System Manager",
+   "submit": 1,
+   "write": 1
+  },
+  {
+   "cancel": 0,
+   "create": 1,
+   "delete": 0,
+   "read": 1,
+   "role": "Stock Manager",
+   "submit": 1,
+   "write": 1
+  }
+ ],
+ "row_format": "Dynamic",
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": []
+}
