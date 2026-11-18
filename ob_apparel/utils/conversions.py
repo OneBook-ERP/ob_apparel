@@ -107,3 +107,85 @@ def calculate_shift_duration(start_time: str, end_time: str, break_minutes: int 
 
     net_hours = round(gross - break_hrs, 2)
     return round(gross, 2), net_hours
+
+
+def calculate_commercial_weight(net_weight: float, moisture_percent: float, standard_regain: float = 8.5) -> float:
+    """
+    Computes commercial invoice weight based on moisture regain percentage.
+    Formula (ASTM D2495 / BIS Standard):
+      If moisture_percent > standard_regain:
+        Commercial Weight = Net Weight * (100 + standard_regain) / (100 + moisture_percent)
+      Else:
+        Commercial Weight = Net Weight (no deduction applied)
+    """
+    net_wt = flt(net_weight)
+    m_pct = flt(moisture_percent)
+    std_reg = flt(standard_regain)
+
+    if net_wt <= 0:
+        frappe.throw(_("Net weight must be greater than zero."))
+    if m_pct < 0:
+        frappe.throw(_("Moisture percentage cannot be negative."))
+
+    if 100.0 + m_pct > 0:
+        commercial_wt = net_wt * ((100.0 + std_reg) / (100.0 + m_pct))
+    else:
+        commercial_wt = net_wt
+
+    return round(commercial_wt, 2)
+
+
+def calculate_csp(measured_count: float, lea_strength_lbs: float) -> float:
+    """
+    Computes Count-Strength Product (CSP) for cotton yarn:
+      CSP = Measured Count (Ne) * Lea Strength (lbs)
+    """
+    count = flt(measured_count)
+    strength = flt(lea_strength_lbs)
+
+    if count <= 0:
+        frappe.throw(_("Measured count must be greater than zero."))
+    if strength <= 0:
+        frappe.throw(_("Lea strength must be greater than zero."))
+
+    return round(count * strength, 2)
+
+
+def calculate_spinning_mass_balance(
+    input_cotton_kg: float,
+    yarn_output_kg: float,
+    usable_waste_kg: float = 0.0,
+    unusable_waste_kg: float = 0.0
+) -> dict:
+    """
+    Computes spinning mass balance, invisible loss weight and percentage:
+      Total Output = Yarn Output + Usable Waste + Unusable Waste
+      Invisible Loss Kg = Input Cotton - Total Output
+      Invisible Loss % = (Invisible Loss Kg / Input Cotton) * 100
+    Flags a warning alert if invisible loss > 3.0%.
+    """
+    inp = flt(input_cotton_kg)
+    yarn = flt(yarn_output_kg)
+    usable = flt(usable_waste_kg)
+    unusable = flt(unusable_waste_kg)
+
+    if inp <= 0:
+        frappe.throw(_("Input cotton weight must be greater than zero."))
+
+    total_output = round(yarn + usable + unusable, 2)
+    invisible_loss_kg = round(inp - total_output, 2)
+    invisible_loss_pct = round((invisible_loss_kg / inp) * 100.0, 2)
+
+    is_alert = invisible_loss_pct > 3.0 or invisible_loss_kg < 0
+
+    return {
+        "input_cotton_kg": inp,
+        "yarn_output_kg": yarn,
+        "usable_waste_kg": usable,
+        "unusable_waste_kg": unusable,
+        "total_accounted_kg": total_output,
+        "invisible_loss_kg": invisible_loss_kg,
+        "invisible_loss_pct": invisible_loss_pct,
+        "alert": is_alert,
+        "alert_message": _("Unexplained loss: Invisible loss exceeds 3.0% ({0}%)").format(invisible_loss_pct) if is_alert else None
+    }

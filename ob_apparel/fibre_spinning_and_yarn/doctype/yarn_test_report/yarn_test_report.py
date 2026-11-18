@@ -2,6 +2,7 @@ import frappe
 from frappe import _
 from frappe.model.document import Document
 from frappe.utils import flt
+from ob_apparel.utils.conversions import calculate_csp
 
 class YarnTestReport(Document):
     def validate(self):
@@ -21,7 +22,7 @@ class YarnTestReport(Document):
             frappe.throw(_("Lea Breaking Load (lbs) must be greater than zero."))
 
         # CSP Calculation: Count x Lea Breaking Load
-        csp = round(act_count * load_lbs, 1)
+        csp = calculate_csp(act_count, load_lbs)
         self.csp = csp
 
         # Total IPI calculation

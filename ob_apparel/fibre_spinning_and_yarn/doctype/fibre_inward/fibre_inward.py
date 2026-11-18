@@ -3,6 +3,7 @@ from frappe import _
 from frappe.model.document import Document
 from frappe.utils import flt
 from ob_apparel.stock_utils import create_stock_entry, cancel_stock_entry, resolve_erpnext_item, ensure_erpnext_batch
+from ob_apparel.utils.conversions import calculate_commercial_weight
 
 class FibreInward(Document):
     def validate(self):
@@ -19,18 +20,13 @@ class FibreInward(Document):
         self.net_weight_kg = net
 
         # Moisture regain commercial dry weight math (BIS / ASTM D2495 / ASTM D1909):
-        # Commercial Weight = Net Weight * (100 + Standard Regain %) / (100 + Moisture Probe %)
         probe_moisture = flt(self.moisture_probe_percent)
         std_regain = flt(self.standard_moisture_regain_percent)
         if not std_regain and self.fibre_type:
             std_regain = flt(frappe.db.get_value("Fibre Type", self.fibre_type, "standard_moisture_regain_percent")) or 8.5
             self.standard_moisture_regain_percent = std_regain
 
-        if 100.0 + probe_moisture > 0:
-            comm_dry_weight = round(net * ((100.0 + std_regain) / (100.0 + probe_moisture)), 2)
-        else:
-            comm_dry_weight = net
-        self.commercial_dry_weight_kg = comm_dry_weight
+        self.commercial_dry_weight_kg = calculate_commercial_weight(net, probe_moisture, std_regain or 8.5)
 
         # Invoice variance calculation
         invoice_wt = flt(self.invoice_weight_kg)

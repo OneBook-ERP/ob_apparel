@@ -2,6 +2,7 @@ import frappe
 from frappe import _
 from frappe.model.document import Document
 from frappe.utils import flt
+from ob_apparel.utils.conversions import calculate_spinning_mass_balance
 
 class WasteEntry(Document):
     def validate(self):
@@ -24,12 +25,12 @@ class WasteEntry(Document):
         self.total_waste_kg = total_waste
         self.waste_percentage = round((total_waste / input_wt) * 100.0, 2)
 
-        # Mass balance reconciliation
-        variance = round(input_wt - (good_prod + total_waste), 2)
-        self.mass_balance_variance_kg = variance
-        self.invisible_loss_percentage = round((variance / input_wt) * 100.0, 2)
+        # Mass balance reconciliation using pure math utility
+        mb = calculate_spinning_mass_balance(input_wt, good_prod, total_waste, 0.0)
+        self.mass_balance_variance_kg = mb["invisible_loss_kg"]
+        self.invisible_loss_percentage = mb["invisible_loss_pct"]
 
-        if abs(self.invisible_loss_percentage) > 3.0:
+        if mb["alert"]:
             self.reconciliation_status = "Unexplained Variance Alert"
         elif self.waste_percentage > 25.0:
             self.reconciliation_status = "Excess Waste Alert"
