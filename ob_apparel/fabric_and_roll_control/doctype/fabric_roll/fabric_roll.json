@@ -56,7 +56,7 @@
    "fieldtype": "Select",
    "in_list_view": 1,
    "label": "Status",
-   "options": "Quarantine\nAvailable\nReserved\nIn Spreading\nConsumed\nRemnant\nScrapped"
+   "options": "Quarantine\nAvailable\nReserved\nIn Spreading\nConsumed\nRemnant\nScrapped\nRejected"
   },
   {
    "default": "Quarantine",

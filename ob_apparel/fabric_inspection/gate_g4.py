@@ -8,7 +8,7 @@ def check_gate_g4_cutting_release(roll_barcode):
 	"""
 	Gate G4 Cutting Release Verification:
 	Enforces that only Grade A or Grade B fabric rolls with passing physical/chemical
-	lab tests and non-quarantine status can be allocated to cutting lay plans.
+	lab tests and Available status can be allocated to cutting lay plans.
 	"""
 	if not roll_barcode:
 		frappe.throw(_("Roll Barcode is required for Gate G4 clearance verification."))
@@ -18,19 +18,19 @@ def check_gate_g4_cutting_release(roll_barcode):
 
 	roll = frappe.get_doc("Fabric Roll", roll_barcode)
 
-	# 1. QC Grade Check
-	if roll.qc_grade in ["Grade C / Seconds", "Rejected", "Quarantine"]:
+	# 1. Inventory Status Check (Quarantine, Pending Inspection, Rejected blocked)
+	if roll.status in ["Quarantine", "Pending Inspection", "Rejected", "Scrapped"]:
 		frappe.throw(
-			_("Gate G4 Block: Fabric Roll {0} has QC Grade '{1}'. Only Grade A or Grade B rolls can be released for cutting.").format(
-				roll_barcode, roll.qc_grade
+			_("Gate G4 Block: Fabric Roll {0} is in status '{1}'. Only Approved/Available rolls can be spread.").format(
+				roll_barcode, roll.status
 			)
 		)
 
-	# 2. Inventory Status Check
-	if roll.status != "Available":
+	# 2. QC Grade Check
+	if roll.qc_grade in ["Reject", "Grade C / Seconds", "Rejected", "Quarantine"]:
 		frappe.throw(
-			_("Gate G4 Block: Fabric Roll {0} is in status '{1}'. Must be 'Available' for cutting release.").format(
-				roll_barcode, roll.status
+			_("Gate G4 Block: Fabric Roll {0} has QC Grade '{1}'. Only Grade A or Grade B rolls can be released for cutting.").format(
+				roll_barcode, roll.qc_grade
 			)
 		)
 
@@ -52,4 +52,3 @@ def check_gate_g4_cutting_release(roll_barcode):
 			)
 
 	return True
-

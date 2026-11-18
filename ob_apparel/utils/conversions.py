@@ -262,3 +262,69 @@ def calculate_delivery_weight_variance(scale_weight_kg: float, invoiced_weight_k
         "is_shortage": diff_kg < 0
     }
 
+
+def calculate_astm_4point_score(total_penalty_points: int, length_m: float, width_inches: float, grade_a_max: float = 28.0, grade_b_max: float = 40.0) -> dict:
+    """
+    Computes ASTM D5430 4-Point System quality score:
+      Points per 100 sq yds = (Total Penalty Points * 3600) / (Length in yards * Width in inches)
+      Length (yards) = Length (meters) * 1.09361
+    Grading:
+      Points <= 28.0 -> Grade A (Passed / Released)
+      Points <= 40.0 -> Grade B (Conditionally Passed / Secondary)
+      Points > 40.0  -> Reject (Rejected)
+    """
+    pts = flt(total_penalty_points)
+    l_m = flt(length_m)
+    w_in = flt(width_inches)
+
+    if l_m <= 0:
+        frappe.throw(_("Inspected length must be greater than zero."))
+    if w_in <= 0:
+        frappe.throw(_("Fabric width in inches must be greater than zero."))
+
+    length_yards = l_m * 1.09361
+    points_per_100_sq_yds = round((pts * 3600.0) / (length_yards * w_in), 2)
+
+    if points_per_100_sq_yds <= grade_a_max:
+        grade = "Grade A"
+        status = "Passed"
+    elif points_per_100_sq_yds <= grade_b_max:
+        grade = "Grade B"
+        status = "Conditionally Passed"
+    else:
+        grade = "Reject"
+        status = "Rejected"
+
+    return {
+        "total_penalty_points": int(pts),
+        "length_meters": l_m,
+        "length_yards": round(length_yards, 3),
+        "width_inches": w_in,
+        "points_per_100_sq_yds": points_per_100_sq_yds,
+        "grade": grade,
+        "status": status
+    }
+
+
+def evaluate_fabric_lab_test(length_shrinkage_pct: float, width_shrinkage_pct: float, spirality_pct: float, max_shrinkage: float = 5.0, max_spirality: float = 5.0) -> dict:
+    """
+    Evaluates Fabric Lab Wash Test (Shrinkage & Spirality):
+      Fails if abs(length_shrinkage_pct) > max_shrinkage (5.0%)
+            or abs(width_shrinkage_pct) > max_shrinkage (5.0%)
+            or abs(spirality_pct) > max_spirality (5.0%)
+    """
+    l_shrink = abs(flt(length_shrinkage_pct))
+    w_shrink = abs(flt(width_shrinkage_pct))
+    spir = abs(flt(spirality_pct))
+
+    passed = l_shrink <= max_shrinkage and w_shrink <= max_shrinkage and spir <= max_spirality
+
+    return {
+        "length_shrinkage_pct": l_shrink,
+        "width_shrinkage_pct": w_shrink,
+        "spirality_pct": spir,
+        "overall_result": "Passed" if passed else "Failed",
+        "gate_g4_released": 1 if passed else 0
+    }
+
+

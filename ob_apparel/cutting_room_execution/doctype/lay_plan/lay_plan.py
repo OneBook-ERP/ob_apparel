@@ -11,6 +11,11 @@ class LayPlan(Document):
 	def validate(self):
 		if not self.rolls:
 			frappe.throw(_("Lay Plan must contain at least one fabric roll."))
+
+		from ob_apparel.fabric_inspection.gate_g4 import check_gate_g4_cutting_release
+		for r in self.rolls:
+			if r.fabric_roll:
+				check_gate_g4_cutting_release(r.fabric_roll)
 		
 		total_wt = 0.0
 		for r in self.rolls:

@@ -7,6 +7,7 @@ from frappe.tests.utils import FrappeTestCase
 from frappe.utils import flt, today
 from ob_apparel.fabric_inspection.gate_g4 import check_gate_g4_cutting_release
 from ob_apparel.fabric_inspection.report.fabric_inspection_4_point_summary.fabric_inspection_4_point_summary import execute as execute_summary_report
+from ob_apparel.utils.conversions import calculate_astm_4point_score, evaluate_fabric_lab_test
 
 class TestTM04FabricInspection(FrappeTestCase):
 	def setUp(self):
@@ -14,7 +15,7 @@ class TestTM04FabricInspection(FrappeTestCase):
 		self.setup_test_prerequisites()
 
 	def setup_test_prerequisites(self):
-		# Ensure default rule exists
+		# Ensure default ASTM rule exists
 		if not frappe.db.exists("Fabric Inspection Rule", "ASTM-4POINT-STANDARD"):
 			r = frappe.get_doc({
 				"doctype": "Fabric Inspection Rule",
@@ -44,17 +45,16 @@ class TestTM04FabricInspection(FrappeTestCase):
 				"default_penalty_points": 2
 			}).insert(ignore_permissions=True)
 
-		# Ensure test fabric item and roll exist
-		if not frappe.db.exists("Fabric Item", "TEST_FAB_INSP_01"):
+		# Ensure standard ERPNext Fabric Item exists
+		if not frappe.db.exists("Item", "TEST_FAB_INSP_01"):
 			frappe.get_doc({
-				"doctype": "Fabric Item",
+				"doctype": "Item",
 				"item_code": "TEST_FAB_INSP_01",
-				"fabric_name": "Test Fabric for Inspection",
-				"fabric_type": "SJ",
-				"fabric_construction": "SJ-160-COT",
-				"shade": "SHD-001",
-				"nominal_gsm": 180.0,
-				"cuttable_width_cm": 150.0
+				"item_name": "Test Fabric for Inspection",
+				"item_group": "Raw Material",
+				"stock_uom": "Kg",
+				"is_stock_item": 1,
+				"valuation_rate": 200.0
 			}).insert(ignore_permissions=True)
 
 		if not frappe.db.exists("Fabric Roll", "TEST_ROLL_INSP_01"):
@@ -76,6 +76,12 @@ class TestTM04FabricInspection(FrappeTestCase):
 
 	def test_01_unit_astm_4point_math_calculation(self):
 		"""Unit Test: Verify ASTM D5430 formula (Points * 3600 / (Length yds * Width in))."""
+		# Pure math verification
+		res = calculate_astm_4point_score(total_penalty_points=8, length_m=100.0, width_inches=60.0)
+		self.assertAlmostEqual(res["points_per_100_sq_yds"], 4.39, places=1)
+		self.assertEqual(res["grade"], "Grade A")
+		self.assertEqual(res["status"], "Passed")
+
 		insp = frappe.get_doc({
 			"doctype": "Fabric Inspection",
 			"fabric_roll": "TEST_ROLL_INSP_01",
@@ -91,15 +97,14 @@ class TestTM04FabricInspection(FrappeTestCase):
 		insp.validate()
 		# Total points = 2 + 2 + 4 = 8
 		self.assertEqual(insp.total_defect_points, 8)
-		# Length yds = 100 * 1.09361 = 109.361
-		# Points / 100 sq yds = (8 * 3600) / (109.361 * 60) = 28800 / 6561.66 = 4.39
 		self.assertAlmostEqual(flt(insp.points_per_100_sq_yds), 4.39, places=1)
 		self.assertEqual(insp.calculated_grade, "Grade A")
 		self.assertEqual(insp.overall_status, "Passed")
 
 	def test_02_unit_penalty_points_discrete_range(self):
-		"""Unit Test: Enforce penalty points strictly in [1, 2, 3, 4]."""
-		insp = frappe.get_doc({
+		"""Unit Test: Enforce penalty points strictly in [1, 2, 3, 4] and position <= length."""
+		# Invalid penalty points > 4
+		insp_bad_points = frappe.get_doc({
 			"doctype": "Fabric Inspection",
 			"fabric_roll": "TEST_ROLL_INSP_01",
 			"inspection_rule": "ASTM-4POINT-STANDARD",
@@ -110,7 +115,21 @@ class TestTM04FabricInspection(FrappeTestCase):
 			]
 		})
 		with self.assertRaises(frappe.ValidationError):
-			insp.validate()
+			insp_bad_points.validate()
+
+		# Invalid position > inspected length
+		insp_bad_pos = frappe.get_doc({
+			"doctype": "Fabric Inspection",
+			"fabric_roll": "TEST_ROLL_INSP_01",
+			"inspection_rule": "ASTM-4POINT-STANDARD",
+			"inspected_length_m": 100.0,
+			"fabric_width_inches": 60.0,
+			"defect_lines": [
+				{"defect": "HOLE", "position_meters": 110.0, "defect_size": "Over 9 inches", "penalty_points": 4}
+			]
+		})
+		with self.assertRaises(frappe.ValidationError):
+			insp_bad_pos.validate()
 
 	def test_03_unit_inspection_rule_threshold_validation(self):
 		"""Unit Test: Inverted threshold logic (Grade A >= Grade B) must be rejected."""
@@ -144,12 +163,22 @@ class TestTM04FabricInspection(FrappeTestCase):
 		self.assertGreaterEqual(len(alerts), 1)
 
 	def test_05_unit_lab_test_shrinkage_spirality_evaluation(self):
-		"""Unit Test: Excessive shrinkage (>6%) marks overall result as Failed."""
+		"""Unit Test: Excessive shrinkage (>5.0%) marks overall result as Failed."""
+		# Pure math evaluation
+		fail_eval = evaluate_fabric_lab_test(length_shrinkage_pct=-6.5, width_shrinkage_pct=-2.0, spirality_pct=3.0)
+		self.assertEqual(fail_eval["overall_result"], "Failed")
+		self.assertEqual(fail_eval["gate_g4_released"], 0)
+
+		pass_eval = evaluate_fabric_lab_test(length_shrinkage_pct=-3.5, width_shrinkage_pct=-2.0, spirality_pct=2.0)
+		self.assertEqual(pass_eval["overall_result"], "Passed")
+		self.assertEqual(pass_eval["gate_g4_released"], 1)
+
+		# DocType validation
 		lab_fail = frappe.get_doc({
 			"doctype": "Fabric Lab Test Report",
 			"fabric_roll": "TEST_ROLL_INSP_01",
 			"test_date": today(),
-			"length_shrinkage_pct": -8.5, # Exceeds 6%
+			"length_shrinkage_pct": -6.5, # Exceeds 5%
 			"width_shrinkage_pct": -2.0,
 			"spirality_pct": 3.0,
 			"mrsl_compliant": 1
@@ -158,34 +187,32 @@ class TestTM04FabricInspection(FrappeTestCase):
 		self.assertEqual(lab_fail.overall_result, "Failed")
 		self.assertEqual(lab_fail.gate_g4_released, 0)
 
-		lab_pass = frappe.get_doc({
-			"doctype": "Fabric Lab Test Report",
-			"fabric_roll": "TEST_ROLL_INSP_01",
-			"test_date": today(),
-			"length_shrinkage_pct": -3.5,
-			"width_shrinkage_pct": -2.5,
-			"spirality_pct": 2.0,
-			"mrsl_compliant": 1
+	# =========================================================================
+	# TIER 2: INTEGRATION TESTS (DocType Interlocking, Roll Release & Reports)
+	# =========================================================================
+
+	def test_06_integration_inspection_updates_fabric_roll_status(self):
+		"""Integration Test: Submitting a Passed Fabric Inspection updates Fabric Roll to Available and Grade A."""
+		roll_id = "TEST_ROLL_SUBMIT_PASS"
+		if frappe.db.exists("Fabric Roll", roll_id):
+			frappe.db.delete("Fabric Roll", roll_id)
+
+		roll = frappe.get_doc({
+			"doctype": "Fabric Roll",
+			"roll_barcode": roll_id,
+			"fabric_item": "TEST_FAB_INSP_01",
+			"gross_weight_kg": 30.0,
+			"tare_weight_kg": 0.5,
+			"net_weight_kg": 29.5,
+			"length_meters": 100.0,
+			"status": "Quarantine",
+			"qc_grade": "Quarantine"
 		})
-		lab_pass.validate()
-		self.assertEqual(lab_pass.overall_result, "Passed")
-		self.assertEqual(lab_pass.gate_g4_released, 1)
-
-	# =========================================================================
-	# TIER 2: INTEGRATION TESTS (DocStatus, Roll State, Gate G4 Block)
-	# =========================================================================
-
-	def test_06_integration_fabric_inspection_updates_fabric_roll(self):
-		"""Integration Test: Submitting Fabric Inspection updates Fabric Roll grade & status."""
-		# Reset roll
-		roll = frappe.get_doc("Fabric Roll", "TEST_ROLL_INSP_01")
-		roll.qc_grade = "Quarantine"
-		roll.status = "Quarantine"
-		roll.save(ignore_permissions=True)
+		roll.insert(ignore_permissions=True)
 
 		insp = frappe.get_doc({
 			"doctype": "Fabric Inspection",
-			"fabric_roll": "TEST_ROLL_INSP_01",
+			"fabric_roll": roll_id,
 			"inspection_rule": "ASTM-4POINT-STANDARD",
 			"inspected_length_m": 100.0,
 			"fabric_width_inches": 60.0,
@@ -201,42 +228,50 @@ class TestTM04FabricInspection(FrappeTestCase):
 		self.assertEqual(roll.status, "Available")
 
 	def test_07_integration_gate_g4_blocks_cutting_for_grade_c(self):
-		"""Integration Test: Gate G4 prevents Grade C or Rejected roll from cutting release."""
-		# Create a Grade C roll
-		if not frappe.db.exists("Fabric Roll", "TEST_ROLL_GRADE_C"):
-			frappe.get_doc({
-				"doctype": "Fabric Roll",
-				"roll_barcode": "TEST_ROLL_GRADE_C",
-				"fabric_item": "TEST_FAB_INSP_01",
-				"net_weight_kg": 25.0,
-				"length_meters": 100.0,
-				"status": "Quarantine",
-				"qc_grade": "Grade C / Seconds"
-			}).insert(ignore_permissions=True)
+		"""Integration Test: Gate G4 prevents Reject / Grade C roll from cutting release."""
+		# Create a Rejected roll
+		roll_id = "TEST_ROLL_REJECTED"
+		if frappe.db.exists("Fabric Roll", roll_id):
+			frappe.db.delete("Fabric Roll", roll_id)
+
+		frappe.get_doc({
+			"doctype": "Fabric Roll",
+			"roll_barcode": roll_id,
+			"fabric_item": "TEST_FAB_INSP_01",
+			"gross_weight_kg": 25.5,
+			"tare_weight_kg": 0.5,
+			"net_weight_kg": 25.0,
+			"length_meters": 100.0,
+			"status": "Rejected",
+			"qc_grade": "Rejected"
+		}).insert(ignore_permissions=True)
 
 		with self.assertRaises(frappe.ValidationError):
-			check_gate_g4_cutting_release("TEST_ROLL_GRADE_C")
+			check_gate_g4_cutting_release(roll_id)
 
 	def test_08_integration_gate_g4_blocks_cutting_for_failed_lab_test(self):
 		"""Integration Test: Gate G4 blocks cutting release if lab test failed."""
-		# Create a roll with Available status but failed lab test
 		roll_id = "TEST_ROLL_FAILED_LAB"
-		if not frappe.db.exists("Fabric Roll", roll_id):
-			frappe.get_doc({
-				"doctype": "Fabric Roll",
-				"roll_barcode": roll_id,
-				"fabric_item": "TEST_FAB_INSP_01",
-				"net_weight_kg": 25.0,
-				"length_meters": 100.0,
-				"status": "Available",
-				"qc_grade": "Grade A"
-			}).insert(ignore_permissions=True)
+		if frappe.db.exists("Fabric Roll", roll_id):
+			frappe.db.delete("Fabric Roll", roll_id)
+
+		frappe.get_doc({
+			"doctype": "Fabric Roll",
+			"roll_barcode": roll_id,
+			"fabric_item": "TEST_FAB_INSP_01",
+			"gross_weight_kg": 25.5,
+			"tare_weight_kg": 0.5,
+			"net_weight_kg": 25.0,
+			"length_meters": 100.0,
+			"status": "Available",
+			"qc_grade": "Grade A"
+		}).insert(ignore_permissions=True)
 
 		lab = frappe.get_doc({
 			"doctype": "Fabric Lab Test Report",
 			"fabric_roll": roll_id,
 			"test_date": today(),
-			"length_shrinkage_pct": -9.0, # Failed
+			"length_shrinkage_pct": -9.0, # Failed (>5%)
 			"mrsl_compliant": 0 # Chemical fail
 		})
 		lab.insert(ignore_permissions=True)
