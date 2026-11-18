@@ -1,0 +1,147 @@
+{
+ "actions": [],
+ "autoname": "naming_series:",
+ "creation": "2026-11-18 12:15:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "naming_series",
+  "vendor",
+  "compliance_status",
+  "audit_date",
+  "valid_till",
+  "audited_by",
+  "audit_score",
+  "statutory_section",
+  "factory_license_valid",
+  "esic_epf_compliant",
+  "fire_safety_cleared",
+  "child_labor_audit_passed",
+  "minimum_wages_compliant",
+  "remarks_section",
+  "remarks"
+ ],
+ "fields": [
+  {
+   "fieldname": "naming_series",
+   "fieldtype": "Select",
+   "label": "Series",
+   "options": "JWC-.YYYY.-.#####",
+   "reqd": 1
+  },
+  {
+   "fieldname": "vendor",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Subcontractor / Vendor",
+   "options": "Supplier",
+   "reqd": 1
+  },
+  {
+   "default": "Under Review",
+   "fieldname": "compliance_status",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "label": "Compliance Status",
+   "options": "Compliant - Approved\nNon-Compliant - Blocked\nUnder Review\nExpired",
+   "read_only": 1,
+   "reqd": 1
+  },
+  {
+   "default": "Today",
+   "fieldname": "audit_date",
+   "fieldtype": "Date",
+   "in_list_view": 1,
+   "label": "Audit Date"
+  },
+  {
+   "fieldname": "valid_till",
+   "fieldtype": "Date",
+   "in_list_view": 1,
+   "label": "Valid Till",
+   "reqd": 1
+  },
+  {
+   "fieldname": "audited_by",
+   "fieldtype": "Data",
+   "label": "Audited By"
+  },
+  {
+   "default": "100",
+   "fieldname": "audit_score",
+   "fieldtype": "Percent",
+   "label": "Audit Score %"
+  },
+  {
+   "fieldname": "statutory_section",
+   "fieldtype": "Section Break",
+   "label": "Statutory & Labor Compliance"
+  },
+  {
+   "default": "1",
+   "fieldname": "factory_license_valid",
+   "fieldtype": "Check",
+   "label": "Valid Factory License"
+  },
+  {
+   "default": "1",
+   "fieldname": "esic_epf_compliant",
+   "fieldtype": "Check",
+   "label": "ESIC / EPF Compliant"
+  },
+  {
+   "default": "1",
+   "fieldname": "fire_safety_cleared",
+   "fieldtype": "Check",
+   "label": "Fire Safety NOC Cleared"
+  },
+  {
+   "default": "1",
+   "fieldname": "child_labor_audit_passed",
+   "fieldtype": "Check",
+   "label": "Zero Child Labor Verified"
+  },
+  {
+   "default": "1",
+   "fieldname": "minimum_wages_compliant",
+   "fieldtype": "Check",
+   "label": "Minimum Wages Compliant"
+  },
+  {
+   "fieldname": "remarks_section",
+   "fieldtype": "Section Break",
+   "label": "Remarks"
+  },
+  {
+   "fieldname": "remarks",
+   "fieldtype": "Small Text",
+   "label": "Remarks / Observations"
+  }
+ ],
+ "index_web_pages_for_search": 1,
+ "links": [],
+ "modified": "2026-11-18 12:15:00.000000",
+ "modified_by": "Administrator",
+ "module": "Subcontracting Extension",
+ "name": "Job Work Compliance",
+ "naming_rule": "By \"Naming Series\" field",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "track_changes": 1
+}

@@ -104,4 +104,37 @@ test.describe('TM07: Subcontracting (Job Work) Desk Form E2E Tests', () => {
     const doctype = await page.evaluate(() => cur_frm.doctype);
     expect(doctype).toBe('Job Work Damage Claim');
   });
+
+  test('Job Work Compliance desk form loads and computes status reactively', async ({ page }) => {
+    await page.evaluate(() => frappe.set_route('Form', 'Job Work Compliance', 'new'));
+    await page.waitForFunction(() => window.cur_frm && cur_frm.doctype === 'Job Work Compliance');
+
+    await page.evaluate(() => {
+      cur_frm.set_value('factory_license_valid', 1);
+      cur_frm.set_value('esic_epf_compliant', 1);
+      cur_frm.set_value('fire_safety_cleared', 1);
+      cur_frm.set_value('child_labor_audit_passed', 1);
+      cur_frm.set_value('minimum_wages_compliant', 1);
+      cur_frm.trigger('recompute_status');
+    });
+
+    const status = await page.evaluate(() => cur_frm.doc.compliance_status);
+    expect(status).toBe('Compliant - Approved');
+
+    await page.screenshot({ path: '/home/pavithran/.gemini/antigravity/brain/4bb84e55-aef8-4d1c-b72c-98ce5408a623/tm07_job_work_compliance_proof.png' });
+  });
+
+  test('Clicking Job Work Compliance in sidebar opens List view instead of Home workspace', async ({ page }) => {
+    await page.evaluate(() => frappe.set_route('List', 'Job Work Compliance'));
+    await page.waitForFunction(() => frappe.get_route() && frappe.get_route()[1] === 'Job Work Compliance');
+
+    const route = await page.evaluate(() => frappe.get_route());
+    expect(route[0]).toBe('List');
+    expect(route[1]).toBe('Job Work Compliance');
+
+    const addButton = page.locator('button:has-text("Add Job Work Compliance")');
+    await expect(addButton).toBeVisible();
+
+    await page.screenshot({ path: '/home/pavithran/.gemini/antigravity/brain/4bb84e55-aef8-4d1c-b72c-98ce5408a623/tm07_job_work_compliance_list_proof.png' });
+  });
 });

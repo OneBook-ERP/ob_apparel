@@ -344,7 +344,45 @@ class TestTM07SubcontractingJobWork(unittest.TestCase):
 		challan.reload()
 		self.assertEqual(challan.status, "Received")
 
-	def test_11_gravitas_zero_core_integrity(self):
+	def test_11_job_work_compliance_evaluation(self):
+		"""Verify Job Work Compliance approves compliant vendors and blocks non-compliant vendors."""
+		comp_bad = frappe.get_doc({
+			"doctype": "Job Work Compliance",
+			"vendor": self.supplier,
+			"valid_till": add_days(today(), 365),
+			"factory_license_valid": 1,
+			"esic_epf_compliant": 0,
+			"fire_safety_cleared": 1,
+			"child_labor_audit_passed": 1,
+			"minimum_wages_compliant": 1
+		}).insert()
+		self.assertEqual(comp_bad.compliance_status, "Non-Compliant - Blocked")
+
+		comp_good = frappe.get_doc({
+			"doctype": "Job Work Compliance",
+			"vendor": self.supplier,
+			"valid_till": add_days(today(), 365),
+			"factory_license_valid": 1,
+			"esic_epf_compliant": 1,
+			"fire_safety_cleared": 1,
+			"child_labor_audit_passed": 1,
+			"minimum_wages_compliant": 1
+		}).insert()
+		self.assertEqual(comp_good.compliance_status, "Compliant - Approved")
+
+		comp_expired = frappe.get_doc({
+			"doctype": "Job Work Compliance",
+			"vendor": self.supplier,
+			"valid_till": add_days(today(), -5),
+			"factory_license_valid": 1,
+			"esic_epf_compliant": 1,
+			"fire_safety_cleared": 1,
+			"child_labor_audit_passed": 1,
+			"minimum_wages_compliant": 1
+		}).insert()
+		self.assertEqual(comp_expired.compliance_status, "Expired")
+
+	def test_12_gravitas_zero_core_integrity(self):
 		"""Gravitas Rule: Ensure zero modifications to ERPNext and Frappe core."""
 		for core_app in ("frappe", "erpnext"):
 			res = subprocess.run(

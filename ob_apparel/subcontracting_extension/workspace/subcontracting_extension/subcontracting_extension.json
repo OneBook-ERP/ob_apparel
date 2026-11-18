@@ -55,7 +55,7 @@
    "hidden": 0,
    "is_query_report": 0,
    "label": "Quality & Governance",
-   "link_count": 3,
+   "link_count": 4,
    "onboard": 0,
    "type": "Card Break"
   },
@@ -65,6 +65,16 @@
    "label": "Job Work Damage Claim",
    "link_count": 0,
    "link_to": "Job Work Damage Claim",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Job Work Compliance",
+   "link_count": 0,
+   "link_to": "Job Work Compliance",
    "link_type": "DocType",
    "onboard": 0,
    "type": "Link"
