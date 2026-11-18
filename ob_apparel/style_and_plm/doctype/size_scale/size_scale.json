@@ -59,6 +59,23 @@
    "fieldtype": "Small Text",
    "label": "Sizes (Newline separated)",
    "reqd": 1
+  },
+  {
+   "fieldname": "main_size",
+   "fieldtype": "Data",
+   "label": "Main / Base Size",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "color_names",
+   "fieldtype": "Small Text",
+   "label": "Color Names (Comma or Newline separated)"
+  },
+  {
+   "fieldname": "size_scale_items",
+   "fieldtype": "Table",
+   "options": "Size Scale Item",
+   "label": "Size Scale Breakdown"
   }
  ]
 }

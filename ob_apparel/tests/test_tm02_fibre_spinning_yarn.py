@@ -88,23 +88,8 @@ class TestTM02FibreSpinningYarn(FrappeTestCase):
                 "standard_carton_weight_kg": 48.0,
             }).insert(ignore_permissions=True)
 
-        # 7. Ensure test Spinning Process Route exists
-        if not frappe.db.exists("Spinning Process Route", "TEST-COMBED-ROUTE"):
-            frappe.get_doc({
-                "doctype": "Spinning Process Route",
-                "route_name": "TEST-COMBED-ROUTE",
-                "spinning_system": "Ring Spinning",
-                "blowroom": 1,
-                "carding": 1,
-                "drawing_1": 1,
-                "combing": 1,
-                "drawing_2": 1,
-                "simplex_roving": 1,
-                "ring_spinning": 1,
-                "winding_auto_coner": 1,
-                "conditioning_ycp": 1,
-                "packing": 1,
-            }).insert(ignore_permissions=True)
+        # 7. Prerequisites setup complete
+        pass
 
     # =========================================================================
     # TIER 1: UNIT TESTS (Boundary Validations, Math Formulas, Percentage Totals)
@@ -718,29 +703,12 @@ class TestTM02FibreSpinningYarn(FrappeTestCase):
         blend_order.reload()
         self.assertEqual(blend_order.status, "Issued to Blowroom")
 
-        # --- Step 6: Spinning Production Order Scheduling ---
-        spin_order = frappe.get_doc({
-            "doctype": "Spinning Production Order",
-            "order_date": today(),
-            "yarn_count": "30S_NE",
-            "blend_recipe": recipe_code,
-            "process_route": "TEST-COMBED-ROUTE",
-            "allocated_spindles": 1200,
-            "planned_quantity_kg": 14500.0,
-            "planned_start_date": today(),
-            "planned_end_date": today(),
-        })
-        spin_order.insert(ignore_permissions=True)
-        spin_order.submit()
-        self.assertEqual(spin_order.status, "Scheduled")
-
         # --- Step 7: Waste Entry Mass Balance Reconciliation ---
         # Input 16500kg. Waste = 1800kg (10.91%). Good yarn = 14500kg (87.88%).
         # Variance = 16500 - (14500 + 1800) = 200kg (1.21% invisible loss, Balanced)
         waste = frappe.get_doc({
             "doctype": "Waste Entry",
             "entry_date": today(),
-            "production_order": spin_order.name,
             "warehouse": "Stores - BVK",
             "input_fibre_kg": 16500.0,
             "good_production_kg": 14500.0,
@@ -767,7 +735,6 @@ class TestTM02FibreSpinningYarn(FrappeTestCase):
             "doctype": "Yarn Lot",
             "lot_number": ylot_id,
             "yarn_item": "TEST-30S-CH",
-            "production_order": spin_order.name,
             "warehouse": "Stores - BVK",
             "qc_status": "Quarantine Hold",
             "gross_weight_kg": 14600.0,

@@ -1,0 +1,134 @@
+{
+ "doctype": "DocType",
+ "name": "Production Handover",
+ "module": "Style and PLM",
+ "custom": 0,
+ "is_submittable": 1,
+ "istable": 0,
+ "autoname": "naming_series:",
+ "naming_rule": "By \"Naming Series\" field",
+ "permissions": [
+  {
+   "role": "System Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "submit": 1,
+   "cancel": 1,
+   "delete": 1
+  },
+  {
+   "role": "Apparel Merchandiser",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "submit": 1
+  },
+  {
+   "role": "Cutting Supervisor",
+   "read": 1
+  },
+  {
+   "role": "Apparel QA Head",
+   "read": 1
+  }
+ ],
+ "fields": [
+  {
+   "fieldname": "naming_series",
+   "fieldtype": "Select",
+   "label": "Series",
+   "options": "PHO-.YYYY.-.#####",
+   "reqd": 1
+  },
+  {
+   "fieldname": "style",
+   "fieldtype": "Link",
+   "label": "Style",
+   "options": "Style Master",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "approved_tech_pack",
+   "fieldtype": "Link",
+   "label": "Approved Recipe (Tech Pack)",
+   "options": "Tech Pack",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "approved_recipe",
+   "fieldtype": "Link",
+   "label": "Approved Recipe",
+   "options": "Tech Pack"
+  },
+  {
+   "fieldname": "approved_sample",
+   "fieldtype": "Link",
+   "label": "Approved Sample",
+   "options": "Sample Approval",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "buyer_po",
+   "fieldtype": "Data",
+   "label": "Buyer PO"
+  },
+  {
+   "fieldname": "order_quantity",
+   "fieldtype": "Float",
+   "label": "Order Quantity",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "delivery_date",
+   "fieldtype": "Date",
+   "label": "Target Delivery Date"
+  },
+  {
+   "fieldname": "factory_status",
+   "fieldtype": "Select",
+   "label": "Factory Status",
+   "options": "Pending Gate G3\nReady for Cutting\nReleased to Factory\nCutting Unlocked",
+   "default": "Pending Gate G3",
+   "read_only": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "label": "Status",
+   "options": "Draft\nHanded Over to Factory\nCancelled",
+   "default": "Draft",
+   "read_only": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "stitch_spi",
+   "fieldtype": "Int",
+   "label": "Stitches Per Inch (SPI)",
+   "read_only": 1
+  },
+  {
+   "fieldname": "seam_type",
+   "fieldtype": "Data",
+   "label": "Seam Type / Specification",
+   "read_only": 1
+  },
+  {
+   "fieldname": "remarks",
+   "fieldtype": "Small Text",
+   "label": "Handover Remarks"
+  },
+  {
+   "fieldname": "amended_from",
+   "fieldtype": "Link",
+   "label": "Amended From",
+   "options": "Production Handover",
+   "read_only": 1
+  }
+ ]
+}

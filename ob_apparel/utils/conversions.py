@@ -328,3 +328,46 @@ def evaluate_fabric_lab_test(length_shrinkage_pct: float, width_shrinkage_pct: f
     }
 
 
+def calculate_tech_pack_consumption(unit_consumption: float, wastage_pct: float) -> float:
+    """
+    Calculates total required consumption per garment including wastage allowance.
+    Formula: Gross = Net * (1 + Wastage % / 100)
+    """
+    net = flt(unit_consumption)
+    w_pct = flt(wastage_pct)
+    if net <= 0.0:
+        frappe.throw(_("Consumption must be greater than zero."))
+    if w_pct < 0.0:
+        frappe.throw(_("Wastage percentage cannot be negative."))
+    return round(net * (1.0 + (w_pct / 100.0)), 4)
+
+
+def evaluate_sample_measurements(target_cm: float, actual_cm: float, tolerance_cm: float = 0.5) -> dict:
+    """
+    Evaluates garment sample measurement deviation against allowable tolerance.
+    ASTM / Apparel Standard tolerance defaults to +/- 0.5 cm.
+    Throws if target_cm <= 0.
+    """
+    target = flt(target_cm)
+    actual = flt(actual_cm)
+    tol = flt(tolerance_cm)
+
+    if target <= 0.0:
+        frappe.throw(_("Target measurement must be greater than zero."))
+    if tol < 0.0:
+        frappe.throw(_("Tolerance cannot be negative."))
+
+    deviation = round(abs(actual - target), 2)
+    passed = deviation <= tol
+
+    return {
+        "target_cm": target,
+        "actual_cm": actual,
+        "tolerance_cm": tol,
+        "deviation_cm": deviation,
+        "result": "Pass" if passed else "Fail",
+        "passed": passed
+    }
+
+
+

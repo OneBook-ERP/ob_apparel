@@ -83,6 +83,13 @@
    "in_list_view": 1
   },
   {
+   "fieldname": "total_fabric_required",
+   "fieldtype": "Float",
+   "label": "Total Fabric Required (Gross)",
+   "read_only": 1,
+   "in_list_view": 1
+  },
+  {
    "fieldname": "bom_lines",
    "fieldtype": "Table",
    "options": "Tech Pack BOM Line",

@@ -39,8 +39,8 @@
    "fieldname": "production_order",
    "fieldtype": "Link",
    "in_list_view": 1,
-   "label": "Production Order",
-   "options": "Spinning Production Order"
+   "label": "Work Order",
+   "options": "Work Order"
   },
   {
    "fieldname": "warehouse",

@@ -54,9 +54,34 @@
    "fieldname": "buyer",
    "fieldtype": "Link",
    "label": "Buyer",
-   "reqd": 1,
+   "reqd": 0,
    "in_list_view": 1,
    "options": "Customer"
+  },
+  {
+   "fieldname": "customer",
+   "fieldtype": "Link",
+   "label": "Customer",
+   "options": "Customer",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "brand",
+   "fieldtype": "Data",
+   "label": "Brand",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "currency",
+   "fieldtype": "Link",
+   "label": "Currency",
+   "options": "Currency",
+   "read_only": 1
+  },
+  {
+   "fieldname": "photo",
+   "fieldtype": "Attach Image",
+   "label": "Garment Photo"
   },
   {
    "fieldname": "season",
