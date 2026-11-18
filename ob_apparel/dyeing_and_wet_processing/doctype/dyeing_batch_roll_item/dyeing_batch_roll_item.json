@@ -1,0 +1,67 @@
+{
+ "actions": [],
+ "creation": "2026-11-18 10:00:00.000000",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "fabric_roll",
+  "roll_barcode",
+  "gross_weight_kg",
+  "net_weight_kg",
+  "greige_gsm",
+  "greige_width_inches"
+ ],
+ "fields": [
+  {
+   "fieldname": "fabric_roll",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Fabric Roll",
+   "options": "Fabric Roll",
+   "reqd": 1
+  },
+  {
+   "fetch_from": "fabric_roll.roll_barcode",
+   "fieldname": "roll_barcode",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Roll Barcode",
+   "read_only": 1
+  },
+  {
+   "fieldname": "gross_weight_kg",
+   "fieldtype": "Float",
+   "label": "Gross Weight (kg)"
+  },
+  {
+   "fieldname": "net_weight_kg",
+   "fieldtype": "Float",
+   "in_list_view": 1,
+   "label": "Net Weight (kg)",
+   "reqd": 1
+  },
+  {
+   "fieldname": "greige_gsm",
+   "fieldtype": "Float",
+   "label": "Greige GSM"
+  },
+  {
+   "fieldname": "greige_width_inches",
+   "fieldtype": "Float",
+   "label": "Greige Width (inches)"
+  }
+ ],
+ "index_web_pages_for_search": 1,
+ "is_submittable": 0,
+ "istable": 1,
+ "modified": "2026-11-18 10:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Dyeing and Wet Processing",
+ "name": "Dyeing Batch Roll Item",
+ "owner": "Administrator",
+ "permissions": [],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": []
+}

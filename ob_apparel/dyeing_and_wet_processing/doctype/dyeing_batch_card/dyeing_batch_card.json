@@ -1,0 +1,215 @@
+{
+ "actions": [],
+ "autoname": "naming_series:",
+ "creation": "2026-11-18 10:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "naming_series",
+  "batch_card_number",
+  "dyeing_machine",
+  "recipe",
+  "target_shade",
+  "fabric_type",
+  "customer",
+  "work_order",
+  "sales_order",
+  "liquor_ratio",
+  "liquor_ratio_numeric",
+  "total_rolls",
+  "total_batch_weight_kg",
+  "total_water_litres",
+  "status",
+  "qc_status",
+  "re_dye_required",
+  "addition_count",
+  "rolls_section",
+  "rolls",
+  "amended_from"
+ ],
+ "fields": [
+  {
+   "fieldname": "naming_series",
+   "fieldtype": "Select",
+   "label": "Series",
+   "no_copy": 1,
+   "options": "DBC-.YYYY.-.#####",
+   "reqd": 1,
+   "set_only_once": 1
+  },
+  {
+   "fieldname": "batch_card_number",
+   "fieldtype": "Data",
+   "label": "Batch Card Number",
+   "read_only": 1
+  },
+  {
+   "fieldname": "dyeing_machine",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Dyeing Machine",
+   "options": "Machine Master",
+   "reqd": 1
+  },
+  {
+   "fieldname": "recipe",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Shade Recipe",
+   "options": "Dyeing Recipe",
+   "reqd": 1
+  },
+  {
+   "fetch_from": "recipe.target_shade",
+   "fieldname": "target_shade",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Target Shade",
+   "options": "Shade Master",
+   "read_only": 1
+  },
+  {
+   "fetch_from": "recipe.fabric_type",
+   "fieldname": "fabric_type",
+   "fieldtype": "Link",
+   "label": "Fabric Type",
+   "options": "Fabric Type",
+   "read_only": 1
+  },
+  {
+   "fetch_from": "recipe.customer",
+   "fieldname": "customer",
+   "fieldtype": "Link",
+   "label": "Customer",
+   "options": "Customer"
+  },
+  {
+   "fieldname": "work_order",
+   "fieldtype": "Link",
+   "label": "Work Order",
+   "options": "Work Order"
+  },
+  {
+   "fieldname": "sales_order",
+   "fieldtype": "Link",
+   "label": "Sales Order",
+   "options": "Sales Order"
+  },
+  {
+   "default": "1:8",
+   "fieldname": "liquor_ratio",
+   "fieldtype": "Select",
+   "label": "Liquor Ratio",
+   "options": "1:4\n1:6\n1:8\n1:10\n1:12\n1:15",
+   "reqd": 1
+  },
+  {
+   "default": "8.0",
+   "fieldname": "liquor_ratio_numeric",
+   "fieldtype": "Float",
+   "label": "Liquor Ratio Numeric",
+   "read_only": 1
+  },
+  {
+   "default": "0",
+   "fieldname": "total_rolls",
+   "fieldtype": "Int",
+   "label": "Total Rolls",
+   "read_only": 1
+  },
+  {
+   "default": "0.0",
+   "fieldname": "total_batch_weight_kg",
+   "fieldtype": "Float",
+   "in_list_view": 1,
+   "label": "Total Batch Load Weight (kg)",
+   "read_only": 1
+  },
+  {
+   "default": "0.0",
+   "fieldname": "total_water_litres",
+   "fieldtype": "Float",
+   "label": "Total Bath Liquor (Litres)",
+   "read_only": 1
+  },
+  {
+   "default": "Draft",
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "label": "Status",
+   "options": "Draft\nIn Process\nDyeing Completed\nClosed\nCancelled",
+   "reqd": 1
+  },
+  {
+   "default": "Pending",
+   "fieldname": "qc_status",
+   "fieldtype": "Select",
+   "label": "QC Status",
+   "options": "Pending\nApproved\nRe-dye\nRejected"
+  },
+  {
+   "default": "0",
+   "fieldname": "re_dye_required",
+   "fieldtype": "Check",
+   "label": "Re-dye / Addition Required"
+  },
+  {
+   "default": "0",
+   "fieldname": "addition_count",
+   "fieldtype": "Int",
+   "label": "Addition Count",
+   "read_only": 1
+  },
+  {
+   "fieldname": "rolls_section",
+   "fieldtype": "Section Break",
+   "label": "Allocated Greige Fabric Rolls"
+  },
+  {
+   "fieldname": "rolls",
+   "fieldtype": "Table",
+   "label": "Fabric Rolls",
+   "options": "Dyeing Batch Roll Item"
+  },
+  {
+   "fieldname": "amended_from",
+   "fieldtype": "Link",
+   "label": "Amended From",
+   "no_copy": 1,
+   "options": "Dyeing Batch Card",
+   "print_hide": 1,
+   "read_only": 1
+  }
+ ],
+ "index_web_pages_for_search": 1,
+ "is_submittable": 1,
+ "istable": 0,
+ "modified": "2026-11-18 10:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Dyeing and Wet Processing",
+ "name": "Dyeing Batch Card",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "read": 1,
+   "role": "System Manager",
+   "submit": 1,
+   "cancel": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "read": 1,
+   "role": "Manufacturing Manager",
+   "submit": 1,
+   "cancel": 1,
+   "write": 1
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": []
+}

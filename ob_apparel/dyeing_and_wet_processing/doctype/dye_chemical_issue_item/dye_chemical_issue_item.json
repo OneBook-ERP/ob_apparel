@@ -1,0 +1,94 @@
+{
+ "actions": [],
+ "creation": "2026-11-18 10:00:00.000000",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "item_code",
+  "item_name",
+  "ingredient_category",
+  "concentration_type",
+  "concentration_value",
+  "required_qty_kg",
+  "actual_dispensed_qty_kg",
+  "scale_variance_pct"
+ ],
+ "fields": [
+  {
+   "fieldname": "item_code",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Chemical / Dye Item",
+   "options": "Item",
+   "reqd": 1
+  },
+  {
+   "fetch_from": "item_code.item_name",
+   "fieldname": "item_name",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Item Name",
+   "read_only": 1
+  },
+  {
+   "fieldname": "ingredient_category",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "label": "Category",
+   "options": "Dyestuff\nAuxiliary\nSalt\nAlkali\nAcid\nSoftener\nLevelling Agent"
+  },
+  {
+   "default": "% owf",
+   "fieldname": "concentration_type",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "label": "Concentration Type",
+   "options": "% owf\ng/l",
+   "reqd": 1
+  },
+  {
+   "default": "0.0",
+   "fieldname": "concentration_value",
+   "fieldtype": "Float",
+   "in_list_view": 1,
+   "label": "Concentration Value",
+   "reqd": 1
+  },
+  {
+   "default": "0.0",
+   "fieldname": "required_qty_kg",
+   "fieldtype": "Float",
+   "in_list_view": 1,
+   "label": "Required (kg)",
+   "read_only": 1
+  },
+  {
+   "default": "0.0",
+   "fieldname": "actual_dispensed_qty_kg",
+   "fieldtype": "Float",
+   "in_list_view": 1,
+   "label": "Actual Dispensed (kg)",
+   "reqd": 1
+  },
+  {
+   "default": "0.0",
+   "fieldname": "scale_variance_pct",
+   "fieldtype": "Float",
+   "label": "Scale Variance %",
+   "read_only": 1
+  }
+ ],
+ "index_web_pages_for_search": 1,
+ "is_submittable": 0,
+ "istable": 1,
+ "modified": "2026-11-18 10:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Dyeing and Wet Processing",
+ "name": "Dye Chemical Issue Item",
+ "owner": "Administrator",
+ "permissions": [],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": []
+}

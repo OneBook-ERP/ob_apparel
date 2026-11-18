@@ -1,6 +1,6 @@
 {
  "app": "ob_apparel",
- "creation": "2026-11-11 10:00:00.000000",
+ "creation": "2026-11-18 10:00:00.000000",
  "docstatus": 0,
  "doctype": "Sidebar",
  "header_icon": "droplet",
@@ -30,27 +30,12 @@
    "indent": 1,
    "is_default_module": 0,
    "keep_closed": 0,
-   "label": "Color Lab",
+   "label": "Formulation & Recipes",
    "link_type": "DocType",
    "open_in_new_tab": 0,
    "show_arrow": 0,
    "type": "Section Break",
    "icon": "palette"
-  },
-  {
-   "added": 0,
-   "child": 1,
-   "collapsible": 1,
-   "hidden": 0,
-   "indent": 0,
-   "is_default_module": 0,
-   "keep_closed": 0,
-   "label": "Lab Dip",
-   "link_type": "DocType",
-   "open_in_new_tab": 0,
-   "show_arrow": 0,
-   "type": "Link",
-   "link_to": "Lab Dip"
   },
   {
    "added": 0,
@@ -75,7 +60,7 @@
    "indent": 1,
    "is_default_module": 0,
    "keep_closed": 0,
-   "label": "Vessel Ops",
+   "label": "Batch Operations",
    "link_type": "DocType",
    "open_in_new_tab": 0,
    "show_arrow": 0,
@@ -90,12 +75,12 @@
    "indent": 0,
    "is_default_module": 0,
    "keep_closed": 0,
-   "label": "Dye Lot",
+   "label": "Dyeing Batch Card",
    "link_type": "DocType",
    "open_in_new_tab": 0,
    "show_arrow": 0,
    "type": "Link",
-   "link_to": "Dye Lot"
+   "link_to": "Dyeing Batch Card"
   },
   {
    "added": 0,
@@ -105,12 +90,27 @@
    "indent": 0,
    "is_default_module": 0,
    "keep_closed": 0,
-   "label": "Dyeing Process Run",
+   "label": "Dye Chemical Issue",
    "link_type": "DocType",
    "open_in_new_tab": 0,
    "show_arrow": 0,
    "type": "Link",
-   "link_to": "Dyeing Process Run"
+   "link_to": "Dye Chemical Issue"
+  },
+  {
+   "added": 0,
+   "child": 1,
+   "collapsible": 1,
+   "hidden": 0,
+   "indent": 0,
+   "is_default_module": 0,
+   "keep_closed": 0,
+   "label": "Dyeing Process Entry",
+   "link_type": "DocType",
+   "open_in_new_tab": 0,
+   "show_arrow": 0,
+   "type": "Link",
+   "link_to": "Dyeing Process Entry"
   },
   {
    "added": 0,
@@ -120,12 +120,12 @@
    "indent": 1,
    "is_default_module": 0,
    "keep_closed": 0,
-   "label": "Shade QA",
+   "label": "Quality & Receipt",
    "link_type": "DocType",
    "open_in_new_tab": 0,
    "show_arrow": 0,
    "type": "Section Break",
-   "icon": "circle-check"
+   "icon": "shield-check"
   },
   {
    "added": 0,
@@ -135,12 +135,12 @@
    "indent": 0,
    "is_default_module": 0,
    "keep_closed": 0,
-   "label": "Shade Band Approval",
+   "label": "Dyeing Quality Inspection",
    "link_type": "DocType",
    "open_in_new_tab": 0,
    "show_arrow": 0,
    "type": "Link",
-   "link_to": "Shade Band Approval"
+   "link_to": "Dyeing Quality Inspection"
   },
   {
    "added": 0,
@@ -150,42 +150,12 @@
    "indent": 0,
    "is_default_module": 0,
    "keep_closed": 0,
-   "label": "Re-Dyeing Approval",
+   "label": "Dyed Fabric Receipt",
    "link_type": "DocType",
    "open_in_new_tab": 0,
    "show_arrow": 0,
    "type": "Link",
-   "link_to": "Re-Dyeing Approval"
-  },
-  {
-   "added": 0,
-   "child": 0,
-   "collapsible": 1,
-   "hidden": 0,
-   "indent": 1,
-   "is_default_module": 0,
-   "keep_closed": 0,
-   "label": "Finishing",
-   "link_type": "DocType",
-   "open_in_new_tab": 0,
-   "show_arrow": 0,
-   "type": "Section Break",
-   "icon": "sliders-horizontal"
-  },
-  {
-   "added": 0,
-   "child": 1,
-   "collapsible": 1,
-   "hidden": 0,
-   "indent": 0,
-   "is_default_module": 0,
-   "keep_closed": 0,
-   "label": "Finishing Process Parameter",
-   "link_type": "DocType",
-   "open_in_new_tab": 0,
-   "show_arrow": 0,
-   "type": "Link",
-   "link_to": "Finishing Process Parameter"
+   "link_to": "Dyed Fabric Receipt"
   },
   {
    "added": 0,
@@ -200,7 +170,7 @@
    "open_in_new_tab": 0,
    "show_arrow": 0,
    "type": "Section Break",
-   "icon": "chart-column"
+   "icon": "bar-chart-2"
   },
   {
    "added": 0,
@@ -210,7 +180,7 @@
    "indent": 0,
    "is_default_module": 0,
    "keep_closed": 0,
-   "label": "Dyeing Batch Cost Variance",
+   "label": "Dyeing Batch Cost and Shade Variance",
    "link_type": "Report",
    "open_in_new_tab": 0,
    "show_arrow": 0,
@@ -218,11 +188,9 @@
    "link_to": "Dyeing Batch Cost and Shade Variance"
   }
  ],
- "modified": "2026-11-11 11:15:00.000000",
+ "modified": "2026-11-18 10:00:00.000000",
  "modified_by": "Administrator",
  "module": "Dyeing and Wet Processing",
  "name": "Dyeing and Wet Processing",
- "owner": "Administrator",
- "standard": 1,
- "title": "Dyeing"
+ "owner": "Administrator"
 }

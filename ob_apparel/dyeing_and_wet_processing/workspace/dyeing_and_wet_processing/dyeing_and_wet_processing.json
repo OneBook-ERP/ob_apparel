@@ -1,8 +1,8 @@
 {
  "app": "ob_apparel",
  "charts": [],
- "content": "[{\"id\": \"hd01\", \"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h4\\\"><b>Dyeing & Wet Processing</b></span>\", \"col\": 12}}, {\"id\": \"sc04\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Dyeing Batch Cost and Shade Variance\", \"col\": 3}}, {\"id\": \"sp01\", \"type\": \"spacer\", \"data\": {\"col\": 12}}, {\"id\": \"cd01\", \"type\": \"card\", \"data\": {\"card_name\": \"Dyehouse Operations\", \"col\": 6}}, {\"id\": \"cd02\", \"type\": \"card\", \"data\": {\"card_name\": \"Color Lab\", \"col\": 6}}]",
- "creation": "2026-11-11 06:00:00.000000",
+ "content": "[{\"id\": \"hd01\", \"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h4\\\"><b>Dyeing & Wet Processing</b></span>\", \"col\": 12}}, {\"id\": \"sc01\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Dyeing Batch Card\", \"col\": 3}}, {\"id\": \"sc02\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Dye Chemical Issue\", \"col\": 3}}, {\"id\": \"sc03\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Dyeing Process Entry\", \"col\": 3}}, {\"id\": \"sc04\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Dyeing Quality Inspection\", \"col\": 3}}, {\"id\": \"sc05\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Dyed Fabric Receipt\", \"col\": 3}}, {\"id\": \"sc06\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Dyeing Recipe\", \"col\": 3}}, {\"id\": \"sp01\", \"type\": \"spacer\", \"data\": {\"col\": 12}}, {\"id\": \"cd01\", \"type\": \"card\", \"data\": {\"card_name\": \"Dyehouse Operations\", \"col\": 6}}, {\"id\": \"cd02\", \"type\": \"card\", \"data\": {\"card_name\": \"Color Lab & Quality\", \"col\": 6}}]",
+ "creation": "2026-11-18 10:00:00.000000",
  "custom_blocks": [],
  "docstatus": 0,
  "doctype": "Workspace",
@@ -17,15 +17,45 @@
    "hidden": 0,
    "is_query_report": 0,
    "label": "Dyehouse Operations",
-   "link_count": 4,
+   "link_count": 3,
    "onboard": 0,
    "type": "Card Break"
   },
   {
    "hidden": 0,
    "is_query_report": 0,
-   "label": "Color Lab",
-   "link_count": 4,
+   "label": "Dyeing Batch Card",
+   "link_count": 0,
+   "link_to": "Dyeing Batch Card",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Dye Chemical Issue",
+   "link_count": 0,
+   "link_to": "Dye Chemical Issue",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Dyeing Process Entry",
+   "link_count": 0,
+   "link_to": "Dyeing Process Entry",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Color Lab & Quality",
+   "link_count": 3,
    "onboard": 0,
    "type": "Card Break"
   },
@@ -41,42 +71,76 @@
   },
   {
    "hidden": 0,
-   "is_query_report": 1,
-   "label": "Dyeing Batch Cost and Shade Variance",
+   "is_query_report": 0,
+   "label": "Dyeing Quality Inspection",
    "link_count": 0,
-   "link_to": "Dyeing Batch Cost and Shade Variance",
-   "link_type": "Report",
+   "link_to": "Dyeing Quality Inspection",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Dyed Fabric Receipt",
+   "link_count": 0,
+   "link_to": "Dyed Fabric Receipt",
+   "link_type": "DocType",
    "onboard": 0,
    "type": "Link"
   }
  ],
- "modified": "2026-11-11 06:00:00.000000",
+ "shortcuts": [
+  {
+   "label": "Dyeing Batch Card",
+   "link_to": "Dyeing Batch Card",
+   "type": "DocType",
+   "color": "Blue",
+   "doc_view": "List"
+  },
+  {
+   "label": "Dye Chemical Issue",
+   "link_to": "Dye Chemical Issue",
+   "type": "DocType",
+   "color": "Purple",
+   "doc_view": "List"
+  },
+  {
+   "label": "Dyeing Process Entry",
+   "link_to": "Dyeing Process Entry",
+   "type": "DocType",
+   "color": "Orange",
+   "doc_view": "List"
+  },
+  {
+   "label": "Dyeing Quality Inspection",
+   "link_to": "Dyeing Quality Inspection",
+   "type": "DocType",
+   "color": "Green",
+   "doc_view": "List"
+  },
+  {
+   "label": "Dyed Fabric Receipt",
+   "link_to": "Dyed Fabric Receipt",
+   "type": "DocType",
+   "color": "Cyan",
+   "doc_view": "List"
+  },
+  {
+   "label": "Dyeing Recipe",
+   "link_to": "Dyeing Recipe",
+   "type": "DocType",
+   "color": "Grey",
+   "doc_view": "List"
+  }
+ ],
+ "modified": "2026-11-18 10:00:00.000000",
  "modified_by": "Administrator",
  "module": "Dyeing and Wet Processing",
  "name": "Dyeing and Wet Processing",
- "number_cards": [],
  "owner": "Administrator",
- "parent_page": "",
  "public": 1,
- "quick_lists": [],
- "roles": [
-  {
-   "role": "System Manager"
-  },
-  {
-   "role": "Quality Manager"
-  }
- ],
- "sequence_id": 6.0,
- "shortcuts": [
-  {
-   "color": "Orange",
-   "format": "{}",
-   "icon": "pie-chart",
-   "label": "Dyeing Batch Cost and Shade Variance",
-   "link_to": "Dyeing Batch Cost and Shade Variance",
-   "type": "Report"
-  }
- ],
- "title": "Dyeing"
+ "roles": [],
+ "sequence_id": 4,
+ "title": "Dyeing and Wet Processing"
 }

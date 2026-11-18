@@ -545,6 +545,106 @@ def calculate_job_work_debit_amount(rejected_panels: int, panel_cost: float) -> 
     return round(rej * cost, 2)
 
 
+def calculate_dye_chemical_dispense_qty(batch_weight_kg: float, liquor_volume_litres: float, concentration_type: str, concentration_value: float) -> float:
+    """
+    Excel Row 206: Calculate required dyes and chemicals based on total batch weight and recipe concentration.
+    - If '% owf' (% on weight of fabric): Qty (kg) = (Batch Weight kg * Concentration %) / 100
+    - If 'g/l' (grams per litre): Qty (kg) = (Liquor Volume Litres * Concentration g/l) / 1000
+    """
+    batch_wt = flt(batch_weight_kg)
+    liquor_vol = flt(liquor_volume_litres)
+    conc_val = flt(concentration_value)
+
+    if batch_wt < 0 or liquor_vol < 0 or conc_val < 0:
+        frappe.throw(_("Batch weight, liquor volume, and concentration must be non-negative."))
+
+    if concentration_type == "% owf":
+        qty_kg = (batch_wt * conc_val) / 100.0
+    elif concentration_type == "g/l":
+        qty_kg = (liquor_vol * conc_val) / 1000.0
+    else:
+        # Default fallback to % owf
+        qty_kg = (batch_wt * conc_val) / 100.0
+
+    return round(qty_kg, 4)
+
+
+def calculate_dyeing_batch_liquor_volume(batch_weight_kg: float, liquor_ratio: float) -> float:
+    """
+    Excel Rows 198, 202: Calculate bath liquor volume in litres from fabric batch weight and liquor ratio.
+    Liquor Volume (L) = Batch Weight (kg) * Liquor Ratio Numeric (e.g. 8.0 for 1:8)
+    """
+    wt = flt(batch_weight_kg)
+    ratio = flt(liquor_ratio)
+    if wt <= 0:
+        frappe.throw(_("Batch weight must be greater than zero."))
+    if ratio <= 0:
+        frappe.throw(_("Liquor ratio must be greater than zero."))
+    return round(wt * ratio, 2)
+
+
+def calculate_dyeing_batch_yield(greige_weight_kg: float, finished_weight_kg: float) -> dict:
+    """
+    Excel Row 225: Auto-calculate batch yield and process weight loss %:
+      Process Loss % = ((Greige Wt - Finished Wt) / Greige Wt) * 100
+      Batch Yield % = (Finished Wt / Greige Wt) * 100
+    """
+    greige = flt(greige_weight_kg)
+    finished = flt(finished_weight_kg)
+
+    if greige <= 0:
+        frappe.throw(_("Greige fabric weight must be greater than zero."))
+    if finished < 0:
+        frappe.throw(_("Finished fabric weight cannot be negative."))
+
+    loss_pct = round(((greige - finished) / greige) * 100.0, 2)
+    yield_pct = round((finished / greige) * 100.0, 2)
+
+    return {
+        "greige_weight_kg": greige,
+        "finished_weight_kg": finished,
+        "yield_pct": yield_pct,
+        "process_loss_pct": loss_pct
+    }
+
+
+def validate_dyeing_stage_sequence(executed_stages: list, current_stage: str) -> None:
+    """
+    Excel Row 210-212: Enforce sequential wet processing stages:
+    [Scouring, Bleaching, Dyeing, Washing, Soaping, Softening, Unloading].
+    Prevent fabric unloading before dyeing and washing are completed.
+    """
+    STAGE_ORDER = [
+        "Scouring",
+        "Bleaching",
+        "Dyeing",
+        "Washing",
+        "Soaping",
+        "Softening",
+        "Unloading"
+    ]
+
+    if current_stage not in STAGE_ORDER:
+        return
+
+    curr_idx = STAGE_ORDER.index(current_stage)
+
+    # Specific rule: prevent Unloading before Dyeing and Washing are done
+    if current_stage == "Unloading":
+        if "Dyeing" not in executed_stages:
+            frappe.throw(_("Sequence Violation: Cannot record Unloading before 'Dyeing' stage is completed."))
+        if "Washing" not in executed_stages:
+            frappe.throw(_("Sequence Violation: Cannot record Unloading before 'Washing' stage is completed."))
+
+    # General precedence: ensure previous major stages aren't skipped
+    for prev_idx in range(curr_idx):
+        prev_stage = STAGE_ORDER[prev_idx]
+        # Scouring or Bleaching can be optional depending on recipe, but Dyeing is required before Washing/Softening/Unloading
+        if current_stage in ("Washing", "Soaping", "Softening") and "Dyeing" not in executed_stages:
+            frappe.throw(_("Sequence Violation: Cannot execute stage '{0}' before 'Dyeing' stage is completed.").format(current_stage))
+
+
+
 
 
 

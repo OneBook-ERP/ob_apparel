@@ -1,0 +1,163 @@
+{
+ "actions": [],
+ "autoname": "naming_series:",
+ "creation": "2026-11-18 10:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "naming_series",
+  "dyeing_batch_card",
+  "inspection_date",
+  "light_source",
+  "shade_result",
+  "wash_fastness_grade",
+  "rubbing_fastness_dry",
+  "rubbing_fastness_wet",
+  "measured_finished_gsm",
+  "measured_finished_width_inches",
+  "qa_inspector",
+  "re_dye_reason",
+  "qa_remarks",
+  "status",
+  "amended_from"
+ ],
+ "fields": [
+  {
+   "fieldname": "naming_series",
+   "fieldtype": "Select",
+   "label": "Series",
+   "no_copy": 1,
+   "options": "DQI-.YYYY.-.#####",
+   "reqd": 1,
+   "set_only_once": 1
+  },
+  {
+   "fieldname": "dyeing_batch_card",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Dyeing Batch Card",
+   "options": "Dyeing Batch Card",
+   "reqd": 1
+  },
+  {
+   "fieldname": "inspection_date",
+   "fieldtype": "Date",
+   "label": "Inspection Date",
+   "reqd": 1
+  },
+  {
+   "default": "D65 Daylight",
+   "fieldname": "light_source",
+   "fieldtype": "Select",
+   "label": "Light Source Box",
+   "options": "D65 Daylight\nTL84 Store\nCWF\nIncandescent A",
+   "reqd": 1
+  },
+  {
+   "default": "Pass",
+   "fieldname": "shade_result",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "label": "Shade Evaluation Decision",
+   "options": "Pass\nRe-dye\nReject\nHold",
+   "reqd": 1
+  },
+  {
+   "default": "4",
+   "fieldname": "wash_fastness_grade",
+   "fieldtype": "Select",
+   "label": "Wash Fastness Grade (1-5)",
+   "options": "1\n1-2\n2\n2-3\n3\n3-4\n4\n4-5\n5",
+   "reqd": 1
+  },
+  {
+   "default": "4",
+   "fieldname": "rubbing_fastness_dry",
+   "fieldtype": "Select",
+   "label": "Dry Rubbing Fastness (1-5)",
+   "options": "1\n1-2\n2\n2-3\n3\n3-4\n4\n4-5\n5",
+   "reqd": 1
+  },
+  {
+   "default": "3-4",
+   "fieldname": "rubbing_fastness_wet",
+   "fieldtype": "Select",
+   "label": "Wet Rubbing Fastness (1-5)",
+   "options": "1\n1-2\n2\n2-3\n3\n3-4\n4\n4-5\n5",
+   "reqd": 1
+  },
+  {
+   "fieldname": "measured_finished_gsm",
+   "fieldtype": "Float",
+   "label": "Measured Finished GSM"
+  },
+  {
+   "fieldname": "measured_finished_width_inches",
+   "fieldtype": "Float",
+   "label": "Measured Finished Width (inches)"
+  },
+  {
+   "fieldname": "qa_inspector",
+   "fieldtype": "Data",
+   "label": "QA Inspector"
+  },
+  {
+   "fieldname": "re_dye_reason",
+   "fieldtype": "Small Text",
+   "label": "Re-dye / Topping Reason"
+  },
+  {
+   "fieldname": "qa_remarks",
+   "fieldtype": "Small Text",
+   "label": "QA Remarks"
+  },
+  {
+   "default": "Draft",
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "label": "Status",
+   "options": "Draft\nApproved\nRejected",
+   "reqd": 1
+  },
+  {
+   "fieldname": "amended_from",
+   "fieldtype": "Link",
+   "label": "Amended From",
+   "no_copy": 1,
+   "options": "Dyeing Quality Inspection",
+   "print_hide": 1,
+   "read_only": 1
+  }
+ ],
+ "index_web_pages_for_search": 1,
+ "is_submittable": 1,
+ "istable": 0,
+ "modified": "2026-11-18 10:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Dyeing and Wet Processing",
+ "name": "Dyeing Quality Inspection",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "read": 1,
+   "role": "System Manager",
+   "submit": 1,
+   "cancel": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "read": 1,
+   "role": "Quality Manager",
+   "submit": 1,
+   "cancel": 1,
+   "write": 1
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": []
+}

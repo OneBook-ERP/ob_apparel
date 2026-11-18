@@ -1,0 +1,69 @@
+{
+ "actions": [],
+ "creation": "2026-11-18 10:00:00.000000",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "source_greige_roll",
+  "finished_roll_barcode",
+  "finished_net_weight_kg",
+  "finished_gsm",
+  "finished_width_inches",
+  "qc_status"
+ ],
+ "fields": [
+  {
+   "fieldname": "source_greige_roll",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Source Greige Roll",
+   "options": "Fabric Roll",
+   "reqd": 1
+  },
+  {
+   "fieldname": "finished_roll_barcode",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Finished Roll Barcode",
+   "reqd": 1
+  },
+  {
+   "fieldname": "finished_net_weight_kg",
+   "fieldtype": "Float",
+   "in_list_view": 1,
+   "label": "Finished Net Weight (kg)",
+   "reqd": 1
+  },
+  {
+   "fieldname": "finished_gsm",
+   "fieldtype": "Float",
+   "label": "Finished GSM"
+  },
+  {
+   "fieldname": "finished_width_inches",
+   "fieldtype": "Float",
+   "label": "Finished Width (inches)"
+  },
+  {
+   "default": "Pass",
+   "fieldname": "qc_status",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "label": "QC Status",
+   "options": "Pass\nReject\nHold"
+  }
+ ],
+ "index_web_pages_for_search": 1,
+ "is_submittable": 0,
+ "istable": 1,
+ "modified": "2026-11-18 10:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Dyeing and Wet Processing",
+ "name": "Dyed Fabric Receipt Roll Item",
+ "owner": "Administrator",
+ "permissions": [],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": []
+}

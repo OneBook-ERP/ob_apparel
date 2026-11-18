@@ -1,0 +1,162 @@
+{
+ "actions": [],
+ "autoname": "naming_series:",
+ "creation": "2026-11-18 10:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "naming_series",
+  "dyeing_batch_card",
+  "recipe",
+  "batch_weight_kg",
+  "total_water_litres",
+  "is_redye_addition",
+  "addition_cycle",
+  "dispense_date",
+  "chemical_store",
+  "dyeing_wip_warehouse",
+  "total_chemicals_kg",
+  "status",
+  "items_section",
+  "items",
+  "amended_from"
+ ],
+ "fields": [
+  {
+   "fieldname": "naming_series",
+   "fieldtype": "Select",
+   "label": "Series",
+   "no_copy": 1,
+   "options": "DCI-.YYYY.-.#####",
+   "reqd": 1,
+   "set_only_once": 1
+  },
+  {
+   "fieldname": "dyeing_batch_card",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Dyeing Batch Card",
+   "options": "Dyeing Batch Card",
+   "reqd": 1
+  },
+  {
+   "fetch_from": "dyeing_batch_card.recipe",
+   "fieldname": "recipe",
+   "fieldtype": "Link",
+   "label": "Shade Recipe",
+   "options": "Dyeing Recipe",
+   "read_only": 1
+  },
+  {
+   "fetch_from": "dyeing_batch_card.total_batch_weight_kg",
+   "fieldname": "batch_weight_kg",
+   "fieldtype": "Float",
+   "in_list_view": 1,
+   "label": "Batch Fabric Weight (kg)",
+   "read_only": 1
+  },
+  {
+   "fetch_from": "dyeing_batch_card.total_water_litres",
+   "fieldname": "total_water_litres",
+   "fieldtype": "Float",
+   "label": "Total Bath Liquor (L)",
+   "read_only": 1
+  },
+  {
+   "default": "0",
+   "fieldname": "is_redye_addition",
+   "fieldtype": "Check",
+   "label": "Supplementary / Re-dye Addition"
+  },
+  {
+   "default": "0",
+   "fieldname": "addition_cycle",
+   "fieldtype": "Int",
+   "label": "Addition Cycle"
+  },
+  {
+   "fieldname": "dispense_date",
+   "fieldtype": "Date",
+   "label": "Dispense Date",
+   "reqd": 1
+  },
+  {
+   "fieldname": "chemical_store",
+   "fieldtype": "Link",
+   "label": "Chemical Stores Warehouse",
+   "options": "Warehouse"
+  },
+  {
+   "fieldname": "dyeing_wip_warehouse",
+   "fieldtype": "Link",
+   "label": "Dyeing WIP Warehouse",
+   "options": "Warehouse"
+  },
+  {
+   "default": "0.0",
+   "fieldname": "total_chemicals_kg",
+   "fieldtype": "Float",
+   "label": "Total Dispensed Weight (kg)",
+   "read_only": 1
+  },
+  {
+   "default": "Draft",
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "label": "Status",
+   "options": "Draft\nSubmitted\nCancelled",
+   "reqd": 1
+  },
+  {
+   "fieldname": "items_section",
+   "fieldtype": "Section Break",
+   "label": "Dispensed Chemicals & Dyes"
+  },
+  {
+   "fieldname": "items",
+   "fieldtype": "Table",
+   "label": "Chemical Items",
+   "options": "Dye Chemical Issue Item"
+  },
+  {
+   "fieldname": "amended_from",
+   "fieldtype": "Link",
+   "label": "Amended From",
+   "no_copy": 1,
+   "options": "Dye Chemical Issue",
+   "print_hide": 1,
+   "read_only": 1
+  }
+ ],
+ "index_web_pages_for_search": 1,
+ "is_submittable": 1,
+ "istable": 0,
+ "modified": "2026-11-18 10:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Dyeing and Wet Processing",
+ "name": "Dye Chemical Issue",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "read": 1,
+   "role": "System Manager",
+   "submit": 1,
+   "cancel": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "read": 1,
+   "role": "Stock Manager",
+   "submit": 1,
+   "cancel": 1,
+   "write": 1
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": []
+}

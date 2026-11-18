@@ -7,6 +7,7 @@
   "recipe_code",
   "recipe_name",
   "target_shade",
+  "customer",
   "fabric_type",
   "process_type",
   "liquor_ratio",
@@ -14,6 +15,7 @@
   "target_ph",
   "total_cycle_time_min",
   "max_temperature_c",
+  "status",
   "is_active",
   "items_section",
   "items"
@@ -41,6 +43,12 @@
    "options": "Shade Master",
    "reqd": 1,
    "in_list_view": 1
+  },
+  {
+   "fieldname": "customer",
+   "fieldtype": "Link",
+   "label": "Customer",
+   "options": "Customer"
   },
   {
    "fieldname": "fabric_type",
@@ -91,6 +99,15 @@
    "fieldtype": "Float",
    "label": "Max Temperature (\u00b0C)",
    "default": "98.0"
+  },
+  {
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "label": "Status",
+   "options": "Draft\nTrial\nApproved",
+   "default": "Approved",
+   "reqd": 1,
+   "in_list_view": 1
   },
   {
    "fieldname": "is_active",

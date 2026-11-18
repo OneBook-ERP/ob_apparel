@@ -1,0 +1,151 @@
+{
+ "actions": [],
+ "autoname": "naming_series:",
+ "creation": "2026-11-18 10:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "naming_series",
+  "dyeing_batch_card",
+  "receipt_date",
+  "target_shade",
+  "greige_batch_weight_kg",
+  "finished_batch_weight_kg",
+  "batch_yield_pct",
+  "process_weight_loss_pct",
+  "finished_fabric_warehouse",
+  "status",
+  "rolls_section",
+  "rolls",
+  "amended_from"
+ ],
+ "fields": [
+  {
+   "fieldname": "naming_series",
+   "fieldtype": "Select",
+   "label": "Series",
+   "no_copy": 1,
+   "options": "DFR-.YYYY.-.#####",
+   "reqd": 1,
+   "set_only_once": 1
+  },
+  {
+   "fieldname": "dyeing_batch_card",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Dyeing Batch Card",
+   "options": "Dyeing Batch Card",
+   "reqd": 1
+  },
+  {
+   "fieldname": "receipt_date",
+   "fieldtype": "Date",
+   "label": "Receipt Date",
+   "reqd": 1
+  },
+  {
+   "fetch_from": "dyeing_batch_card.target_shade",
+   "fieldname": "target_shade",
+   "fieldtype": "Link",
+   "label": "Target Shade",
+   "options": "Shade Master",
+   "read_only": 1
+  },
+  {
+   "fetch_from": "dyeing_batch_card.total_batch_weight_kg",
+   "fieldname": "greige_batch_weight_kg",
+   "fieldtype": "Float",
+   "in_list_view": 1,
+   "label": "Greige Batch Weight (kg)",
+   "read_only": 1
+  },
+  {
+   "default": "0.0",
+   "fieldname": "finished_batch_weight_kg",
+   "fieldtype": "Float",
+   "in_list_view": 1,
+   "label": "Finished Batch Weight (kg)",
+   "read_only": 1
+  },
+  {
+   "default": "0.0",
+   "fieldname": "batch_yield_pct",
+   "fieldtype": "Float",
+   "in_list_view": 1,
+   "label": "Batch Yield %",
+   "read_only": 1
+  },
+  {
+   "default": "0.0",
+   "fieldname": "process_weight_loss_pct",
+   "fieldtype": "Float",
+   "label": "Process Weight Loss %",
+   "read_only": 1
+  },
+  {
+   "fieldname": "finished_fabric_warehouse",
+   "fieldtype": "Link",
+   "label": "Finished Fabric Warehouse",
+   "options": "Warehouse"
+  },
+  {
+   "default": "Draft",
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "label": "Status",
+   "options": "Draft\nReceived\nCancelled",
+   "reqd": 1
+  },
+  {
+   "fieldname": "rolls_section",
+   "fieldtype": "Section Break",
+   "label": "Finished Dyed Fabric Rolls"
+  },
+  {
+   "fieldname": "rolls",
+   "fieldtype": "Table",
+   "label": "Finished Rolls",
+   "options": "Dyed Fabric Receipt Roll Item"
+  },
+  {
+   "fieldname": "amended_from",
+   "fieldtype": "Link",
+   "label": "Amended From",
+   "no_copy": 1,
+   "options": "Dyed Fabric Receipt",
+   "print_hide": 1,
+   "read_only": 1
+  }
+ ],
+ "index_web_pages_for_search": 1,
+ "is_submittable": 1,
+ "istable": 0,
+ "modified": "2026-11-18 10:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Dyeing and Wet Processing",
+ "name": "Dyed Fabric Receipt",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "read": 1,
+   "role": "System Manager",
+   "submit": 1,
+   "cancel": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "read": 1,
+   "role": "Stock Manager",
+   "submit": 1,
+   "cancel": 1,
+   "write": 1
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": []
+}
