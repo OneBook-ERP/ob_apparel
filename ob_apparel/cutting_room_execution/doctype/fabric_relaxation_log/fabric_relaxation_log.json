@@ -13,13 +13,17 @@
    "read": 1,
    "write": 1,
    "create": 1,
-   "delete": 1
+   "delete": 1,
+   "submit": 1,
+   "cancel": 1
   },
   {
    "role": "Cutting Supervisor",
    "read": 1,
    "write": 1,
-   "create": 1
+   "create": 1,
+   "submit": 1,
+   "cancel": 1
   }
  ],
  "fields": [
@@ -80,6 +84,15 @@
    "fieldtype": "Select",
    "options": "Completed - Sufficient\nIncomplete - Rejected",
    "label": "Relaxation Status",
+   "read_only": 1,
+   "in_list_view": 1
+  },
+  {
+   "default": "Not Ready",
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "options": "Not Ready\nReady",
+   "label": "Status",
    "read_only": 1,
    "in_list_view": 1
   },

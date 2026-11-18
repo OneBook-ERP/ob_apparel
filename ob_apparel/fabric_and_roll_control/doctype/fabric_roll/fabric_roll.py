@@ -20,10 +20,11 @@ class FabricRoll(Document):
                 self.tare_weight_kg = 0.5
             self.net_weight_kg = round(max(0.0, gross - tare), 3)
 
-        if flt(self.net_weight_kg) <= 0.0:
-            frappe.throw(_("Net Weight (kg) must be greater than zero."))
-        if flt(self.length_meters) <= 0.0:
-            frappe.throw(_("Length (meters) must be greater than zero."))
+        if self.status != "Consumed":
+            if flt(self.net_weight_kg) <= 0.0:
+                frappe.throw(_("Net Weight (kg) must be greater than zero."))
+            if flt(self.length_meters) <= 0.0:
+                frappe.throw(_("Length (meters) must be greater than zero."))
 
         if not self.root_roll_id:
             self.root_roll_id = self.parent_roll_id or self.name

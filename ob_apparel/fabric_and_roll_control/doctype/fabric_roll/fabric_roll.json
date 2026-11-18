@@ -9,6 +9,7 @@
   "fabric_item",
   "fabric_lot",
   "status",
+  "relaxation_status",
   "qc_grade",
   "column_break_fr",
   "gross_weight_kg",
@@ -57,6 +58,14 @@
    "in_list_view": 1,
    "label": "Status",
    "options": "Quarantine\nAvailable\nReserved\nIn Spreading\nConsumed\nRemnant\nScrapped\nRejected"
+  },
+  {
+   "default": "Not Ready",
+   "fieldname": "relaxation_status",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "label": "Relaxation Status",
+   "options": "Not Ready\nReady\nIn Relaxation"
   },
   {
    "default": "Quarantine",

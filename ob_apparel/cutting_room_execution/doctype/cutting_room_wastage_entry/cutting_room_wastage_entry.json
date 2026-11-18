@@ -31,7 +31,6 @@
    "fieldtype": "Link",
    "options": "Cut Order",
    "label": "Cut Order",
-   "reqd": 1,
    "in_list_view": 1
   },
   {

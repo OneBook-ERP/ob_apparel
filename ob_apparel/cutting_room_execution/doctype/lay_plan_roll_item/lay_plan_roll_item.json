@@ -38,6 +38,24 @@
    "in_list_view": 1
   },
   {
+   "fieldname": "roll_meters",
+   "fieldtype": "Float",
+   "label": "Roll Meters",
+   "default": 0.0
+  },
+  {
+   "fieldname": "used_meters",
+   "fieldtype": "Float",
+   "label": "Used Meters",
+   "default": 0.0
+  },
+  {
+   "fieldname": "remnant_meters",
+   "fieldtype": "Float",
+   "label": "Remnant Meters",
+   "read_only": 1
+  },
+  {
    "fieldname": "plies_spread",
    "fieldtype": "Int",
    "label": "Plies Spread",

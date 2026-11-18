@@ -644,6 +644,132 @@ def validate_dyeing_stage_sequence(executed_stages: list, current_stage: str) ->
             frappe.throw(_("Sequence Violation: Cannot execute stage '{0}' before 'Dyeing' stage is completed.").format(current_stage))
 
 
+def calculate_fabric_relaxation_hours(unroll_datetime, relax_end_datetime) -> float:
+    """
+    Excel Rows 231-232: Calculate total rest hours automatically between unroll time and end time.
+    """
+    from datetime import datetime
+    if isinstance(unroll_datetime, str):
+        t1 = datetime.strptime(unroll_datetime[:19], "%Y-%m-%d %H:%M:%S")
+    else:
+        t1 = unroll_datetime
+
+    if isinstance(relax_end_datetime, str):
+        t2 = datetime.strptime(relax_end_datetime[:19], "%Y-%m-%d %H:%M:%S")
+    else:
+        t2 = relax_end_datetime
+
+    diff_sec = (t2 - t1).total_seconds()
+    if diff_sec < 0:
+        frappe.throw(_("Relaxation End Time cannot be earlier than Unroll Time."))
+
+    hours = round(diff_sec / 3600.0, 2)
+    return hours
+
+
+def evaluate_relaxation_readiness(rest_hours: float, min_required: float = 24.0) -> dict:
+    """
+    Excel Row 233: Status is 'Ready' if rest hours >= 24, else 'Not Ready'.
+    """
+    hrs = flt(rest_hours)
+    req = flt(min_required) or 24.0
+    ready = hrs >= req
+    status = "Ready" if ready else "Not Ready"
+    legacy_status = "Completed - Sufficient" if ready else "Incomplete - Rejected"
+    return {
+        "rest_hours": hrs,
+        "required_hours": req,
+        "is_ready": ready,
+        "status": status,
+        "legacy_status": legacy_status
+    }
+
+
+def calculate_lay_plan_remnants(roll_meters: float, used_meters: float) -> float:
+    """
+    Excel Row 238: Calculate remaining remnant meters per roll:
+      Remnant Meters = Roll Meters - Used Meters
+    """
+    rm = flt(roll_meters)
+    um = flt(used_meters)
+    if rm <= 0:
+        frappe.throw(_("Roll initial length (meters) must be greater than zero."))
+    if um < 0:
+        frappe.throw(_("Used meters cannot be negative."))
+    if um > rm:
+        frappe.throw(_("Used meters ({0}m) cannot exceed total roll meters ({1}m).").format(um, rm))
+    return round(rm - um, 2)
+
+
+def calculate_cut_order_pieces(plies: int, garments_per_layer: int) -> int:
+    """
+    Excel Row 242: Auto-calculate cut quantity from plies and marker pieces:
+      Cut Quantity = Total Plies * Garments per Layer
+    """
+    p = int(plies)
+    g = int(garments_per_layer)
+    if p <= 0:
+        frappe.throw(_("Plies must be greater than zero."))
+    if g <= 0:
+        frappe.throw(_("Garments per layer in marker must be greater than zero."))
+    return p * g
+
+
+def calculate_cut_bundle_quantity(ply_start: int, ply_end: int) -> int:
+    """
+    Excel Row 245: Auto-calculate bundle pieces from start and end piece numbers:
+      Bundle Quantity = Ply End - Ply Start + 1
+    """
+    start = int(ply_start)
+    end = int(ply_end)
+    if start <= 0:
+        frappe.throw(_("Start piece / ply must be greater than zero."))
+    if end < start:
+        frappe.throw(_("End piece ({0}) cannot be smaller than Start piece ({1}).").format(end, start))
+    return end - start + 1
+
+
+def calculate_cutting_wastage(total_input_kg: float, good_parts_kg: float, end_bits_kg: float, side_cut_kg: float, remnants_kg: float = 0.0) -> dict:
+    """
+    Excel Rows 247-249: Calculate total wastage weight and wastage % automatically.
+    Block saving if good parts weight + total waste weight does not equal input weight (tolerance 1.5%).
+    """
+    inp = flt(total_input_kg)
+    good = flt(good_parts_kg)
+    end_bits = flt(end_bits_kg)
+    side_cut = flt(side_cut_kg)
+    remnants = flt(remnants_kg)
+
+    if inp <= 0:
+        frappe.throw(_("Total Input Fabric Weight (kg) must be greater than zero."))
+    if good <= 0:
+        frappe.throw(_("Good Cut Parts Weight (kg) must be greater than zero."))
+
+    total_waste = round(end_bits + side_cut + remnants, 3)
+    wastage_pct = round((total_waste / inp) * 100.0, 2)
+    total_accounted = round(good + total_waste, 3)
+    variance = round(abs(total_accounted - inp), 3)
+
+    # Allow 1.5% mass balance tolerance
+    max_tol = round(inp * 0.015, 3)
+    if variance > max_tol:
+        frappe.throw(
+            _("Mass Balance Mismatch: Good parts ({0}kg) + Waste ({1}kg) = {2}kg, which does not reconcile with Input fabric ({3}kg) within 1.5% tolerance (Variance: {4}kg).").format(
+                good, total_waste, total_accounted, inp, variance
+            )
+        )
+
+    return {
+        "total_input_kg": inp,
+        "good_parts_kg": good,
+        "total_waste_kg": total_waste,
+        "wastage_pct": wastage_pct,
+        "variance_kg": variance,
+        "balanced": True
+    }
+
+
+
 
 
 

@@ -22,7 +22,7 @@ def resolve_erpnext_item(doctype, docname):
     if not docname:
         return None
     
-    if doctype in ["Fibre Type", "Yarn Item", "Fabric Item"]:
+    if doctype in ["Fibre Type", "Yarn Item", "Fabric Item"] and frappe.db.table_exists(doctype):
         item = frappe.db.get_value(doctype, docname, "erpnext_item")
         if item and frappe.db.exists("Item", item):
             return item

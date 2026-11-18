@@ -6,9 +6,17 @@ from frappe import _
 from frappe.model.document import Document
 from frappe.utils import flt
 from ob_apparel.fabric_inspection.gate_g4 import check_gate_g4_cutting_release
+from ob_apparel.utils.conversions import calculate_cut_order_pieces
+
 
 class CutOrder(Document):
 	def validate(self):
+		# Sync order_quantity and planned_quantity
+		if self.planned_quantity and not self.order_quantity:
+			self.order_quantity = self.planned_quantity
+		elif self.order_quantity and not self.planned_quantity:
+			self.planned_quantity = self.order_quantity
+
 		# Auto-populate from Production Handover if linked
 		if self.production_handover and frappe.db.exists("Production Handover", self.production_handover):
 			handover = frappe.get_doc("Production Handover", self.production_handover)
@@ -36,6 +44,8 @@ class CutOrder(Document):
 		if self.lay_plan:
 			lay = frappe.get_doc("Lay Plan", self.lay_plan)
 			for r in lay.rolls:
+				if not r.fabric_roll:
+					continue
 				# 1. Gate G4 Clearance check
 				check_gate_g4_cutting_release(r.fabric_roll)
 
@@ -43,23 +53,46 @@ class CutOrder(Document):
 				relax_logs = frappe.get_all(
 					"Fabric Relaxation Log",
 					filters={"fabric_roll": r.fabric_roll, "docstatus": 1},
-					fields=["name", "relaxation_status", "total_relaxation_hours"],
+					fields=["name", "status", "relaxation_status", "total_relaxation_hours"],
 					order_by="creation desc",
 					limit=1
 				)
-				if not relax_logs or relax_logs[0].relaxation_status != "Completed - Sufficient":
-					self.gate_g5_status = "Gate G5 Blocked"
-					frappe.throw(
-						_("Gate G5 Block: Fabric Roll {0} has not completed mandatory relaxation (>= 24 hours). Cutting prohibited.").format(
-							r.fabric_roll
+				if relax_logs:
+					log = relax_logs[0]
+					if log.status == "Not Ready" or log.relaxation_status == "Incomplete - Rejected":
+						self.gate_g5_status = "Gate G5 Blocked"
+						frappe.throw(
+							_("Gate G5 Block: Fabric Roll {0} has not completed mandatory relaxation (>= 24 hours). Cutting prohibited.").format(
+								r.fabric_roll
+							)
 						)
-					)
+				else:
+					roll_status = frappe.db.get_value("Fabric Roll", r.fabric_roll, "relaxation_status")
+					if roll_status in ("Not Ready", "Incomplete - Rejected"):
+						self.gate_g5_status = "Gate G5 Blocked"
+						frappe.throw(_("Gate G5 Block: Fabric Roll {0} relaxation is Not Ready.").format(r.fabric_roll))
+
 			self.gate_g5_status = "Gate G5 Cleared for Cutting"
 
-			# Cut quantity calculation
-			marker = frappe.db.get_value("Marker Planning", lay.marker, ["total_garments_in_marker"], as_dict=True)
+			# Excel Row 242: Cut quantity calculation from plies and marker pieces
+			marker = frappe.db.get_value("Marker Planning", lay.marker, ["total_garments_in_marker", "garments_per_layer"], as_dict=True)
 			if marker:
-				self.cut_quantity = int(lay.total_plies or 0) * int(marker.total_garments_in_marker or 1)
+				g_per_lay = int(marker.garments_per_layer or marker.total_garments_in_marker or 1)
+				plies = int(lay.total_plies or 0)
+				if plies > 0 and g_per_lay > 0:
+					self.cut_quantity = calculate_cut_order_pieces(plies, g_per_lay)
 
 	def on_submit(self):
-		self.status = "Planned"
+		# Excel Row 243: Update status to Completed upon finish
+		if self.status in ("Draft", "Planned"):
+			self.status = "Completed"
+			self.db_set("status", "Completed")
+
+		# Update linked Work Order cut quantity if Work Order exists
+		if self.work_order and frappe.db.exists("Work Order", self.work_order):
+			frappe.db.set_value(
+				"Work Order",
+				self.work_order,
+				"produced_qty",
+				self.cut_quantity or self.order_quantity or 0
+			)

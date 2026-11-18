@@ -5,36 +5,42 @@ import frappe
 from frappe import _
 from frappe.model.document import Document
 from frappe.utils import flt
+from ob_apparel.utils.conversions import calculate_cutting_wastage
+
 
 class CuttingRoomWastageEntry(Document):
 	def validate(self):
-		input_wt = flt(self.total_input_fabric_kg)
-		cut_parts = flt(self.cut_parts_weight_kg)
-		if input_wt <= 0.0:
-			frappe.throw(_("Total Input Fabric Weight (kg) must be greater than zero."))
-		if cut_parts <= 0.0:
-			frappe.throw(_("Cut Parts Weight (kg) must be greater than zero."))
+		# Sync Excel standard field names with internal fields
+		if self.get("total_fabric_weight_kg") and not self.get("total_input_fabric_kg"):
+			self.total_input_fabric_kg = self.get("total_fabric_weight_kg")
+		elif self.get("total_input_fabric_kg") and not self.get("total_fabric_weight_kg"):
+			self.total_fabric_weight_kg = self.get("total_input_fabric_kg")
 
-		end_loss = flt(self.end_loss_kg)
-		side_cut = flt(self.side_cutting_kg)
-		remnants = flt(self.remnants_kg)
+		if self.get("good_parts_weight_kg") and not self.get("cut_parts_weight_kg"):
+			self.cut_parts_weight_kg = self.get("good_parts_weight_kg")
+		elif self.get("cut_parts_weight_kg") and not self.get("good_parts_weight_kg"):
+			self.good_parts_weight_kg = self.get("cut_parts_weight_kg")
 
-		total_waste = round(end_loss + side_cut + remnants, 2)
-		self.total_wastage_kg = total_waste
-		self.wastage_percentage = round((total_waste / input_wt) * 100.0, 2)
+		if self.get("end_bits_weight_kg") and not self.get("end_loss_kg"):
+			self.end_loss_kg = self.get("end_bits_weight_kg")
+		elif self.get("end_loss_kg") and not self.get("end_bits_weight_kg"):
+			self.end_bits_weight_kg = self.get("end_loss_kg")
 
-		total_accounted = round(cut_parts + total_waste, 2)
-		variance = round(abs(total_accounted - input_wt), 2)
-		self.mass_balance_variance_kg = variance
+		if self.get("side_cut_weight_kg") and not self.get("side_cutting_kg"):
+			self.side_cutting_kg = self.get("side_cut_weight_kg")
+		elif self.get("side_cutting_kg") and not self.get("side_cut_weight_kg"):
+			self.side_cut_weight_kg = self.get("side_cutting_kg")
 
-		# Enforce 1.5% mass balance tolerance
-		allowed_discrepancy = round(input_wt * 0.015, 2)
-		if variance > allowed_discrepancy:
-			self.mass_balance_status = "Unbalanced Discrepancy"
-			frappe.throw(
-				_("Mass Balance Violation: Accounted cutting weight ({0}kg) does not reconcile with input fabric ({1}kg) within 1.5% tolerance (Variance: {2}kg).").format(
-					total_accounted, input_wt, variance
-				)
-			)
-		else:
-			self.mass_balance_status = "Balanced"
+		input_wt = flt(self.get("total_input_fabric_kg") or self.get("total_fabric_weight_kg"))
+		good_parts = flt(self.get("cut_parts_weight_kg") or self.get("good_parts_weight_kg"))
+		end_bits = flt(self.get("end_loss_kg") or self.get("end_bits_weight_kg"))
+		side_cut = flt(self.get("side_cutting_kg") or self.get("side_cut_weight_kg"))
+		remnants = flt(self.get("remnants_kg") or 0.0)
+
+		# Excel Rows 248-249: Calculate wastage weight & % and validate reconciliation
+		res = calculate_cutting_wastage(input_wt, good_parts, end_bits, side_cut, remnants)
+
+		self.total_wastage_kg = res["total_waste_kg"]
+		self.wastage_percentage = res["wastage_pct"]
+		self.mass_balance_variance_kg = res["variance_kg"]
+		self.mass_balance_status = "Balanced"
