@@ -1,0 +1,188 @@
+{
+ "actions": [],
+ "autoname": "naming_series:",
+ "creation": "2026-11-18 11:10:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "naming_series",
+  "posting_date",
+  "sewing_line",
+  "style",
+  "work_order",
+  "cut_bundle",
+  "bundle_barcode",
+  "column_break_qc1",
+  "inspected_pieces",
+  "passed_pieces",
+  "rejected_pieces",
+  "defect_rate_pct",
+  "status",
+  "section_defects",
+  "defects",
+  "section_rework",
+  "rework_notes",
+  "inspector",
+  "amended_from"
+ ],
+ "fields": [
+  {
+   "fieldname": "naming_series",
+   "fieldtype": "Select",
+   "label": "Series",
+   "options": "GLQC-.YYYY.-.#####",
+   "reqd": 1
+  },
+  {
+   "default": "Today",
+   "fieldname": "posting_date",
+   "fieldtype": "Date",
+   "in_list_view": 1,
+   "label": "Posting Date",
+   "reqd": 1
+  },
+  {
+   "fieldname": "sewing_line",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Sewing Line",
+   "options": "Sewing Line",
+   "reqd": 1
+  },
+  {
+   "fieldname": "style",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Style",
+   "options": "Style Master",
+   "reqd": 1
+  },
+  {
+   "fieldname": "work_order",
+   "fieldtype": "Link",
+   "label": "Work Order",
+   "options": "Work Order"
+  },
+  {
+   "fieldname": "cut_bundle",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Cut Bundle",
+   "options": "Cut Bundle"
+  },
+  {
+   "fieldname": "bundle_barcode",
+   "fieldtype": "Data",
+   "label": "Bundle Barcode"
+  },
+  {
+   "fieldname": "column_break_qc1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "0",
+   "fieldname": "inspected_pieces",
+   "fieldtype": "Int",
+   "in_list_view": 1,
+   "label": "Inspected Pieces",
+   "reqd": 1
+  },
+  {
+   "default": "0",
+   "fieldname": "passed_pieces",
+   "fieldtype": "Int",
+   "in_list_view": 1,
+   "label": "Passed Pieces",
+   "reqd": 1
+  },
+  {
+   "default": "0",
+   "fieldname": "rejected_pieces",
+   "fieldtype": "Int",
+   "in_list_view": 1,
+   "label": "Rejected Pieces"
+  },
+  {
+   "default": "0.0",
+   "fieldname": "defect_rate_pct",
+   "fieldtype": "Float",
+   "in_list_view": 1,
+   "label": "Defect Rate (%)",
+   "read_only": 1
+  },
+  {
+   "default": "Draft",
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "label": "Status",
+   "options": "Draft\nPassed\nRework Required\nSubmitted"
+  },
+  {
+   "fieldname": "section_defects",
+   "fieldtype": "Section Break",
+   "label": "Defect Details & Zone Stickers"
+  },
+  {
+   "fieldname": "defects",
+   "fieldtype": "Table",
+   "label": "Defect Breakdown",
+   "options": "Garment Line Defect Detail"
+  },
+  {
+   "fieldname": "section_rework",
+   "fieldtype": "Section Break",
+   "label": "Rework & Sign-Off"
+  },
+  {
+   "fieldname": "rework_notes",
+   "fieldtype": "Small Text",
+   "label": "Rework Routing Notes"
+  },
+  {
+   "fieldname": "inspector",
+   "fieldtype": "Link",
+   "label": "Inspector",
+   "options": "User"
+  },
+  {
+   "fieldname": "amended_from",
+   "fieldtype": "Link",
+   "label": "Amended From",
+   "options": "Garment Line QC",
+   "read_only": 1
+  }
+ ],
+ "is_submittable": 1,
+ "links": [],
+ "modified": "2026-11-18 11:10:00.000000",
+ "modified_by": "Administrator",
+ "module": "Garment Quality and AQL",
+ "name": "Garment Line QC",
+ "naming_rule": "By \"Naming Series\" field",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "cancel": 1,
+   "create": 1,
+   "delete": 1,
+   "read": 1,
+   "role": "System Manager",
+   "submit": 1,
+   "write": 1
+  },
+  {
+   "cancel": 0,
+   "create": 1,
+   "delete": 0,
+   "read": 1,
+   "role": "Quality Inspector",
+   "submit": 1,
+   "write": 1
+  }
+ ],
+ "row_format": "Dynamic",
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": []
+}

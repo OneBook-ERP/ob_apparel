@@ -1,20 +1,32 @@
 {
+ "actions": [],
+ "autoname": "naming_series:",
+ "creation": "2026-11-11 09:20:00.000000",
  "doctype": "DocType",
- "name": "CAPA",
- "module": "Garment Quality and AQL",
- "custom": 0,
- "is_submittable": 1,
- "istable": 0,
- "permissions": [
-  {
-   "role": "System Manager",
-   "read": 1,
-   "write": 1,
-   "create": 1,
-   "delete": 1,
-   "submit": 1,
-   "cancel": 1
-  }
+ "engine": "InnoDB",
+ "field_order": [
+  "naming_series",
+  "defect_reference",
+  "source_audit",
+  "department",
+  "root_cause_category",
+  "column_break_cp1",
+  "target_closure_date",
+  "target_resolution_date",
+  "status",
+  "closure_status",
+  "section_analysis",
+  "problem_statement",
+  "root_cause_analysis",
+  "action_plan",
+  "corrective_action",
+  "preventive_action",
+  "section_verification",
+  "verified_corrective_action",
+  "manager_signoff",
+  "manager_signoff_by",
+  "manager_signoff_date",
+  "amended_from"
  ],
  "fields": [
   {
@@ -25,18 +37,66 @@
    "reqd": 1
   },
   {
-   "fieldname": "source_audit",
+   "fieldname": "defect_reference",
    "fieldtype": "Data",
-   "label": "Source Audit",
-   "in_list_view": 1
+   "in_list_view": 1,
+   "label": "Defect Reference (Line QC / AQL Audit)"
   },
   {
+   "fieldname": "source_audit",
+   "fieldtype": "Data",
+   "label": "Source Audit"
+  },
+  {
+   "default": "Sewing Floor",
    "fieldname": "department",
    "fieldtype": "Select",
+   "in_list_view": 1,
    "label": "Department",
-   "options": "Sewing Floor\nCutting Room\nFinishing\nFabric Quality",
-   "default": "Sewing Floor",
-   "in_list_view": 1
+   "options": "Sewing Floor\nCutting Room\nFinishing\nFabric Quality"
+  },
+  {
+   "default": "Operator",
+   "fieldname": "root_cause_category",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "label": "Root Cause Category",
+   "options": "Machine\nOperator\nMaterial\nMethod\nEnvironment\nOther"
+  },
+  {
+   "fieldname": "column_break_cp1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "target_closure_date",
+   "fieldtype": "Date",
+   "in_list_view": 1,
+   "label": "Target Closure Date"
+  },
+  {
+   "fieldname": "target_resolution_date",
+   "fieldtype": "Date",
+   "label": "Target Resolution Date"
+  },
+  {
+   "default": "Open",
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "label": "Status",
+   "options": "Open\nIn Progress\nImplemented\nResolved\nClosed"
+  },
+  {
+   "default": "Open",
+   "fieldname": "closure_status",
+   "fieldtype": "Select",
+   "label": "Closure Status",
+   "options": "Open\nIn Progress\nImplemented\nResolved\nClosed"
+  },
+  {
+   "fieldname": "section_analysis",
+   "fieldtype": "Section Break",
+   "label": "Problem Analysis & Action Plan"
   },
   {
    "fieldname": "problem_statement",
@@ -51,6 +111,11 @@
    "reqd": 1
   },
   {
+   "fieldname": "action_plan",
+   "fieldtype": "Small Text",
+   "label": "Action Plan"
+  },
+  {
    "fieldname": "corrective_action",
    "fieldtype": "Small Text",
    "label": "Corrective Action",
@@ -63,17 +128,32 @@
    "reqd": 1
   },
   {
-   "fieldname": "target_resolution_date",
-   "fieldtype": "Date",
-   "label": "Target Resolution Date"
+   "fieldname": "section_verification",
+   "fieldtype": "Section Break",
+   "label": "Verification & Sign-off"
   },
   {
-   "fieldname": "status",
-   "fieldtype": "Select",
-   "label": "Status",
-   "options": "Open\nIn Progress\nImplemented\nClosed",
-   "default": "Open",
-   "in_list_view": 1
+   "fieldname": "verified_corrective_action",
+   "fieldtype": "Small Text",
+   "label": "Verified Corrective Action"
+  },
+  {
+   "default": "0",
+   "fieldname": "manager_signoff",
+   "fieldtype": "Check",
+   "in_list_view": 1,
+   "label": "Manager Sign-off"
+  },
+  {
+   "fieldname": "manager_signoff_by",
+   "fieldtype": "Link",
+   "label": "Manager Signed By",
+   "options": "User"
+  },
+  {
+   "fieldname": "manager_signoff_date",
+   "fieldtype": "Date",
+   "label": "Manager Sign-off Date"
   },
   {
    "fieldname": "amended_from",
@@ -83,6 +163,36 @@
    "read_only": 1
   }
  ],
- "autoname": "naming_series:",
- "naming_rule": "By \"Naming Series\" field"
+ "is_submittable": 1,
+ "links": [],
+ "modified": "2026-11-18 11:15:00.000000",
+ "modified_by": "Administrator",
+ "module": "Garment Quality and AQL",
+ "name": "CAPA",
+ "naming_rule": "By \"Naming Series\" field",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "cancel": 1,
+   "create": 1,
+   "delete": 1,
+   "read": 1,
+   "role": "System Manager",
+   "submit": 1,
+   "write": 1
+  },
+  {
+   "cancel": 0,
+   "create": 1,
+   "delete": 0,
+   "read": 1,
+   "role": "Quality Inspector",
+   "submit": 1,
+   "write": 1
+  }
+ ],
+ "row_format": "Dynamic",
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": []
 }

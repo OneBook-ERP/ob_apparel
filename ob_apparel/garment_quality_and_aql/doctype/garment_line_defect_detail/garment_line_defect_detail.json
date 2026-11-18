@@ -1,0 +1,58 @@
+{
+ "actions": [],
+ "creation": "2026-11-18 11:10:00.000000",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "defect_type",
+  "zone_location",
+  "defect_count",
+  "rework_action"
+ ],
+ "fields": [
+  {
+   "fieldname": "defect_type",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "label": "Defect Type",
+   "options": "Skip Stitch\nBroken Stitch\nOpen Seam\nShading\nOil Stain\nPuckering\nRaw Edge\nLoose Thread\nOther",
+   "reqd": 1
+  },
+  {
+   "fieldname": "zone_location",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "label": "Zone / Location",
+   "options": "Front\nBack\nCollar\nSleeve\nCuff\nPocket\nHem\nWaistband\nSeam\nBody",
+   "reqd": 1
+  },
+  {
+   "default": "1",
+   "fieldname": "defect_count",
+   "fieldtype": "Int",
+   "in_list_view": 1,
+   "label": "Defect Count",
+   "reqd": 1
+  },
+  {
+   "fieldname": "rework_action",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Rework Action"
+  }
+ ],
+ "istable": 1,
+ "links": [],
+ "modified": "2026-11-18 11:10:00.000000",
+ "modified_by": "Administrator",
+ "module": "Garment Quality and AQL",
+ "name": "Garment Line Defect Detail",
+ "naming_rule": "Random",
+ "owner": "Administrator",
+ "permissions": [],
+ "row_format": "Dynamic",
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": []
+}

@@ -891,6 +891,7 @@ def validate_garment_wash_shrinkage(measured_shrinkage_pct: float, max_tolerance
     }
 
 
+
 def validate_finishing_piece_count(passed_pieces: int, rework_pieces: int = 0, work_order_qty: int = 0) -> dict:
     """
     Excel Row 307: Validate finished piece count against work order total.
@@ -918,6 +919,157 @@ def validate_finishing_piece_count(passed_pieces: int, rework_pieces: int = 0, w
         "total_finished": total_finished,
         "ready_to_pack_qty": passed
     }
+
+
+# =========================================================================
+# TM10: Garment Quality & AQL (Excel Rows 310-318) Pure Math Functions
+# =========================================================================
+
+def validate_garment_line_qc_balance(inspected_pieces: int, passed_pieces: int, rejected_pieces: int = 0) -> dict:
+    """
+    Excel Row 310, 311:
+    Passed pieces plus rejected pieces must equal total inspected pieces.
+    Defect percentage calculates automatically: (rejected / inspected) * 100.
+    """
+    inspected = int(inspected_pieces or 0)
+    passed = int(passed_pieces or 0)
+    rejected = int(rejected_pieces or 0)
+
+    if inspected <= 0:
+        frappe.throw(_("Inspected Pieces must be greater than zero."))
+    if passed < 0:
+        frappe.throw(_("Passed Pieces cannot be negative."))
+    if rejected < 0:
+        frappe.throw(_("Rejected Pieces cannot be negative."))
+
+    if (passed + rejected) != inspected:
+        frappe.throw(
+            _("Mass-Balance Mismatch in Garment Line QC: Passed pieces ({0}) + Rejected pieces ({1}) = {2}, which must equal Total Inspected pieces ({3}).").format(
+                passed, rejected, passed + rejected, inspected
+            )
+        )
+
+    defect_rate_pct = round((flt(rejected) / flt(inspected)) * 100.0, 2)
+
+    return {
+        "inspected_pieces": inspected,
+        "passed_pieces": passed,
+        "rejected_pieces": rejected,
+        "defect_rate_pct": defect_rate_pct,
+        "pass_rate_pct": round(100.0 - defect_rate_pct, 2),
+        "is_balanced": True,
+    }
+
+
+def lookup_iso_aql_2_5_sample_size(lot_quantity: int, inspection_level: str = "General Level II") -> dict:
+    """
+    Excel Row 313, 314:
+    ISO 2859-1 / ANSI/ASQ Z1.4 Normal Single Sampling Standard for AQL 2.5 (General Level II).
+    Returns sample_size, allowed_major_defects (Ac), and rejection limit (Re).
+    """
+    lot = int(lot_quantity or 0)
+    if lot <= 0:
+        frappe.throw(_("Lot Quantity must be greater than zero to determine AQL sample size."))
+
+    # ANSI/ASQ Z1.4 Normal Single Sampling Table for AQL 2.5 (Level II)
+    # Range: (min_qty, max_qty, sample_size, Ac, Re, code_letter)
+    aql_table = [
+        (1, 8, min(lot, 2), 0, 1, "A"),
+        (9, 15, min(lot, 3), 0, 1, "B"),
+        (16, 25, min(lot, 5), 0, 1, "C"),
+        (26, 50, min(lot, 8), 0, 1, "D"),
+        (51, 90, min(lot, 13), 1, 2, "E"),
+        (91, 150, min(lot, 20), 1, 2, "F"),
+        (151, 280, min(lot, 32), 2, 3, "G"),
+        (281, 500, min(lot, 50), 3, 4, "H"),
+        (501, 1200, min(lot, 80), 5, 6, "J"),
+        (1201, 3200, min(lot, 125), 7, 8, "K"),
+        (3201, 10000, min(lot, 200), 10, 11, "L"),
+        (10001, 35000, min(lot, 315), 14, 15, "M"),
+        (35001, 150000, min(lot, 500), 21, 22, "N"),
+        (150001, 500000, min(lot, 800), 21, 22, "P"),
+        (500001, 999999999, min(lot, 1250), 21, 22, "Q"),
+    ]
+
+    for min_q, max_q, sample, ac, re, code in aql_table:
+        if min_q <= lot <= max_q:
+            return {
+                "lot_quantity": lot,
+                "inspection_level": inspection_level,
+                "code_letter": code,
+                "sample_size": sample,
+                "allowed_major_defects": ac,
+                "rejection_defects": re,
+            }
+
+    # Fallback to level max
+    return {
+        "lot_quantity": lot,
+        "inspection_level": inspection_level,
+        "code_letter": "Q",
+        "sample_size": min(lot, 1250),
+        "allowed_major_defects": 21,
+        "rejection_defects": 22,
+    }
+
+
+def evaluate_aql_audit_decision(
+    critical_defects: int,
+    major_defects: int,
+    allowed_major_defects: int,
+    minor_defects: int = 0
+) -> dict:
+    """
+    Excel Row 313, 315:
+    Audit Decision & Commercial Gate Release:
+    Hard Gate: If critical > 0 or major > allowed_major_defects, audit fails and carton packing status locks as 'Quarantine Hold'.
+    """
+    crit = int(critical_defects or 0)
+    maj = int(major_defects or 0)
+    allowed = int(allowed_major_defects or 0)
+    minor = int(minor_defects or 0)
+
+    if crit > 0 or maj > allowed:
+        decision = "Fail"
+        gate_status = "Gate G7 Rejected"
+        carton_packing_status = "Quarantine Hold"
+    else:
+        decision = "Pass"
+        gate_status = "Gate G7 Cleared"
+        carton_packing_status = "Passed for Export"
+
+    return {
+        "critical_defects": crit,
+        "major_defects": maj,
+        "allowed_major_defects": allowed,
+        "minor_defects": minor,
+        "aql_decision": decision,
+        "gate_g7_status": gate_status,
+        "carton_packing_status": carton_packing_status,
+        "is_passed": decision == "Pass"
+    }
+
+
+def validate_capa_target_closure_date(target_closure_date, reference_date=None) -> bool:
+    """
+    Excel Row 316, 317:
+    Target closure date must be in the future.
+    """
+    if not target_closure_date:
+        frappe.throw(_("Target Closure Date is required for CAPA ticket."))
+
+    from frappe.utils import getdate, nowdate
+    target = getdate(target_closure_date)
+    ref = getdate(reference_date or nowdate())
+
+    if target <= ref:
+        frappe.throw(
+            _("Invalid CAPA Target Date: Target closure date ({0}) must be in the future (strictly after {1}).").format(
+                target, ref
+            )
+        )
+    return True
+
 
 
 

@@ -9,15 +9,21 @@
   "audit_date",
   "style",
   "buyer_po",
+  "shipment_order",
+  "packing_carton",
+  "total_order_cartons",
+  "sampled_cartons",
   "lot_quantity",
   "inspection_level",
   "sample_size",
+  "sampled_pieces",
   "critical_defects",
   "major_defects",
   "minor_defects",
   "allowed_major_defects",
   "aql_decision",
   "gate_g7_status",
+  "carton_packing_status",
   "auto_created_capa",
   "amended_from"
  ],
@@ -51,10 +57,33 @@
    "label": "Buyer PO / Order"
   },
   {
+   "fieldname": "shipment_order",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Shipment Order"
+  },
+  {
+   "fieldname": "packing_carton",
+   "fieldtype": "Data",
+   "label": "Packing Carton / Shipment Batch"
+  },
+  {
+   "default": "0",
+   "fieldname": "total_order_cartons",
+   "fieldtype": "Int",
+   "label": "Total Order Cartons"
+  },
+  {
+   "default": "0",
+   "fieldname": "sampled_cartons",
+   "fieldtype": "Int",
+   "label": "Sampled Cartons"
+  },
+  {
    "fieldname": "lot_quantity",
    "fieldtype": "Int",
    "in_list_view": 1,
-   "label": "Lot Quantity",
+   "label": "Lot Quantity (Pieces)",
    "reqd": 1
   },
   {
@@ -70,6 +99,11 @@
    "in_list_view": 1,
    "label": "Sample Size",
    "reqd": 1
+  },
+  {
+   "fieldname": "sampled_pieces",
+   "fieldtype": "Int",
+   "label": "Sampled Pieces"
   },
   {
    "default": "0",
@@ -92,7 +126,7 @@
    "label": "Minor Defects"
   },
   {
-   "default": "5",
+   "default": "0",
    "fieldname": "allowed_major_defects",
    "fieldtype": "Int",
    "label": "Allowed Major (Ac)"
@@ -113,6 +147,15 @@
    "read_only": 1
   },
   {
+   "default": "Pending",
+   "fieldname": "carton_packing_status",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "label": "Carton Packing Status",
+   "options": "Pending\nPassed for Export\nQuarantine Hold",
+   "read_only": 1
+  },
+  {
    "fieldname": "auto_created_capa",
    "fieldtype": "Link",
    "label": "Auto-Created CAPA",
@@ -129,7 +172,7 @@
  ],
  "is_submittable": 1,
  "links": [],
- "modified": "2026-11-11 17:29:20.707783",
+ "modified": "2026-11-18 11:15:00.000000",
  "modified_by": "Administrator",
  "module": "Garment Quality and AQL",
  "name": "AQL Inspection Audit",

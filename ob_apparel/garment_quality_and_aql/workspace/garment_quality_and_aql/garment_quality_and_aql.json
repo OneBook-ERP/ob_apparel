@@ -1,7 +1,7 @@
 {
  "app": "ob_apparel",
  "charts": [],
- "content": "[{\"id\": \"hd01\", \"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h4\\\"><b>Garment Quality & AQL</b></span>\", \"col\": 12}}, {\"id\": \"sc01\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"AQL Inspection Audit\", \"col\": 3}}, {\"id\": \"sc02\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Garment Inspection\", \"col\": 3}}, {\"id\": \"sc03\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"CAPA Actions\", \"col\": 3}}, {\"id\": \"sc04\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Inspection Hold\", \"col\": 3}}, {\"id\": \"sp01\", \"type\": \"spacer\", \"data\": {\"col\": 12}}, {\"id\": \"cd01\", \"type\": \"card\", \"data\": {\"card_name\": \"Standards\", \"col\": 6}}, {\"id\": \"cd02\", \"type\": \"card\", \"data\": {\"card_name\": \"Floor Audits\", \"col\": 6}}]",
+ "content": "[{\"id\": \"hd01\", \"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h4\\\"><b>Garment Quality & AQL</b></span>\", \"col\": 12}}, {\"id\": \"sc01\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Garment Line QC\", \"col\": 3}}, {\"id\": \"sc02\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"AQL Inspection Audit\", \"col\": 3}}, {\"id\": \"sc03\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"CAPA\", \"col\": 3}}, {\"id\": \"sc04\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"AQL Level Master\", \"col\": 3}}, {\"id\": \"sp01\", \"type\": \"spacer\", \"data\": {\"col\": 12}}, {\"id\": \"cd01\", \"type\": \"card\", \"data\": {\"card_name\": \"Floor Audits & Line QC\", \"col\": 6}}, {\"id\": \"cd02\", \"type\": \"card\", \"data\": {\"card_name\": \"Quality Standards\", \"col\": 6}}]",
  "creation": "2026-11-11 08:30:00.000000",
  "custom_blocks": [],
  "docstatus": 0,
@@ -16,35 +16,7 @@
   {
    "hidden": 0,
    "is_query_report": 0,
-   "label": "Standards",
-   "link_count": 2,
-   "onboard": 0,
-   "type": "Card Break"
-  },
-  {
-   "hidden": 0,
-   "is_query_report": 0,
-   "label": "AQL Level Master",
-   "link_count": 0,
-   "link_to": "AQL Level Master",
-   "link_type": "DocType",
-   "onboard": 0,
-   "type": "Link"
-  },
-  {
-   "hidden": 0,
-   "is_query_report": 0,
-   "label": "Defect Classification",
-   "link_count": 0,
-   "link_to": "Defect Classification",
-   "link_type": "DocType",
-   "onboard": 0,
-   "type": "Link"
-  },
-  {
-   "hidden": 0,
-   "is_query_report": 0,
-   "label": "Floor Audits",
+   "label": "Floor Audits & Line QC",
    "link_count": 4,
    "onboard": 0,
    "type": "Card Break"
@@ -52,9 +24,9 @@
   {
    "hidden": 0,
    "is_query_report": 0,
-   "label": "Garment Inspection",
+   "label": "Garment Line QC",
    "link_count": 0,
-   "link_to": "Garment Inspection",
+   "link_to": "Garment Line QC",
    "link_type": "DocType",
    "onboard": 0,
    "type": "Link"
@@ -82,15 +54,43 @@
   {
    "hidden": 0,
    "is_query_report": 0,
-   "label": "Inspection Hold",
+   "label": "Garment Inspection",
    "link_count": 0,
-   "link_to": "Inspection Hold",
+   "link_to": "Garment Inspection",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Quality Standards",
+   "link_count": 2,
+   "onboard": 0,
+   "type": "Card Break"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "AQL Level Master",
+   "link_count": 0,
+   "link_to": "AQL Level Master",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Defect Classification",
+   "link_count": 0,
+   "link_to": "Defect Classification",
    "link_type": "DocType",
    "onboard": 0,
    "type": "Link"
   }
  ],
- "modified": "2026-11-11 08:30:00.000000",
+ "modified": "2026-11-18 11:20:00.000000",
  "modified_by": "Administrator",
  "module": "Garment Quality and AQL",
  "name": "Garment Quality and AQL",
@@ -105,33 +105,33 @@
  "sequence_id": 2.0,
  "shortcuts": [
   {
+   "color": "Green",
+   "doc_view": "List",
+   "label": "Garment Line QC",
+   "link_to": "Garment Line QC",
+   "type": "DocType"
+  },
+  {
+   "color": "Blue",
+   "doc_view": "List",
    "label": "AQL Inspection Audit",
    "link_to": "AQL Inspection Audit",
-   "type": "DocType",
-   "color": "Blue",
-   "doc_view": "List"
+   "type": "DocType"
   },
   {
-   "label": "Garment Inspection",
-   "link_to": "Garment Inspection",
-   "type": "DocType",
-   "color": "Green",
-   "doc_view": "List"
-  },
-  {
-   "label": "CAPA Actions",
-   "link_to": "CAPA",
-   "type": "DocType",
    "color": "Purple",
-   "doc_view": "List"
+   "doc_view": "List",
+   "label": "CAPA",
+   "link_to": "CAPA",
+   "type": "DocType"
   },
   {
-   "label": "Inspection Hold",
-   "link_to": "Inspection Hold",
-   "type": "DocType",
-   "color": "Red",
-   "doc_view": "List"
+   "color": "Grey",
+   "doc_view": "List",
+   "label": "AQL Level Master",
+   "link_to": "AQL Level Master",
+   "type": "DocType"
   }
  ],
- "title": "Garment Quality"
+ "title": "Garment Quality and AQL"
 }
