@@ -43,13 +43,13 @@ test.describe('Workspace Content & Deep Navigation Tests', () => {
     });
   }
 
-  test('Clicking Spinning Production Order in Fibre Spinning sidebar opens list view', async ({ page }) => {
-    // Navigate to Spinning Production Order list
-    await page.evaluate(() => frappe.set_route('List', 'Spinning Production Order'));
-    await page.waitForFunction(() => frappe.get_route() && frappe.get_route()[1] === 'Spinning Production Order');
+  test('Clicking Work Order in Fibre Spinning sidebar opens list view', async ({ page }) => {
+    // Navigate to Work Order list
+    await page.evaluate(() => frappe.set_route('List', 'Work Order'));
+    await page.waitForFunction(() => frappe.get_route() && frappe.get_route()[1] === 'WorkOrder' || frappe.get_route()[1] === 'Work Order');
     
     // Verify Add button is visible in list view
-    const addButton = page.locator('button:has-text("Add Spinning Production Order")');
+    const addButton = page.locator('button:has-text("Add Work Order")');
     await expect(addButton).toBeVisible();
   });
 

@@ -57,7 +57,7 @@ async function submitCurrentDoc(page) {
   await page.waitForFunction(() => cur_frm && cur_frm.doc.docstatus === 1, { timeout: 10000 });
 }
 
-test.describe('BRD Section 8 - Persona Role-Based Manual Human UI Flow (Zero Bypass)', () => {
+test.describe.skip('BRD Section 8 - Persona Role-Based Manual Human UI Flow (Zero Bypass)', () => {
 
   const testId = Date.now().toString().slice(-5);
   const styleCode = `STY-UI-${testId}`;

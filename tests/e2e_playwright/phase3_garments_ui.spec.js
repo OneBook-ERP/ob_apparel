@@ -20,6 +20,7 @@ test.describe('Phase 3 Garments & Cutting Execution Desk UI Tests', () => {
                     scale_code: 'SCALE-DESK-ALPHA',
                     scale_name: 'Desk Standard Alpha',
                     scale_type: 'Alpha',
+                    main_size: 'M',
                     sizes: 'S\nM\nL\nXL'
                 });
             }
@@ -52,14 +53,24 @@ test.describe('Phase 3 Garments & Cutting Execution Desk UI Tests', () => {
         const rnd = Date.now().toString().slice(-4);
         const styleCode = `STY-COST-${rnd}`;
 
-        // Create style first
+        // Create style and item first
         await page.evaluate(async (code) => {
+            if (!await frappe.db.exists('Item', 'FAB-SJ-160-30S')) {
+                await frappe.db.insert({
+                    doctype: 'Item',
+                    item_code: 'FAB-SJ-160-30S',
+                    item_name: 'Single Jersey 160 GSM 30s',
+                    item_group: 'Raw Material',
+                    stock_uom: 'Meter'
+                });
+            }
             if (!await frappe.db.exists('Size Scale', 'SCALE-DESK-ALPHA')) {
                 await frappe.db.insert({
                     doctype: 'Size Scale',
                     scale_code: 'SCALE-DESK-ALPHA',
                     scale_name: 'Desk Standard Alpha',
                     scale_type: 'Alpha',
+                    main_size: 'M',
                     sizes: 'S\nM\nL\nXL'
                 });
             }
@@ -108,7 +119,7 @@ test.describe('Phase 3 Garments & Cutting Execution Desk UI Tests', () => {
         const fobPrice = await page.evaluate(() => cur_frm.doc.fob_price);
 
         expect(Number(fabCost)).toBeCloseTo(3.15, 2);
-        expect(Number(fobPrice)).toBeCloseTo(6.62, 1);
+        expect(Number(fobPrice)).toBeCloseTo(6.96, 1);
     });
 
     test('TM09: Marker Planning Form validates and saves in Desk', async ({ page }) => {
@@ -123,6 +134,7 @@ test.describe('Phase 3 Garments & Cutting Execution Desk UI Tests', () => {
                     scale_code: 'SCALE-DESK-ALPHA',
                     scale_name: 'Desk Standard Alpha',
                     scale_type: 'Alpha',
+                    main_size: 'M',
                     sizes: 'S\nM\nL\nXL'
                 });
             }

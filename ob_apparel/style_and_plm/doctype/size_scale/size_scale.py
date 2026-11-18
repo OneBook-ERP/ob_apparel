@@ -14,8 +14,16 @@ class SizeScale(Document):
 		# Sync from text if child table empty
 		if (not self.size_scale_items) and self.sizes:
 			lines = [s.strip() for s in self.sizes.splitlines() if s.strip()]
+			chosen_main = self.main_size.strip() if self.main_size else None
+			if not chosen_main:
+				if "M" in lines:
+					chosen_main = "M"
+				elif lines:
+					chosen_main = lines[len(lines) // 2]
+				self.main_size = chosen_main
+
 			for sz in lines:
-				is_main = 1 if (self.main_size and self.main_size.strip() == sz) else 0
+				is_main = 1 if (chosen_main and chosen_main == sz) else 0
 				self.append("size_scale_items", {
 					"size_name": sz,
 					"is_main_size": is_main,

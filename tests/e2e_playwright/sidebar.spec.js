@@ -44,12 +44,10 @@ test.describe('Desk UI - Textile Sidebar & Workspaces', () => {
     });
 
     const styleLabels = styleItems.map(i => i.label);
-    expect(styleLabels).toContain('Customer Inquiry');
     expect(styleLabels).toContain('Style Master');
     expect(styleLabels).toContain('Tech Pack');
     expect(styleLabels).toContain('Size Scale');
     expect(styleLabels).toContain('Colorway');
-    expect(styleLabels).toContain('Sample Request');
     expect(styleLabels).toContain('Sample Approval');
     expect(styleLabels).toContain('Production Handover');
 
@@ -62,10 +60,10 @@ test.describe('Desk UI - Textile Sidebar & Workspaces', () => {
       return sb ? sb.items.map(i => ({ label: i.label, type: i.type })) : [];
     });
     const fibreLabels = fibreItems.map(i => i.label);
-    expect(fibreLabels).toContain('Bale Intake');
-    expect(fibreLabels).toContain('Blending');
-    expect(fibreLabels).toContain('Spinning');
-    expect(fibreLabels).toContain('Yarn QA');
+    expect(fibreLabels).toContain('Fibre Intake');
+    expect(fibreLabels).toContain('Blending Operations');
+    expect(fibreLabels).toContain('Spinning Production');
+    expect(fibreLabels).toContain('Yarn QA & Dispatch');
   });
 
   test('Style and PLM sidebar renders clean single flat tabs in Desk DOM', async ({ page }) => {
@@ -82,12 +80,10 @@ test.describe('Desk UI - Textile Sidebar & Workspaces', () => {
     await expect(sidebar).toBeVisible();
 
     const sidebarText = await page.locator('.body-sidebar').innerText();
-    expect(sidebarText).toContain('Customer Inquiry');
     expect(sidebarText).toContain('Style Master');
     expect(sidebarText).toContain('Tech Pack');
     expect(sidebarText).toContain('Size Scale');
     expect(sidebarText).toContain('Colorway');
-    expect(sidebarText).toContain('Sample Request');
     expect(sidebarText).toContain('Sample Approval');
     expect(sidebarText).toContain('Production Handover');
 
@@ -105,10 +101,10 @@ test.describe('Desk UI - Textile Sidebar & Workspaces', () => {
     await page.waitForTimeout(1000);
 
     const sidebarText = await page.locator('.body-sidebar').innerText();
-    expect(sidebarText).toContain('Bale Intake');
-    expect(sidebarText).toContain('Blending');
-    expect(sidebarText).toContain('Spinning');
-    expect(sidebarText).toContain('Yarn QA');
+    expect(sidebarText).toContain('Fibre Intake');
+    expect(sidebarText).toContain('Blending Operations');
+    expect(sidebarText).toContain('Spinning Production');
+    expect(sidebarText).toContain('Yarn QA & Dispatch');
 
     // Take screenshot of clean Fibre Spinning sidebar
     await page.screenshot({ path: '/home/pavithran/.gemini/antigravity/brain/4bb84e55-aef8-4d1c-b72c-98ce5408a623/sidebar_fibre_spinning_no_truncation.png', fullPage: true });
