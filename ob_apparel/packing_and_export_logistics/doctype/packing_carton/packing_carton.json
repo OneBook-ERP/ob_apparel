@@ -1,0 +1,202 @@
+{
+ "actions": [],
+ "autoname": "naming_series:",
+ "creation": "2026-11-18 11:30:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "naming_series",
+  "carton_number",
+  "packing_date",
+  "sales_order",
+  "work_order",
+  "style",
+  "color",
+  "size",
+  "column_break_pk1",
+  "cut_bundle",
+  "qc_status",
+  "pieces_per_carton",
+  "available_passed_qty",
+  "gross_weight_kg",
+  "net_weight_kg",
+  "status",
+  "section_packer",
+  "packed_by",
+  "carton_barcode",
+  "export_shipment",
+  "amended_from"
+ ],
+ "fields": [
+  {
+   "fieldname": "naming_series",
+   "fieldtype": "Select",
+   "label": "Series",
+   "options": "CTN-.YYYY.-.#####",
+   "reqd": 1
+  },
+  {
+   "fieldname": "carton_number",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Carton Number",
+   "reqd": 1
+  },
+  {
+   "default": "Today",
+   "fieldname": "packing_date",
+   "fieldtype": "Date",
+   "in_list_view": 1,
+   "label": "Packing Date",
+   "reqd": 1
+  },
+  {
+   "fieldname": "sales_order",
+   "fieldtype": "Link",
+   "label": "Sales Order",
+   "options": "Sales Order"
+  },
+  {
+   "fieldname": "work_order",
+   "fieldtype": "Link",
+   "label": "Work Order",
+   "options": "Work Order"
+  },
+  {
+   "fieldname": "style",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Style",
+   "options": "Style Master",
+   "reqd": 1
+  },
+  {
+   "fieldname": "color",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Color"
+  },
+  {
+   "fieldname": "size",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Size"
+  },
+  {
+   "fieldname": "column_break_pk1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "cut_bundle",
+   "fieldtype": "Link",
+   "label": "Cut Bundle",
+   "options": "Cut Bundle"
+  },
+  {
+   "default": "QC Passed",
+   "fieldname": "qc_status",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "label": "QC Status",
+   "options": "QC Passed\nQC Hold\nQC Reject\nQuarantine Hold"
+  },
+  {
+   "default": "0",
+   "fieldname": "pieces_per_carton",
+   "fieldtype": "Int",
+   "in_list_view": 1,
+   "label": "Carton Quantity (Pieces)",
+   "reqd": 1
+  },
+  {
+   "default": "0",
+   "fieldname": "available_passed_qty",
+   "fieldtype": "Int",
+   "label": "Available Passed Qty"
+  },
+  {
+   "default": "0.0",
+   "fieldname": "gross_weight_kg",
+   "fieldtype": "Float",
+   "label": "Gross Weight (kg)"
+  },
+  {
+   "default": "0.0",
+   "fieldname": "net_weight_kg",
+   "fieldtype": "Float",
+   "label": "Net Weight (kg)"
+  },
+  {
+   "allow_on_submit": 1,
+   "default": "Open",
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "label": "Status",
+   "options": "Open\nClosed\nPassed for Export\nQuarantine Hold"
+  },
+  {
+   "fieldname": "section_packer",
+   "fieldtype": "Section Break",
+   "label": "Packer Sign-Off & Tracking"
+  },
+  {
+   "fieldname": "packed_by",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Packed By (Employee / User)",
+   "options": "User"
+  },
+  {
+   "fieldname": "carton_barcode",
+   "fieldtype": "Data",
+   "label": "Carton Barcode",
+   "read_only": 1
+  },
+  {
+   "allow_on_submit": 1,
+   "fieldname": "export_shipment",
+   "fieldtype": "Data",
+   "label": "Export Shipment Reference"
+  },
+  {
+   "fieldname": "amended_from",
+   "fieldtype": "Link",
+   "label": "Amended From",
+   "options": "Packing Carton",
+   "read_only": 1
+  }
+ ],
+ "is_submittable": 1,
+ "links": [],
+ "modified": "2026-11-18 11:30:00.000000",
+ "modified_by": "Administrator",
+ "module": "Packing and Export Logistics",
+ "name": "Packing Carton",
+ "naming_rule": "By \"Naming Series\" field",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "cancel": 1,
+   "create": 1,
+   "delete": 1,
+   "read": 1,
+   "role": "System Manager",
+   "submit": 1,
+   "write": 1
+  },
+  {
+   "cancel": 0,
+   "create": 1,
+   "delete": 0,
+   "read": 1,
+   "role": "Stock Manager",
+   "submit": 1,
+   "write": 1
+  }
+ ],
+ "row_format": "Dynamic",
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": []
+}

@@ -1,7 +1,7 @@
 {
  "app": "ob_apparel",
  "charts": [],
- "content": "[{\"id\": \"hd01\", \"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h4\\\"><b>Packing & Export Logistics</b></span>\", \"col\": 12}}, {\"id\": \"sc02\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Commercial Invoice\", \"col\": 3}}, {\"id\": \"sc03\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Carton Packing\", \"col\": 3}}, {\"id\": \"sc04\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Container Stuffing\", \"col\": 3}}, {\"id\": \"sp01\", \"type\": \"spacer\", \"data\": {\"col\": 12}}, {\"id\": \"cd01\", \"type\": \"card\", \"data\": {\"card_name\": \"Packing Operations\", \"col\": 6}}, {\"id\": \"cd02\", \"type\": \"card\", \"data\": {\"card_name\": \"Export Shipping\", \"col\": 6}}]",
+ "content": "[{\"id\": \"hd01\", \"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h4\\\"><b>Packing & Export Logistics</b></span>\", \"col\": 12}}, {\"id\": \"sc01\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Packing Carton\", \"col\": 3}}, {\"id\": \"sc02\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Export Shipment\", \"col\": 3}}, {\"id\": \"sc03\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Export Packing List\", \"col\": 3}}, {\"id\": \"sc04\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Export Document Checklist\", \"col\": 3}}, {\"id\": \"sp01\", \"type\": \"spacer\", \"data\": {\"col\": 12}}, {\"id\": \"cd01\", \"type\": \"card\", \"data\": {\"card_name\": \"Carton Packing Operations\", \"col\": 6}}, {\"id\": \"cd02\", \"type\": \"card\", \"data\": {\"card_name\": \"Export Logistics & Customs\", \"col\": 6}}]",
  "creation": "2026-11-11 08:30:00.000000",
  "custom_blocks": [],
  "docstatus": 0,
@@ -16,7 +16,25 @@
   {
    "hidden": 0,
    "is_query_report": 0,
-   "label": "Packing Operations",
+   "label": "Carton Packing Operations",
+   "link_count": 2,
+   "onboard": 0,
+   "type": "Card Break"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Packing Carton",
+   "link_count": 0,
+   "link_to": "Packing Carton",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Export Logistics & Customs",
    "link_count": 3,
    "onboard": 0,
    "type": "Card Break"
@@ -24,13 +42,35 @@
   {
    "hidden": 0,
    "is_query_report": 0,
-   "label": "Export Shipping",
-   "link_count": 4,
+   "label": "Export Shipment",
+   "link_count": 0,
+   "link_to": "Export Shipment",
+   "link_type": "DocType",
    "onboard": 0,
-   "type": "Card Break"
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Export Packing List",
+   "link_count": 0,
+   "link_to": "Export Packing List",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Export Document Checklist",
+   "link_count": 0,
+   "link_to": "Export Document Checklist",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
   }
  ],
- "modified": "2026-11-11 08:30:00.000000",
+ "modified": "2026-11-18 11:30:00.000000",
  "modified_by": "Administrator",
  "module": "Packing and Export Logistics",
  "name": "Packing and Export Logistics",
@@ -43,6 +83,35 @@
   }
  ],
  "sequence_id": 2.0,
- "shortcuts": [],
- "title": "Packing & Export"
+ "shortcuts": [
+  {
+   "color": "Green",
+   "doc_view": "List",
+   "label": "Packing Carton",
+   "link_to": "Packing Carton",
+   "type": "DocType"
+  },
+  {
+   "color": "Blue",
+   "doc_view": "List",
+   "label": "Export Shipment",
+   "link_to": "Export Shipment",
+   "type": "DocType"
+  },
+  {
+   "color": "Purple",
+   "doc_view": "List",
+   "label": "Export Packing List",
+   "link_to": "Export Packing List",
+   "type": "DocType"
+  },
+  {
+   "color": "Red",
+   "doc_view": "List",
+   "label": "Export Document Checklist",
+   "link_to": "Export Document Checklist",
+   "type": "DocType"
+  }
+ ],
+ "title": "Packing and Export Logistics"
 }

@@ -1071,6 +1071,104 @@ def validate_capa_target_closure_date(target_closure_date, reference_date=None) 
     return True
 
 
+# =========================================================================
+# TM11: Packing & Shipping (Excel Rows 188-197) Pure Math & Gate Functions
+# =========================================================================
+
+def validate_packing_carton_quality_gate(qc_status: str) -> bool:
+    """
+    Excel Row 189: Enforce quality gate: system blocks packing if selected lot is in Hold or Reject status.
+    System strictly prevents packing of Hold or Reject garments.
+    """
+    status = (qc_status or "").strip().lower()
+    if status in ("hold", "reject", "qc hold", "qc reject", "rejected", "quarantine hold"):
+        frappe.throw(
+            _("Quality Gate Blocked: Cannot box garments into export carton. Lot status '{0}' is not approved. Only QC-passed garments can be boxed.").format(
+                qc_status
+            )
+        )
+    return True
+
+
+def validate_packing_carton_stock_balance(pieces_per_carton: int, available_passed_qty: int = 0) -> dict:
+    """
+    Excel Row 190: Enter carton piece quantity and verify it does not exceed available passed quantity.
+    """
+    pieces = int(pieces_per_carton or 0)
+    avail = int(available_passed_qty or 0)
+
+    if pieces <= 0:
+        frappe.throw(_("Carton piece quantity must be greater than zero."))
+
+    if avail > 0 and pieces > avail:
+        frappe.throw(
+            _("Stock Balance Exceeded: Carton quantity ({0}) exceeds available passed inventory ({1}).").format(
+                pieces, avail
+            )
+        )
+
+    return {
+        "pieces_per_carton": pieces,
+        "available_passed_qty": avail,
+        "remaining_passed_stock": max(0, avail - pieces),
+        "is_valid": True,
+    }
+
+
+def calculate_shipment_carton_totals(carton_items: list) -> dict:
+    """
+    Excel Row 194: Add packed cartons to the carton list; calculate total cartons and total shipment quantity.
+    """
+    if not carton_items:
+        return {"total_cartons": 0, "total_quantity_pieces": 0}
+
+    total_cartons = len(carton_items)
+    total_qty = 0
+    for c in carton_items:
+        # Handles dict or Document/child row object
+        if isinstance(c, dict):
+            qty = c.get("pieces") or c.get("quantity") or c.get("pieces_per_carton") or 0
+        else:
+            qty = getattr(c, "pieces", None) or getattr(c, "quantity", None) or getattr(c, "pieces_per_carton", 0)
+        total_qty += int(qty or 0)
+
+    return {
+        "total_cartons": total_cartons,
+        "total_quantity_pieces": total_qty
+    }
+
+
+def validate_export_compliance_readiness(
+    commercial_invoice_ready: bool,
+    packing_list_ready: bool,
+    certificate_of_origin_ready: bool,
+    bill_of_lading_ready: bool
+) -> dict:
+    """
+    Excel Row 195, 196:
+    Review document checklist (Commercial Invoice, Packing List, Certificate of Origin, Bill of Lading).
+    Validate readiness: block shipment status from changing to 'Ready' if mandatory documents are missing.
+    """
+    missing_docs = []
+    if not commercial_invoice_ready:
+        missing_docs.append("Commercial Invoice")
+    if not packing_list_ready:
+        missing_docs.append("Packing List")
+    if not certificate_of_origin_ready:
+        missing_docs.append("Certificate of Origin")
+    if not bill_of_lading_ready:
+        missing_docs.append("Bill of Lading")
+
+    is_compliant = len(missing_docs) == 0
+
+    return {
+        "is_compliant": is_compliant,
+        "missing_documents": missing_docs,
+        "readiness_status": "Ready for Export" if is_compliant else "Blocked - Mandatory Documents Missing"
+    }
+
+
+
 
 
 

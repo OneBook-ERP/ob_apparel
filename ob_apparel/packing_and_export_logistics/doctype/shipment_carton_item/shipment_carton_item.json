@@ -1,0 +1,79 @@
+{
+ "actions": [],
+ "creation": "2026-11-18 11:30:00.000000",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "carton",
+  "carton_number",
+  "style",
+  "color",
+  "size",
+  "pieces",
+  "gross_weight_kg"
+ ],
+ "fields": [
+  {
+   "fieldname": "carton",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Packing Carton",
+   "options": "Packing Carton",
+   "reqd": 1
+  },
+  {
+   "fieldname": "carton_number",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Carton Number"
+  },
+  {
+   "fieldname": "style",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Style",
+   "options": "Style Master"
+  },
+  {
+   "fieldname": "color",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Color"
+  },
+  {
+   "fieldname": "size",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Size"
+  },
+  {
+   "default": "0",
+   "fieldname": "pieces",
+   "fieldtype": "Int",
+   "in_list_view": 1,
+   "label": "Pieces",
+   "reqd": 1
+  },
+  {
+   "default": "0.0",
+   "fieldname": "gross_weight_kg",
+   "fieldtype": "Float",
+   "in_list_view": 1,
+   "label": "Gross Weight (kg)"
+  }
+ ],
+ "istable": 1,
+ "links": [],
+ "modified": "2026-11-18 11:30:00.000000",
+ "modified_by": "Administrator",
+ "module": "Packing and Export Logistics",
+ "name": "Shipment Carton Item",
+ "naming_rule": "Random",
+ "owner": "Administrator",
+ "permissions": [],
+ "row_format": "Dynamic",
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": []
+}

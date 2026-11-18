@@ -1,0 +1,223 @@
+{
+ "actions": [],
+ "autoname": "naming_series:",
+ "creation": "2026-11-18 11:30:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "naming_series",
+  "shipment_number",
+  "container_number",
+  "seal_number",
+  "sales_order",
+  "customer",
+  "column_break_sh1",
+  "destination_country",
+  "port_of_loading",
+  "port_of_discharge",
+  "bill_of_lading_number",
+  "status",
+  "compliance_status",
+  "section_cartons",
+  "total_cartons",
+  "total_shipment_pieces",
+  "total_gross_weight_kg",
+  "cartons",
+  "section_checklist",
+  "commercial_invoice_ready",
+  "commercial_invoice_number",
+  "packing_list_ready",
+  "certificate_of_origin_ready",
+  "bill_of_lading_ready",
+  "amended_from"
+ ],
+ "fields": [
+  {
+   "fieldname": "naming_series",
+   "fieldtype": "Select",
+   "label": "Series",
+   "options": "EXPSHIP-.YYYY.-.#####",
+   "reqd": 1
+  },
+  {
+   "fieldname": "shipment_number",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Shipment Number"
+  },
+  {
+   "fieldname": "container_number",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Container Number",
+   "reqd": 1
+  },
+  {
+   "fieldname": "seal_number",
+   "fieldtype": "Data",
+   "label": "Container Seal Number"
+  },
+  {
+   "fieldname": "sales_order",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Sales Order",
+   "options": "Sales Order"
+  },
+  {
+   "fieldname": "customer",
+   "fieldtype": "Link",
+   "label": "Customer / Buyer",
+   "options": "Customer"
+  },
+  {
+   "fieldname": "column_break_sh1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "destination_country",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Destination Country"
+  },
+  {
+   "fieldname": "port_of_loading",
+   "fieldtype": "Data",
+   "label": "Port of Loading"
+  },
+  {
+   "fieldname": "port_of_discharge",
+   "fieldtype": "Data",
+   "label": "Port of Discharge"
+  },
+  {
+   "fieldname": "bill_of_lading_number",
+   "fieldtype": "Data",
+   "label": "Bill of Lading No"
+  },
+  {
+   "default": "Draft",
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "label": "Status",
+   "options": "Draft\nReady\nIn Transit\nDelivered\nCancelled"
+  },
+  {
+   "default": "Pending Documents",
+   "fieldname": "compliance_status",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "label": "Export Compliance Status",
+   "options": "Pending Documents\nReady for Export",
+   "read_only": 1
+  },
+  {
+   "fieldname": "section_cartons",
+   "fieldtype": "Section Break",
+   "label": "Packed Cartons & Totals"
+  },
+  {
+   "default": "0",
+   "fieldname": "total_cartons",
+   "fieldtype": "Int",
+   "in_list_view": 1,
+   "label": "Total Cartons",
+   "read_only": 1
+  },
+  {
+   "default": "0",
+   "fieldname": "total_shipment_pieces",
+   "fieldtype": "Int",
+   "in_list_view": 1,
+   "label": "Total Shipment Pieces",
+   "read_only": 1
+  },
+  {
+   "default": "0.0",
+   "fieldname": "total_gross_weight_kg",
+   "fieldtype": "Float",
+   "label": "Total Gross Weight (kg)",
+   "read_only": 1
+  },
+  {
+   "fieldname": "cartons",
+   "fieldtype": "Table",
+   "label": "Carton Packing List",
+   "options": "Shipment Carton Item"
+  },
+  {
+   "fieldname": "section_checklist",
+   "fieldtype": "Section Break",
+   "label": "Export Documentation Checklist (Compliance Gate)"
+  },
+  {
+   "default": "0",
+   "fieldname": "commercial_invoice_ready",
+   "fieldtype": "Check",
+   "label": "Commercial Invoice Verified"
+  },
+  {
+   "fieldname": "commercial_invoice_number",
+   "fieldtype": "Data",
+   "label": "Commercial Invoice Reference"
+  },
+  {
+   "default": "0",
+   "fieldname": "packing_list_ready",
+   "fieldtype": "Check",
+   "label": "Packing List Verified"
+  },
+  {
+   "default": "0",
+   "fieldname": "certificate_of_origin_ready",
+   "fieldtype": "Check",
+   "label": "Certificate of Origin Verified"
+  },
+  {
+   "default": "0",
+   "fieldname": "bill_of_lading_ready",
+   "fieldtype": "Check",
+   "label": "Bill of Lading Verified"
+  },
+  {
+   "fieldname": "amended_from",
+   "fieldtype": "Link",
+   "label": "Amended From",
+   "options": "Export Shipment",
+   "read_only": 1
+  }
+ ],
+ "is_submittable": 1,
+ "links": [],
+ "modified": "2026-11-18 11:30:00.000000",
+ "modified_by": "Administrator",
+ "module": "Packing and Export Logistics",
+ "name": "Export Shipment",
+ "naming_rule": "By \"Naming Series\" field",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "cancel": 1,
+   "create": 1,
+   "delete": 1,
+   "read": 1,
+   "role": "System Manager",
+   "submit": 1,
+   "write": 1
+  },
+  {
+   "cancel": 0,
+   "create": 1,
+   "delete": 0,
+   "read": 1,
+   "role": "Stock Manager",
+   "submit": 1,
+   "write": 1
+  }
+ ],
+ "row_format": "Dynamic",
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": []
+}
