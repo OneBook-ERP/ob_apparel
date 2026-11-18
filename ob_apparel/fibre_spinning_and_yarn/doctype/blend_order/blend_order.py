@@ -16,3 +16,28 @@ class BlendOrder(Document):
 
     def on_submit(self):
         self.status = "Planned"
+
+@frappe.whitelist()
+def make_blend_issue(source_name, target_doc=None):
+    from frappe.model.mapper import get_mapped_doc
+
+    def set_missing_values(source, target):
+        target.blend_order = source.name
+        target.source_warehouse = source.warehouse
+
+    doclist = get_mapped_doc(
+        "Blend Order",
+        source_name,
+        {
+            "Blend Order": {
+                "doctype": "Blend Issue",
+                "field_map": {
+                    "name": "blend_order",
+                    "warehouse": "source_warehouse"
+                }
+            }
+        },
+        target_doc,
+        set_missing_values
+    )
+    return doclist

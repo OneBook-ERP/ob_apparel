@@ -24,157 +24,200 @@
   "invoice_weight_kg",
   "weight_variance_kg",
   "weight_variance_percent",
+  "stock_entry",
   "remarks",
   "amended_from"
  ],
  "fields": [
   {
-   "default": "Today",
-   "fieldname": "posting_date",
-   "fieldtype": "Date",
-   "in_list_view": 1,
-   "label": "Posting Date",
-   "reqd": 1
+   "fieldtype": "Tab Break",
+   "fieldname": "tab_receipt_details",
+   "label": "Receipt Details"
   },
   {
-   "fieldname": "posting_time",
+   "fieldtype": "Section Break",
+   "fieldname": "sec_receipt",
+   "label": "Receipt Information"
+  },
+  {
+   "fieldtype": "Date",
+   "fieldname": "posting_date",
+   "label": "Posting Date",
+   "reqd": 1,
+   "default": "Today"
+  },
+  {
    "fieldtype": "Time",
+   "fieldname": "posting_time",
    "label": "Posting Time"
   },
   {
-   "fieldname": "fibre_lot",
    "fieldtype": "Link",
-   "in_list_view": 1,
-   "label": "Fibre Lot",
-   "options": "Fibre Lot",
-   "reqd": 1
-  },
-  {
-   "fieldname": "fibre_type",
-   "fieldtype": "Link",
-   "in_list_view": 1,
-   "label": "Fibre Type",
-   "options": "Fibre Type",
-   "reqd": 1
-  },
-  {
-   "fieldname": "fibre_origin",
-   "fieldtype": "Link",
-   "label": "Fibre Origin",
-   "options": "Fibre Origin"
-  },
-  {
    "fieldname": "supplier",
-   "fieldtype": "Link",
-   "in_list_view": 1,
    "label": "Supplier / Ginning Mill",
-   "options": "Supplier",
-   "reqd": 1
+   "options": "Supplier"
   },
   {
-   "fieldname": "delivery_note_no",
    "fieldtype": "Data",
-   "in_list_view": 1,
-   "label": "Delivery Note / Challan No",
-   "reqd": 1
+   "fieldname": "delivery_note_no",
+   "label": "Delivery Note / Challan No"
   },
   {
-   "fieldname": "warehouse",
    "fieldtype": "Link",
+   "fieldname": "warehouse",
    "label": "Receiving Warehouse",
    "options": "Warehouse",
    "reqd": 1
   },
   {
-   "fieldname": "bales_count",
+   "fieldtype": "Column Break",
+   "fieldname": "col_break_receipt"
+  },
+  {
    "fieldtype": "Int",
-   "in_list_view": 1,
+   "fieldname": "bales_count",
    "label": "Bales Count",
    "reqd": 1
   },
   {
-   "fieldname": "column_break_inw",
-   "fieldtype": "Column Break"
-  },
-  {
+   "fieldtype": "Float",
    "fieldname": "gross_weight_kg",
-   "fieldtype": "Float",
-   "in_list_view": 1,
    "label": "Scale Gross Weight (kg)",
-   "precision": "2",
    "reqd": 1
   },
   {
-   "default": "0.0",
+   "fieldtype": "Float",
    "fieldname": "tare_weight_kg",
-   "fieldtype": "Float",
    "label": "Scale Tare Weight (kg)",
-   "precision": "2",
    "reqd": 1
   },
   {
+   "fieldtype": "Float",
    "fieldname": "net_weight_kg",
-   "fieldtype": "Float",
-   "in_list_view": 1,
    "label": "Physical Net Weight (kg)",
-   "precision": "2",
    "read_only": 1
   },
   {
-   "fieldname": "moisture_probe_percent",
-   "fieldtype": "Float",
-   "in_list_view": 1,
-   "label": "Moisture Probe %",
-   "precision": "2",
-   "reqd": 1
+   "fieldtype": "Tab Break",
+   "fieldname": "tab_source_origin",
+   "label": "Source & Origin"
   },
   {
-   "default": "8.5",
-   "fieldname": "standard_moisture_regain_percent",
-   "fieldtype": "Float",
-   "label": "Std Moisture Regain %",
-   "precision": "2"
+   "fieldtype": "Section Break",
+   "fieldname": "sec_origin",
+   "label": "Material Identity"
   },
   {
-   "fieldname": "commercial_dry_weight_kg",
-   "fieldtype": "Float",
-   "in_list_view": 1,
-   "label": "Commercial Dry Weight (kg)",
-   "precision": "2",
-   "read_only": 1
+   "fieldtype": "Link",
+   "fieldname": "fibre_type",
+   "label": "Fibre Type",
+   "options": "Fibre Type",
+   "reqd": 1,
+   "in_standard_filter": 1
   },
   {
-   "fieldname": "invoice_weight_kg",
-   "fieldtype": "Float",
-   "label": "Invoice Weight (kg)",
-   "precision": "2"
+   "fieldtype": "Link",
+   "fieldname": "fibre_origin",
+   "label": "Fibre Origin",
+   "options": "Fibre Origin"
   },
   {
-   "fieldname": "weight_variance_kg",
-   "fieldtype": "Float",
-   "label": "Weight Variance (kg)",
-   "precision": "2",
-   "read_only": 1
+   "fieldtype": "Column Break",
+   "fieldname": "col_break_origin"
   },
   {
-   "fieldname": "weight_variance_percent",
-   "fieldtype": "Float",
-   "label": "Weight Variance %",
-   "precision": "2",
-   "read_only": 1
-  },
-  {
-   "fieldname": "remarks",
    "fieldtype": "Small Text",
+   "fieldname": "remarks",
    "label": "Remarks"
   },
   {
-   "fieldname": "amended_from",
+   "fieldtype": "Tab Break",
+   "fieldname": "tab_lot_batch",
+   "label": "Lot & Batch"
+  },
+  {
+   "fieldtype": "Section Break",
+   "fieldname": "sec_lot_batch",
+   "label": "Stock & Traceability Identifiers"
+  },
+  {
    "fieldtype": "Link",
+   "fieldname": "fibre_lot",
+   "label": "Fibre Lot",
+   "options": "Fibre Lot",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldtype": "Link",
+   "fieldname": "stock_entry",
+   "label": "ERPNext Stock Entry",
+   "options": "Stock Entry",
+   "read_only": 1
+  },
+  {
+   "fieldtype": "Column Break",
+   "fieldname": "col_break_lot_batch"
+  },
+  {
+   "fieldtype": "Link",
+   "fieldname": "purchase_receipt",
+   "label": "Purchase Receipt",
+   "options": "Purchase Receipt"
+  },
+  {
+   "fieldtype": "Link",
+   "fieldname": "amended_from",
    "label": "Amended From",
-   "no_copy": 1,
    "options": "Fibre Inward",
-   "print_hide": 1,
+   "read_only": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldtype": "Tab Break",
+   "fieldname": "tab_commercial_qc",
+   "label": "Commercial & Quality"
+  },
+  {
+   "fieldtype": "Section Break",
+   "fieldname": "sec_moisture",
+   "label": "Moisture & Commercial Weight"
+  },
+  {
+   "fieldtype": "Float",
+   "fieldname": "moisture_probe_percent",
+   "label": "Moisture Probe %"
+  },
+  {
+   "fieldtype": "Float",
+   "fieldname": "standard_moisture_regain_percent",
+   "label": "Std Moisture Regain %"
+  },
+  {
+   "fieldtype": "Float",
+   "fieldname": "commercial_dry_weight_kg",
+   "label": "Commercial Dry Weight (kg)",
+   "read_only": 1
+  },
+  {
+   "fieldtype": "Column Break",
+   "fieldname": "col_break_variance"
+  },
+  {
+   "fieldtype": "Float",
+   "fieldname": "invoice_weight_kg",
+   "label": "Invoice Weight (kg)"
+  },
+  {
+   "fieldtype": "Float",
+   "fieldname": "weight_variance_kg",
+   "label": "Weight Variance (kg)",
+   "read_only": 1
+  },
+  {
+   "fieldtype": "Float",
+   "fieldname": "weight_variance_percent",
+   "label": "Weight Variance %",
    "read_only": 1
   }
  ],

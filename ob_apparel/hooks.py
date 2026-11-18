@@ -96,6 +96,8 @@ add_to_apps_screen = [
 # Installation
 # ------------
 
+after_migrate = "ob_apparel.setup.custom_fields.setup_textile_custom_fields"
+
 # before_install = "ob_apparel.install.before_install"
 # after_install = "ob_apparel.install.after_install"
 

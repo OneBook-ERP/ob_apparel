@@ -13,7 +13,8 @@
   "target_rack_location",
   "rolls_section",
   "rolls",
-  "amended_from"
+  "amended_from",
+  "stock_entry"
  ],
  "fields": [
   {
@@ -77,6 +78,14 @@
    "no_copy": 1,
    "options": "Fabric Transfer",
    "print_hide": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "stock_entry",
+   "fieldtype": "Link",
+   "label": "ERPNext Stock Entry",
+   "no_copy": 1,
+   "options": "Stock Entry",
    "read_only": 1
   }
  ],

@@ -20,87 +20,101 @@
  ],
  "fields": [
   {
-   "default": "Today",
-   "fieldname": "order_date",
-   "fieldtype": "Date",
-   "in_list_view": 1,
-   "label": "Order Date",
-   "reqd": 1
+   "fieldtype": "Tab Break",
+   "fieldname": "tab_planning",
+   "label": "Blend Planning"
   },
   {
-   "fieldname": "blend_recipe",
+   "fieldtype": "Section Break",
+   "fieldname": "sec_planning",
+   "label": "Order Details"
+  },
+  {
+   "fieldtype": "Date",
+   "fieldname": "order_date",
+   "label": "Order Date",
+   "reqd": 1,
+   "default": "Today"
+  },
+  {
    "fieldtype": "Link",
-   "in_list_view": 1,
+   "fieldname": "blend_recipe",
    "label": "Blend Recipe",
    "options": "Blend Recipe",
    "reqd": 1
   },
   {
+   "fieldtype": "Link",
    "fieldname": "target_yarn_count",
-   "fieldtype": "Link",
    "label": "Target Yarn Count",
-   "options": "Yarn Count Master"
+   "options": "Yarn Count Master",
+   "reqd": 0
   },
   {
-   "fieldname": "laydown_mixing_bay",
    "fieldtype": "Data",
-   "in_list_view": 1,
-   "label": "Laydown Bay / Blowroom Line",
-   "reqd": 1
+   "fieldname": "laydown_mixing_bay",
+   "label": "Laydown Bay / Blowroom Line"
   },
   {
-   "fieldname": "column_break_bo",
-   "fieldtype": "Column Break"
+   "fieldtype": "Column Break",
+   "fieldname": "col_break_plan"
   },
   {
-   "fieldname": "planned_quantity_kg",
-   "fieldtype": "Float",
-   "in_list_view": 1,
-   "label": "Planned Quantity (kg)",
-   "precision": "2",
-   "reqd": 1
-  },
-  {
-   "fieldname": "total_bales_planned",
-   "fieldtype": "Int",
-   "in_list_view": 1,
-   "label": "Total Bales Planned",
-   "reqd": 1
-  },
-  {
-   "fieldname": "weighted_avg_micronaire",
-   "fieldtype": "Float",
-   "in_list_view": 1,
-   "label": "Weighted Avg Micronaire",
-   "precision": "2"
-  },
-  {
-   "default": "Draft",
-   "fieldname": "status",
    "fieldtype": "Select",
-   "in_list_view": 1,
+   "fieldname": "status",
    "label": "Status",
-   "options": "Draft\nPlanned\nIssued to Blowroom\nCompleted\nCancelled"
+   "options": "Draft\nPending Issue\nIssued to Blowroom\nCompleted\nCancelled",
+   "default": "Draft"
   },
   {
-   "fieldname": "warehouse",
    "fieldtype": "Link",
+   "fieldname": "warehouse",
    "label": "Raw Fibre Warehouse",
    "options": "Warehouse"
   },
   {
-   "fieldname": "remarks",
+   "fieldtype": "Tab Break",
+   "fieldname": "tab_quantities",
+   "label": "Quantities & Quality"
+  },
+  {
+   "fieldtype": "Section Break",
+   "fieldname": "sec_quantities",
+   "label": "Planned Production Target"
+  },
+  {
+   "fieldtype": "Float",
+   "fieldname": "planned_quantity_kg",
+   "label": "Planned Quantity (kg)",
+   "reqd": 1
+  },
+  {
+   "fieldtype": "Int",
+   "fieldname": "total_bales_planned",
+   "label": "Total Bales Planned"
+  },
+  {
+   "fieldtype": "Column Break",
+   "fieldname": "col_break_micronaire"
+  },
+  {
+   "fieldtype": "Float",
+   "fieldname": "weighted_avg_micronaire",
+   "label": "Weighted Avg Micronaire",
+   "read_only": 1
+  },
+  {
    "fieldtype": "Small Text",
+   "fieldname": "remarks",
    "label": "Remarks"
   },
   {
-   "fieldname": "amended_from",
    "fieldtype": "Link",
+   "fieldname": "amended_from",
    "label": "Amended From",
-   "no_copy": 1,
    "options": "Blend Order",
-   "print_hide": 1,
-   "read_only": 1
+   "read_only": 1,
+   "no_copy": 1
   }
  ],
  "is_submittable": 1,

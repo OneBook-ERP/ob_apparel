@@ -35,3 +35,28 @@ class WasteEntry(Document):
             self.reconciliation_status = "Excess Waste Alert"
         else:
             self.reconciliation_status = "Balanced"
+    def on_submit(self):
+        # Authoritative transfer for recoverable by-product (Comber Noil) if configured
+        comber_noil = flt(self.comber_noil_kg)
+        if comber_noil > 0 and getattr(self, "scrap_warehouse", None) and getattr(self, "source_warehouse", None):
+            from ob_apparel.stock_utils import create_stock_entry
+            item_code = getattr(self, "comber_noil_item", None)
+            if item_code:
+                se = create_stock_entry(
+                    stock_entry_type="Material Transfer",
+                    items=[{
+                        "item_code": item_code,
+                        "qty": comber_noil,
+                        "s_warehouse": self.source_warehouse,
+                        "t_warehouse": self.scrap_warehouse
+                    }],
+                    remarks=f"Recoverable Comber Noil scrap from Waste Entry {self.name}"
+                )
+                if se:
+                    self.db_set("stock_entry", se.name)
+
+    def on_cancel(self):
+        if getattr(self, "stock_entry", None):
+            from ob_apparel.stock_utils import cancel_stock_entry
+            cancel_stock_entry(self.stock_entry)
+            self.db_set("stock_entry", None)

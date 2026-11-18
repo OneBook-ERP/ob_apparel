@@ -29,8 +29,9 @@
   },
   {
    "fieldname": "buyer",
-   "fieldtype": "Data",
-   "label": "Buyer"
+   "fieldtype": "Link",
+   "label": "Buyer",
+   "options": "Customer"
   },
   {
    "fieldname": "grade_a_max_points",

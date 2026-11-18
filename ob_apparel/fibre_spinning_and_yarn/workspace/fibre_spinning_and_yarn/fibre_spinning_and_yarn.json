@@ -14,242 +14,181 @@
  "label": "Fibre, Spinning & Yarn",
  "links": [
   {
-   "hidden": 0,
-   "is_query_report": 0,
    "label": "Fibre Intake",
-   "link_count": 4,
-   "onboard": 0,
-   "type": "Card Break"
+   "type": "Card Break",
+   "icon": "truck"
   },
   {
-   "hidden": 0,
-   "is_query_report": 0,
    "label": "Fibre Inward",
-   "link_count": 0,
+   "type": "Link",
+   "link_type": "DocType",
    "link_to": "Fibre Inward",
-   "link_type": "DocType",
-   "onboard": 0,
-   "type": "Link"
+   "dependencies": ""
   },
   {
-   "hidden": 0,
-   "is_query_report": 0,
    "label": "Fibre Lot",
-   "link_count": 0,
+   "type": "Link",
+   "link_type": "DocType",
    "link_to": "Fibre Lot",
-   "link_type": "DocType",
-   "onboard": 0,
-   "type": "Link"
+   "dependencies": ""
   },
   {
-   "hidden": 0,
-   "is_query_report": 0,
    "label": "Fibre Test Report",
-   "link_count": 0,
+   "type": "Link",
+   "link_type": "DocType",
    "link_to": "Fibre Test Report",
-   "link_type": "DocType",
-   "onboard": 0,
-   "type": "Link"
+   "dependencies": ""
   },
   {
-   "hidden": 0,
-   "is_query_report": 0,
-   "label": "Fibre Origin",
-   "link_count": 0,
-   "link_to": "Fibre Origin",
-   "link_type": "DocType",
-   "onboard": 0,
-   "type": "Link"
+   "label": "Blending Operations",
+   "type": "Card Break",
+   "icon": "git-merge"
   },
   {
-   "hidden": 0,
-   "is_query_report": 0,
-   "label": "Blending",
-   "link_count": 3,
-   "onboard": 0,
-   "type": "Card Break"
-  },
-  {
-   "hidden": 0,
-   "is_query_report": 0,
-   "label": "Blend Recipe",
-   "link_count": 0,
-   "link_to": "Blend Recipe",
-   "link_type": "DocType",
-   "onboard": 0,
-   "type": "Link"
-  },
-  {
-   "hidden": 0,
-   "is_query_report": 0,
    "label": "Blend Order",
-   "link_count": 0,
+   "type": "Link",
+   "link_type": "DocType",
    "link_to": "Blend Order",
-   "link_type": "DocType",
-   "onboard": 0,
-   "type": "Link"
+   "dependencies": ""
   },
   {
-   "hidden": 0,
-   "is_query_report": 0,
    "label": "Blend Issue",
-   "link_count": 0,
+   "type": "Link",
+   "link_type": "DocType",
    "link_to": "Blend Issue",
+   "dependencies": ""
+  },
+  {
+   "label": "Blend Recipe",
+   "type": "Link",
    "link_type": "DocType",
-   "onboard": 0,
-   "type": "Link"
+   "link_to": "Blend Recipe",
+   "dependencies": ""
   },
   {
-   "hidden": 0,
-   "is_query_report": 0,
-   "label": "Spinning Operations",
-   "link_count": 4,
-   "onboard": 0,
-   "type": "Card Break"
+   "label": "Spinning Production",
+   "type": "Card Break",
+   "icon": "tool"
   },
   {
-   "hidden": 0,
-   "is_query_report": 0,
    "label": "Spinning Production Order",
-   "link_count": 0,
+   "type": "Link",
+   "link_type": "DocType",
    "link_to": "Spinning Production Order",
-   "link_type": "DocType",
-   "onboard": 0,
-   "type": "Link"
+   "dependencies": ""
   },
   {
-   "hidden": 0,
-   "is_query_report": 0,
    "label": "Spinning Machine Log",
-   "link_count": 0,
+   "type": "Link",
+   "link_type": "DocType",
    "link_to": "Spinning Machine Log",
-   "link_type": "DocType",
-   "onboard": 0,
-   "type": "Link"
+   "dependencies": ""
   },
   {
-   "hidden": 0,
-   "is_query_report": 0,
-   "label": "Spinning Process Route",
-   "link_count": 0,
-   "link_to": "Spinning Process Route",
-   "link_type": "DocType",
-   "onboard": 0,
-   "type": "Link"
-  },
-  {
-   "hidden": 0,
-   "is_query_report": 0,
    "label": "Waste Entry",
-   "link_count": 0,
+   "type": "Link",
+   "link_type": "DocType",
    "link_to": "Waste Entry",
-   "link_type": "DocType",
-   "onboard": 0,
-   "type": "Link"
+   "dependencies": ""
   },
   {
-   "hidden": 0,
-   "is_query_report": 0,
-   "label": "Yarn QA",
-   "link_count": 5,
-   "onboard": 0,
-   "type": "Card Break"
+   "label": "Yarn Stock & QA",
+   "type": "Card Break",
+   "icon": "check-circle"
   },
   {
-   "hidden": 0,
-   "is_query_report": 0,
-   "label": "Yarn Item",
-   "link_count": 0,
-   "link_to": "Yarn Item",
-   "link_type": "DocType",
-   "onboard": 0,
-   "type": "Link"
-  },
-  {
-   "hidden": 0,
-   "is_query_report": 0,
    "label": "Yarn Lot",
-   "link_count": 0,
+   "type": "Link",
+   "link_type": "DocType",
    "link_to": "Yarn Lot",
-   "link_type": "DocType",
-   "onboard": 0,
-   "type": "Link"
+   "dependencies": ""
   },
   {
-   "hidden": 0,
-   "is_query_report": 0,
    "label": "Yarn Test Report",
-   "link_count": 0,
+   "type": "Link",
+   "link_type": "DocType",
    "link_to": "Yarn Test Report",
-   "link_type": "DocType",
-   "onboard": 0,
-   "type": "Link"
+   "dependencies": ""
   },
   {
-   "hidden": 0,
-   "is_query_report": 0,
    "label": "Yarn Approval",
-   "link_count": 0,
+   "type": "Link",
+   "link_type": "DocType",
    "link_to": "Yarn Approval",
-   "link_type": "DocType",
-   "onboard": 0,
-   "type": "Link"
+   "dependencies": ""
   },
   {
-   "hidden": 0,
-   "is_query_report": 0,
    "label": "Yarn Quality Hold",
-   "link_count": 0,
+   "type": "Link",
+   "link_type": "DocType",
    "link_to": "Yarn Quality Hold",
-   "link_type": "DocType",
-   "onboard": 0,
-   "type": "Link"
+   "dependencies": ""
   },
   {
-   "hidden": 0,
-   "is_query_report": 0,
-   "label": "Yarn Dispatch",
-   "link_count": 1,
-   "onboard": 0,
-   "type": "Card Break"
-  },
-  {
-   "hidden": 0,
-   "is_query_report": 0,
    "label": "Yarn Issue to Machine",
-   "link_count": 0,
-   "link_to": "Yarn Issue to Machine",
+   "type": "Link",
    "link_type": "DocType",
-   "onboard": 0,
-   "type": "Link"
+   "link_to": "Yarn Issue to Machine",
+   "dependencies": ""
   },
   {
-   "hidden": 0,
-   "is_query_report": 0,
    "label": "Reports",
-   "link_count": 2,
-   "onboard": 0,
-   "type": "Card Break"
+   "type": "Card Break",
+   "icon": "bar-chart-2"
   },
   {
-   "hidden": 0,
-   "is_query_report": 1,
    "label": "Blend Yield and Mass Balance Report",
-   "link_count": 0,
-   "link_to": "Blend Yield and Mass Balance Report",
+   "type": "Link",
    "link_type": "Report",
-   "onboard": 0,
-   "type": "Link"
+   "link_to": "Blend Yield and Mass Balance Report",
+   "dependencies": ""
   },
   {
-   "hidden": 0,
-   "is_query_report": 1,
    "label": "Yarn Quality and CSP Matrix Report",
-   "link_count": 0,
-   "link_to": "Yarn Quality and CSP Matrix Report",
+   "type": "Link",
    "link_type": "Report",
-   "onboard": 0,
-   "type": "Link"
+   "link_to": "Yarn Quality and CSP Matrix Report",
+   "dependencies": ""
+  },
+  {
+   "label": "Manufacturing Batch Traceability",
+   "type": "Link",
+   "link_type": "Report",
+   "link_to": "Manufacturing Batch Traceability",
+   "dependencies": ""
+  },
+  {
+   "label": "Masters & Settings",
+   "type": "Card Break",
+   "icon": "settings"
+  },
+  {
+   "label": "Fibre Type",
+   "type": "Link",
+   "link_type": "DocType",
+   "link_to": "Fibre Type",
+   "dependencies": ""
+  },
+  {
+   "label": "Fibre Origin",
+   "type": "Link",
+   "link_type": "DocType",
+   "link_to": "Fibre Origin",
+   "dependencies": ""
+  },
+  {
+   "label": "Yarn Item",
+   "type": "Link",
+   "link_type": "DocType",
+   "link_to": "Yarn Item",
+   "dependencies": ""
+  },
+  {
+   "label": "Spinning Process Route",
+   "type": "Link",
+   "link_type": "DocType",
+   "link_to": "Spinning Process Route",
+   "dependencies": ""
   }
  ],
  "modified": "2026-11-11 05:40:00.000000",
@@ -267,49 +206,42 @@
  "sequence_id": 1.5,
  "shortcuts": [
   {
-   "color": "Blue",
+   "color": "Grey",
    "doc_view": "List",
    "label": "Fibre Inward",
    "link_to": "Fibre Inward",
    "type": "DocType"
   },
   {
-   "color": "Green",
+   "color": "Grey",
    "doc_view": "List",
    "label": "Blend Order",
    "link_to": "Blend Order",
    "type": "DocType"
   },
   {
-   "color": "Orange",
+   "color": "Grey",
    "doc_view": "List",
-   "label": "Waste Entry",
-   "link_to": "Waste Entry",
-   "type": "DocType"
-  },
-  {
-   "color": "Purple",
-   "doc_view": "List",
-   "label": "Yarn Test Report",
-   "link_to": "Yarn Test Report",
+   "label": "Spinning Production Order",
+   "link_to": "Spinning Production Order",
    "type": "DocType"
   },
   {
    "color": "Grey",
    "doc_view": "List",
-   "label": "Yarn Issue to Machine",
-   "link_to": "Yarn Issue to Machine",
+   "label": "Yarn Lot",
+   "link_to": "Yarn Lot",
    "type": "DocType"
   },
   {
-   "color": "Yellow",
+   "color": "Grey",
    "doc_view": "Report",
    "label": "Blend Yield & Mass Balance",
    "link_to": "Blend Yield and Mass Balance Report",
    "type": "Report"
   },
   {
-   "color": "Cyan",
+   "color": "Grey",
    "doc_view": "Report",
    "label": "Yarn Quality & CSP Matrix",
    "link_to": "Yarn Quality and CSP Matrix Report",

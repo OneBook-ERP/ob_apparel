@@ -55,6 +55,13 @@ ob_apparel/public/node_modules
 # Aider AI Chat
 .aider*
 
+# Local AI Agent tools and skills (Antigravity / Claude / Graphify)
+.agents/
+.agent/
+graphify-out/
+*.xlsx
+*.xls
+
 # Playwright Test Artifacts
 playwright-report/
 test-results/

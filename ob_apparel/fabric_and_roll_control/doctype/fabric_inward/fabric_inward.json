@@ -15,6 +15,7 @@
   "weight_variance_kg",
   "weight_variance_percent",
   "variance_status",
+  "stock_entry",
   "rolls_section",
   "rolls",
   "amended_from"
@@ -110,6 +111,14 @@
    "no_copy": 1,
    "options": "Fabric Inward",
    "print_hide": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "stock_entry",
+   "fieldtype": "Link",
+   "label": "ERPNext Stock Entry",
+   "no_copy": 1,
+   "options": "Stock Entry",
    "read_only": 1
   }
  ],

@@ -27,10 +27,11 @@
   },
   {
    "fieldname": "buyer",
-   "fieldtype": "Data",
+   "fieldtype": "Link",
    "label": "Buyer",
    "reqd": 1,
-   "in_list_view": 1
+   "in_list_view": 1,
+   "options": "Customer"
   },
   {
    "fieldname": "style",

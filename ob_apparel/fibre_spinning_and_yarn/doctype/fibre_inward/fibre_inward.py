@@ -2,6 +2,7 @@ import frappe
 from frappe import _
 from frappe.model.document import Document
 from frappe.utils import flt
+from ob_apparel.stock_utils import create_stock_entry, cancel_stock_entry, resolve_erpnext_item, ensure_erpnext_batch
 
 class FibreInward(Document):
     def validate(self):
@@ -51,6 +52,31 @@ class FibreInward(Document):
             lot.warehouse = self.warehouse
         lot.save(ignore_permissions=True)
 
+        # Authoritative ERPNext Stock Entry (Material Receipt) into warehouse
+        item_code = resolve_erpnext_item("Fibre Type", self.fibre_type)
+        # If purchase_receipt is already linked and exists, do not duplicate stock entry
+        pr_ref = getattr(self, "purchase_receipt", None)
+        if pr_ref and frappe.db.exists("Purchase Receipt", pr_ref):
+            return
+
+        if item_code and self.warehouse and flt(self.net_weight_kg) > 0 and not getattr(self, "stock_entry", None):
+            batch_id = ensure_erpnext_batch(item_code, lot.lot_number or self.fibre_lot)
+            if batch_id:
+                lot.db_set("erpnext_batch", batch_id)
+
+            se = create_stock_entry(
+                stock_entry_type="Material Receipt",
+                items=[{
+                    "item_code": item_code,
+                    "qty": flt(self.net_weight_kg),
+                    "t_warehouse": self.warehouse,
+                    "batch_no": batch_id
+                }],
+                remarks=f"Fibre Inward: {self.name} -> Lot {self.fibre_lot}"
+            )
+            if se:
+                self.db_set("stock_entry", se.name)
+
     def on_cancel(self):
         if self.fibre_lot and frappe.db.exists("Fibre Lot", self.fibre_lot):
             lot = frappe.get_doc("Fibre Lot", self.fibre_lot)
@@ -60,3 +86,7 @@ class FibreInward(Document):
             lot.net_weight_kg = max(0.0, round(flt(lot.net_weight_kg) - flt(self.net_weight_kg), 2))
             lot.commercial_weight_kg = max(0.0, round(flt(lot.commercial_weight_kg) - flt(self.commercial_dry_weight_kg), 2))
             lot.save(ignore_permissions=True)
+
+        if getattr(self, "stock_entry", None):
+            cancel_stock_entry(self.stock_entry)
+            self.db_set("stock_entry", None)

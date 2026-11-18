@@ -61,7 +61,7 @@
    "fieldname": "capacity_uom",
    "fieldtype": "Link",
    "label": "Capacity UOM",
-   "options": "Textile UOM"
+   "options": "UOM"
   },
   {
    "fieldname": "workstation",

@@ -27,133 +27,146 @@
  ],
  "fields": [
   {
-   "fieldname": "lot_number",
+   "fieldtype": "Tab Break",
+   "fieldname": "tab_lot_details",
+   "label": "Yarn Lot Details"
+  },
+  {
+   "fieldtype": "Section Break",
+   "fieldname": "sec_lot",
+   "label": "Identification"
+  },
+  {
    "fieldtype": "Data",
-   "in_list_view": 1,
+   "fieldname": "lot_number",
    "label": "Lot Number",
    "reqd": 1,
    "unique": 1
   },
   {
-   "fieldname": "yarn_item",
    "fieldtype": "Link",
-   "in_list_view": 1,
+   "fieldname": "yarn_item",
    "label": "Yarn Item",
    "options": "Yarn Item",
-   "reqd": 1
+   "reqd": 1,
+   "in_standard_filter": 1
   },
   {
-   "fieldname": "production_order",
    "fieldtype": "Link",
+   "fieldname": "production_order",
    "label": "Spinning Production Order",
    "options": "Spinning Production Order"
   },
   {
+   "fieldtype": "Link",
    "fieldname": "warehouse",
-   "fieldtype": "Link",
    "label": "Warehouse",
-   "options": "Warehouse",
-   "reqd": 1
+   "options": "Warehouse"
   },
   {
-   "default": "Quarantine Hold",
-   "fieldname": "qc_status",
+   "fieldtype": "Column Break",
+   "fieldname": "col_break_lot_status"
+  },
+  {
    "fieldtype": "Select",
-   "in_list_view": 1,
+   "fieldname": "qc_status",
    "label": "QC Status",
-   "options": "Quarantine Hold\nReleased\nRejected",
-   "reqd": 1
+   "options": "Pending Inspection\nReleased\nQuarantine Hold\nRejected",
+   "default": "Pending Inspection"
   },
   {
-   "fieldname": "column_break_yl",
-   "fieldtype": "Column Break"
-  },
-  {
-   "default": "0",
-   "fieldname": "total_cartons",
-   "fieldtype": "Int",
-   "in_list_view": 1,
-   "label": "Total Cartons"
-  },
-  {
-   "default": "0",
-   "fieldname": "total_cones",
-   "fieldtype": "Int",
-   "label": "Total Cones"
-  },
-  {
-   "default": "0.0",
-   "fieldname": "gross_weight_kg",
-   "fieldtype": "Float",
-   "label": "Gross Weight (kg)",
-   "precision": "2"
-  },
-  {
-   "default": "0.0",
-   "fieldname": "tare_weight_kg",
-   "fieldtype": "Float",
-   "label": "Tare Weight (kg)",
-   "precision": "2"
-  },
-  {
-   "default": "0.0",
-   "fieldname": "net_weight_kg",
-   "fieldtype": "Float",
-   "in_list_view": 1,
-   "label": "Total Net Weight (kg)",
-   "precision": "2"
-  },
-  {
-   "fieldname": "erpnext_batch",
    "fieldtype": "Link",
-   "in_list_view": 1,
+   "fieldname": "erpnext_batch",
    "label": "ERPNext Batch",
    "options": "Batch"
   },
   {
-   "fieldname": "section_qc",
+   "fieldtype": "Tab Break",
+   "fieldname": "tab_weight_packing",
+   "label": "Weight & Packing"
+  },
+  {
    "fieldtype": "Section Break",
+   "fieldname": "sec_packing",
+   "label": "Packing Breakdown"
+  },
+  {
+   "fieldtype": "Int",
+   "fieldname": "total_cartons",
+   "label": "Total Cartons"
+  },
+  {
+   "fieldtype": "Int",
+   "fieldname": "total_cones",
+   "label": "Total Cones"
+  },
+  {
+   "fieldtype": "Column Break",
+   "fieldname": "col_break_weights"
+  },
+  {
+   "fieldtype": "Float",
+   "fieldname": "gross_weight_kg",
+   "label": "Gross Weight (kg)"
+  },
+  {
+   "fieldtype": "Float",
+   "fieldname": "tare_weight_kg",
+   "label": "Tare Weight (kg)"
+  },
+  {
+   "fieldtype": "Float",
+   "fieldname": "net_weight_kg",
+   "label": "Total Net Weight (kg)"
+  },
+  {
+   "fieldtype": "Tab Break",
+   "fieldname": "tab_qc_csp",
    "label": "Quality & CSP Parameters"
   },
   {
+   "fieldtype": "Section Break",
+   "fieldname": "sec_qc",
+   "label": "Quality Test Results"
+  },
+  {
+   "fieldtype": "Float",
    "fieldname": "average_count_ne",
-   "fieldtype": "Float",
    "label": "Average Count (Ne)",
-   "precision": "2",
    "read_only": 1
   },
   {
+   "fieldtype": "Float",
    "fieldname": "average_breaking_load_lbs",
-   "fieldtype": "Float",
    "label": "Average Breaking Load (lbs)",
-   "precision": "2",
    "read_only": 1
   },
   {
+   "fieldtype": "Float",
    "fieldname": "average_csp",
-   "fieldtype": "Float",
-   "in_list_view": 1,
    "label": "Average CSP",
-   "precision": "1",
    "read_only": 1
   },
   {
-   "fieldname": "average_cv_percent",
    "fieldtype": "Float",
+   "fieldname": "average_cv_percent",
    "label": "Count CV %",
-   "precision": "2",
    "read_only": 1
   },
   {
-   "fieldname": "last_test_report",
+   "fieldtype": "Column Break",
+   "fieldname": "col_break_qc_link"
+  },
+  {
    "fieldtype": "Link",
+   "fieldname": "last_test_report",
    "label": "Last Test Report",
    "options": "Yarn Test Report",
    "read_only": 1
   },
   {
-   "fieldname": "quality_hold_reason",
    "fieldtype": "Small Text",
+   "fieldname": "quality_hold_reason",
    "label": "Quality Hold Reason",
    "read_only": 1
   }

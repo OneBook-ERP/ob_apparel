@@ -2,6 +2,7 @@ import frappe
 from frappe import _
 from frappe.model.document import Document
 from frappe.utils import flt
+from ob_apparel.stock_utils import create_stock_entry, cancel_stock_entry, resolve_erpnext_item, ensure_erpnext_batch
 
 class FabricInward(Document):
     def validate(self):
@@ -47,3 +48,35 @@ class FabricInward(Document):
                     "qc_grade": "Quarantine"
                 })
                 roll.insert(ignore_permissions=True)
+
+        # Authoritative ERPNext Stock Entry (Material Receipt) into default_warehouse
+        if self.default_warehouse and self.rolls and not getattr(self, "stock_entry", None):
+            stock_items = []
+            for r in self.rolls:
+                item_code = resolve_erpnext_item("Fabric Item", r.fabric_item)
+                if item_code and flt(r.net_weight_kg) > 0:
+                    batch_id = ensure_erpnext_batch(item_code, r.fabric_lot) if r.fabric_lot else None
+                    stock_items.append({
+                        "item_code": item_code,
+                        "qty": flt(r.net_weight_kg),
+                        "t_warehouse": self.default_warehouse,
+                        "batch_no": batch_id
+                    })
+
+            if stock_items:
+                se = create_stock_entry(
+                    stock_entry_type="Material Receipt",
+                    items=stock_items,
+                    remarks=f"Fabric Inward: {self.name} - Mill Delivery Note: {self.mill_delivery_note}"
+                )
+                if se:
+                    self.db_set("stock_entry", se.name)
+
+    def on_cancel(self):
+        if getattr(self, "stock_entry", None):
+            cancel_stock_entry(self.stock_entry)
+            self.db_set("stock_entry", None)
+
+        for r in self.rolls:
+            if frappe.db.exists("Fabric Roll", r.roll_barcode):
+                frappe.db.set_value("Fabric Roll", r.roll_barcode, "status", "Cancelled")

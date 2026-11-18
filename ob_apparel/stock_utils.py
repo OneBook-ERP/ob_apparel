@@ -28,6 +28,27 @@ def resolve_erpnext_item(doctype, docname):
             return item
         if frappe.db.exists("Item", docname):
             return docname
+
+    # Check direct Item existence by name or code
+    if frappe.db.exists("Item", docname):
+        return docname
+
+    # Domain smart fallback
+    if doctype == "Fibre Type":
+        # Search for raw material fibre item
+        match = frappe.db.get_value("Item", {"item_group": "Raw Material", "is_stock_item": 1}, "name")
+        if match:
+            return match
+
+    elif doctype == "Fabric Item":
+        match = frappe.db.get_value("Item", {"item_code": ["like", "%FAB%"], "is_stock_item": 1}, "name")
+        if match:
+            return match
+
+    elif doctype == "Yarn Item":
+        match = frappe.db.get_value("Item", {"item_code": ["like", "%YRN%"], "is_stock_item": 1}, "name")
+        if match:
+            return match
             
     return None
 
