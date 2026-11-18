@@ -1,0 +1,109 @@
+# Copyright (c) 2026, OneBook and contributors
+# For license information, please see license.txt
+
+from datetime import datetime
+from frappe.utils import flt
+import frappe
+from frappe import _
+
+
+def convert_yarn_count(nominal_value: float, system: str) -> dict:
+    """
+    Pure math conversion between yarn count systems.
+    Systems supported:
+      - English Cotton Count (Ne)
+      - Denier (D)
+      - Tex
+      - Metric Count (Nm)
+    """
+    val = flt(nominal_value)
+    if val <= 0.0:
+        frappe.throw(_("Nominal Count Value must be greater than zero."))
+
+    result = {
+        "english_cotton_count_ne": 0.0,
+        "denier": 0.0,
+        "tex": 0.0,
+        "metric_count_nm": 0.0,
+    }
+
+    if system in ("English Cotton Count (Ne)", "Ne"):
+        result["english_cotton_count_ne"] = val
+        result["denier"] = round(5315.0 / val, 2)
+        result["tex"] = round(590.5 / val, 2)
+        result["metric_count_nm"] = round(1.693 * val, 2)
+    elif system in ("Denier (D)", "Denier"):
+        result["denier"] = val
+        result["english_cotton_count_ne"] = round(5315.0 / val, 2)
+        result["tex"] = round(val / 9.0, 2)
+        result["metric_count_nm"] = round(9000.0 / val, 2)
+    elif system in ("Tex",):
+        result["tex"] = val
+        result["english_cotton_count_ne"] = round(590.5 / val, 2)
+        result["denier"] = round(val * 9.0, 2)
+        result["metric_count_nm"] = round(1000.0 / val, 2)
+    elif system in ("Metric Count (Nm)", "Nm"):
+        result["metric_count_nm"] = val
+        result["english_cotton_count_ne"] = round(val / 1.693, 2)
+        result["denier"] = round(9000.0 / val, 2)
+        result["tex"] = round(1000.0 / val, 2)
+    else:
+        frappe.throw(_("Unsupported Yarn Count System: {0}").format(system))
+
+    return result
+
+
+def calculate_woven_theoretical_gsm(epi: float, ppi: float, warp_ne: float, weft_ne: float) -> float:
+    """
+    Calculates theoretical GSM for woven fabric using standard textile formula:
+    GSM = ((EPI / Warp_Ne) + (PPI / Weft_Ne)) * 25.6
+    """
+    epi_val = flt(epi)
+    ppi_val = flt(ppi)
+    warp_val = flt(warp_ne)
+    weft_val = flt(weft_ne)
+
+    if epi_val <= 0 or ppi_val <= 0:
+        frappe.throw(_("EPI and PPI must be greater than zero."))
+    if warp_val <= 0 or weft_val <= 0:
+        frappe.throw(_("Warp Ne and Weft Ne must be greater than zero."))
+
+    return round(((epi_val / warp_val) + (ppi_val / weft_val)) * 25.6, 2)
+
+
+def calculate_shift_duration(start_time: str, end_time: str, break_minutes: int = 0) -> tuple:
+    """
+    Calculates shift gross duration and net working hours.
+    Returns: (gross_hours, net_hours)
+    """
+    if not start_time or not end_time:
+        frappe.throw(_("Start time and end time are required."))
+
+    s_str = str(start_time).strip()
+    e_str = str(end_time).strip()
+
+    if s_str == e_str:
+        frappe.throw(_("Shift start time and end time cannot be identical."))
+
+    s_parts = s_str.split(":")
+    e_parts = e_str.split(":")
+    t1 = datetime(2000, 1, 1, int(s_parts[0]), int(s_parts[1]), int(s_parts[2]) if len(s_parts) > 2 else 0)
+    t2 = datetime(2000, 1, 1, int(e_parts[0]), int(e_parts[1]), int(e_parts[2]) if len(e_parts) > 2 else 0)
+
+    gross = (t2 - t1).total_seconds() / 3600.0
+    if gross < 0:
+        # Crosses midnight (e.g., 22:00 to 06:00)
+        gross += 24.0
+
+    break_mins = flt(break_minutes)
+    if break_mins < 0:
+        frappe.throw(_("Break duration cannot be negative."))
+
+    break_hrs = break_mins / 60.0
+    if break_hrs >= gross:
+        frappe.throw(_("Break duration ({0} mins) cannot exceed or equal total shift duration ({1} hours).").format(
+            break_mins, round(gross, 2)
+        ))
+
+    net_hours = round(gross - break_hrs, 2)
+    return round(gross, 2), net_hours
