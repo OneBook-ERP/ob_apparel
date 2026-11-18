@@ -41,7 +41,7 @@
   {
    "fieldname": "erpnext_item",
    "fieldtype": "Link",
-   "label": "ERPNext Stock Item",
+   "label": "Stock Item",
    "options": "Item",
    "in_list_view": 1
   },

@@ -75,7 +75,7 @@
   {
    "fieldname": "workstation",
    "fieldtype": "Link",
-   "label": "ERPNext Workstation",
+   "label": "Workstation",
    "options": "Workstation"
   },
   {

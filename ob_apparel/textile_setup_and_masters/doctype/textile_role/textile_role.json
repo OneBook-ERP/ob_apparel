@@ -50,7 +50,7 @@
   {
    "fieldname": "erpnext_role",
    "fieldtype": "Link",
-   "label": "ERPNext Role",
+   "label": "Role",
    "options": "Role"
   },
   {

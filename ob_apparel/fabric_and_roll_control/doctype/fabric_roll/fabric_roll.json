@@ -154,7 +154,7 @@
   {
    "fieldname": "erpnext_serial_no",
    "fieldtype": "Link",
-   "label": "ERPNext Serial No",
+   "label": "Serial No",
    "options": "Serial No"
   }
  ],

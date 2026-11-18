@@ -59,7 +59,7 @@
   {
    "fieldname": "default_operation",
    "fieldtype": "Link",
-   "label": "ERPNext Operation",
+   "label": "Operation",
    "options": "Operation"
   }
  ],

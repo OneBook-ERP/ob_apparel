@@ -91,7 +91,7 @@
   {
    "fieldname": "erpnext_batch",
    "fieldtype": "Link",
-   "label": "ERPNext Batch",
+   "label": "Batch",
    "options": "Batch"
   }
  ],

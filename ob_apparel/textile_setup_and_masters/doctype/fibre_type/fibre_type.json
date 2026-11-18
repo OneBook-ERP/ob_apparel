@@ -90,7 +90,7 @@
   {
    "fieldname": "erpnext_item",
    "fieldtype": "Link",
-   "label": "ERPNext Stock Item",
+   "label": "Stock Item",
    "options": "Item"
   },
   {

@@ -116,7 +116,7 @@
   {
    "fieldname": "stock_entry",
    "fieldtype": "Link",
-   "label": "ERPNext Stock Entry",
+   "label": "Stock Entry",
    "no_copy": 1,
    "options": "Stock Entry",
    "read_only": 1

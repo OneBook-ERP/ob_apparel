@@ -53,7 +53,7 @@
   {
    "fieldname": "item_group",
    "fieldtype": "Link",
-   "label": "ERPNext Item Group",
+   "label": "Item Group",
    "options": "Item Group"
   },
   {

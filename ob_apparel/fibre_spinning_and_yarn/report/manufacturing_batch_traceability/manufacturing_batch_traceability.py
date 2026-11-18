@@ -42,7 +42,7 @@ def execute(filters=None):
         {"label": _("Warehouse"), "fieldname": "warehouse", "fieldtype": "Link", "options": "Warehouse", "width": 140},
         {"label": _("QC Status / Grade"), "fieldname": "qc_status", "fieldtype": "Data", "width": 130},
         {"label": _("Manufacturing Order"), "fieldname": "manufacturing_ref", "fieldtype": "Data", "width": 170},
-        {"label": _("ERPNext Stock Entry"), "fieldname": "stock_entry", "fieldtype": "Link", "options": "Stock Entry", "width": 160},
+        {"label": _("Stock Entry"), "fieldname": "stock_entry", "fieldtype": "Link", "options": "Stock Entry", "width": 160},
         {"label": _("Source / Supplier / Machine"), "fieldname": "source_or_supplier", "fieldtype": "Data", "width": 180},
         {"label": _("Technical Parameters"), "fieldname": "remarks", "fieldtype": "Data", "width": 200},
     ]

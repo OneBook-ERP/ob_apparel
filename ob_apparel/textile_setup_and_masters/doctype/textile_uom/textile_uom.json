@@ -50,7 +50,7 @@
   {
    "fieldname": "erpnext_uom",
    "fieldtype": "Link",
-   "label": "ERPNext UOM",
+   "label": "UOM",
    "options": "UOM"
   }
  ],

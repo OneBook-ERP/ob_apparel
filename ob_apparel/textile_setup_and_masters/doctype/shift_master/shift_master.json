@@ -72,7 +72,7 @@
   {
    "fieldname": "erpnext_shift_type",
    "fieldtype": "Link",
-   "label": "ERPNext Shift Type",
+   "label": "Shift Type",
    "options": "Shift Type"
   }
  ],
