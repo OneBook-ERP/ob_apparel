@@ -35,18 +35,32 @@
    "reqd": 1
   },
   {
+   "fieldname": "sales_order",
+   "fieldtype": "Link",
+   "label": "Sales Order",
+   "options": "Sales Order",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "total_order_value",
+   "fieldtype": "Float",
+   "label": "Total Order Value",
+   "in_list_view": 1
+  },
+  {
    "fieldname": "costing_sheet",
    "fieldtype": "Link",
    "in_list_view": 1,
    "label": "Costing Sheet",
    "options": "Pre Costing Sheet",
-   "reqd": 1
+   "reqd": 0
   },
   {
    "fieldname": "order_quantity",
    "fieldtype": "Int",
    "label": "Order Quantity",
-   "reqd": 1
+   "reqd": 0,
+   "default": 1
   },
   {
    "fieldname": "budgeted_fabric_cost",
@@ -74,6 +88,25 @@
    "read_only": 1
   },
   {
+   "fieldname": "minimum_margin_threshold",
+   "fieldtype": "Float",
+   "label": "Minimum Margin Threshold %",
+   "default": 15.0
+  },
+  {
+   "fieldname": "gross_profit_margin_pct",
+   "fieldtype": "Float",
+   "label": "Gross Profit Margin %",
+   "read_only": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "gross_profit_amount",
+   "fieldtype": "Float",
+   "label": "Gross Profit Amount",
+   "read_only": 1
+  },
+  {
    "default": "0",
    "fieldname": "actual_cost_incurred",
    "fieldtype": "Float",
@@ -87,12 +120,12 @@
    "read_only": 1
   },
   {
-   "default": "Active",
+   "default": "Draft",
    "fieldname": "status",
    "fieldtype": "Select",
    "in_list_view": 1,
    "label": "Status",
-   "options": "Active\nClosed\nOver-Budget Alert"
+   "options": "Draft\nActive\nLocked against Sales Order\nClosed\nOver-Budget Alert"
   },
   {
    "fieldname": "amended_from",

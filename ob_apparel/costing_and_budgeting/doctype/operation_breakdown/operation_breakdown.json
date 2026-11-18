@@ -61,6 +61,12 @@
    "read_only": 1
   },
   {
+   "fieldname": "operations",
+   "fieldtype": "Table",
+   "options": "Operation Breakdown Line",
+   "label": "Stitching Operations Breakdown"
+  },
+  {
    "fieldname": "amended_from",
    "fieldtype": "Link",
    "options": "Operation Breakdown",

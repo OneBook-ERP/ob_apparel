@@ -370,4 +370,135 @@ def evaluate_sample_measurements(target_cm: float, actual_cm: float, tolerance_c
     }
 
 
+def calculate_operation_cm_cost(total_smv: float, cost_per_minute: float = 0.12) -> dict:
+    """
+    Calculates tailor CM labor cost and target production output from garment SMV.
+    """
+    smv = flt(total_smv)
+    cpm = flt(cost_per_minute)
+    if smv <= 0.0:
+        frappe.throw(_("Total SMV must be greater than zero."))
+    if cpm <= 0.0:
+        frappe.throw(_("Cost per minute must be greater than zero."))
+
+    total_cm_cost = round(smv * cpm, 4)
+    target_pieces_per_hour = round(60.0 / smv, 1)
+
+    return {
+        "total_smv": smv,
+        "cost_per_minute": cpm,
+        "total_cm_cost": total_cm_cost,
+        "target_pieces_per_hour": target_pieces_per_hour
+    }
+
+
+def calculate_fabric_cost_with_wastage(consumption_meters: float, rate_per_meter: float, wastage_pct: float) -> dict:
+    """
+    Calculates fabric cost per garment including cutting wastage allowance.
+    Excel Row 287 Rule: Fabric wastage percentage must be between 2% and 10%.
+    """
+    cons = flt(consumption_meters)
+    rate = flt(rate_per_meter)
+    w_pct = flt(wastage_pct)
+
+    if cons <= 0.0:
+        frappe.throw(_("Consumption meters must be greater than zero."))
+    if rate <= 0.0:
+        frappe.throw(_("Fabric rate per meter must be greater than zero."))
+    if w_pct < 2.0 or w_pct > 10.0:
+        frappe.throw(_("Fabric wastage percentage must be between 2% and 10% (received {0}%).").format(w_pct))
+
+    gross_consumption = round(cons * (1.0 + (w_pct / 100.0)), 4)
+    line_cost = round(gross_consumption * rate, 4)
+
+    return {
+        "net_consumption_meters": cons,
+        "rate_per_meter": rate,
+        "wastage_pct": w_pct,
+        "gross_consumption_meters": gross_consumption,
+        "total_cost": line_cost
+    }
+
+
+def calculate_garment_fob_price(
+    material_cost: float,
+    cm_cost: float,
+    wash_print_cost: float = 0.0,
+    factory_overhead_pct: float = 0.0,
+    profit_margin_pct: float = 15.0
+) -> dict:
+    """
+    Calculates total garment cost, factory overheads, profit amount, and final quoted FOB selling price.
+    FOB Price = Total Cost with Overheads / (1 - Margin % / 100)
+    """
+    mat = flt(material_cost)
+    cm = flt(cm_cost)
+    wash = flt(wash_print_cost)
+    oh_pct = flt(factory_overhead_pct)
+    margin_pct = flt(profit_margin_pct)
+
+    if margin_pct <= 0.0:
+        frappe.throw(_("Target profit margin must be positive (received {0}%).").format(margin_pct))
+    if margin_pct >= 100.0:
+        frappe.throw(_("Profit margin cannot be 100% or greater."))
+    if oh_pct < 0.0:
+        frappe.throw(_("Factory overhead percentage cannot be negative."))
+
+    direct_cost = round(mat + cm + wash, 4)
+    overhead_amount = round(direct_cost * (oh_pct / 100.0), 4)
+    total_cost = round(direct_cost + overhead_amount, 4)
+
+    fob_price = round(total_cost / (1.0 - (margin_pct / 100.0)), 2)
+    profit_amount = round(fob_price - total_cost, 2)
+
+    return {
+        "material_cost": mat,
+        "cm_cost": cm,
+        "wash_print_cost": wash,
+        "direct_cost": direct_cost,
+        "factory_overhead_pct": oh_pct,
+        "overhead_amount": overhead_amount,
+        "total_cost": total_cost,
+        "profit_margin_pct": margin_pct,
+        "profit_amount": profit_amount,
+        "fob_price": fob_price
+    }
+
+
+def validate_order_budget_margin(order_value: float, total_budget: float, min_margin_threshold: float = 15.0) -> dict:
+    """
+    Hard Gate: System blocks saving if gross profit margin is below company minimum (e.g. 15%).
+    Gross Margin % = ((Order Value - Total Budget) / Order Value) * 100
+    """
+    val = flt(order_value)
+    budget = flt(total_budget)
+    thresh = flt(min_margin_threshold)
+
+    if val <= 0.0:
+        frappe.throw(_("Total Order Value must be greater than zero."))
+    if budget <= 0.0:
+        frappe.throw(_("Total Budget must be greater than zero."))
+
+    margin_amount = round(val - budget, 2)
+    margin_pct = round((margin_amount / val) * 100.0, 2)
+    is_valid = margin_pct >= thresh
+
+    if not is_valid:
+        frappe.throw(
+            _("Hard Gate: Gross profit margin of {0}% is below company minimum threshold of {1}%. Order Cost Budget cannot proceed.").format(
+                margin_pct, thresh
+            )
+        )
+
+    return {
+        "order_value": val,
+        "total_budget": budget,
+        "margin_amount": margin_amount,
+        "margin_pct": margin_pct,
+        "threshold_pct": thresh,
+        "is_valid": is_valid
+    }
+
+
+
 

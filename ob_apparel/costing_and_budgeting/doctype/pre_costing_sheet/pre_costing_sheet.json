@@ -37,6 +37,18 @@
    "reqd": 1
   },
   {
+   "fieldname": "operation_breakdown",
+   "fieldtype": "Link",
+   "label": "Operation Breakdown",
+   "options": "Operation Breakdown"
+  },
+  {
+   "fieldname": "tech_pack",
+   "fieldtype": "Link",
+   "label": "Tech Pack BOM",
+   "options": "Tech Pack"
+  },
+  {
    "fieldname": "order_quantity",
    "fieldtype": "Int",
    "in_list_view": 1,
@@ -64,11 +76,24 @@
    "read_only": 1
   },
   {
+   "fieldname": "total_material_cost",
+   "fieldtype": "Float",
+   "label": "Total Raw Material Cost / Pc",
+   "read_only": 1,
+   "in_list_view": 1
+  },
+  {
    "fieldname": "total_cm_cost",
    "fieldtype": "Float",
    "in_list_view": 1,
    "label": "Total CM Cost / Pc",
    "reqd": 1
+  },
+  {
+   "fieldname": "wash_print_cost",
+   "fieldtype": "Float",
+   "label": "Washing & Printing Cost / Pc",
+   "default": 0.0
   },
   {
    "default": "0",
@@ -77,10 +102,28 @@
    "label": "Other Direct Costs / Pc"
   },
   {
+   "fieldname": "factory_overhead_pct",
+   "fieldtype": "Float",
+   "label": "Factory Overhead %",
+   "default": 5.0
+  },
+  {
+   "fieldname": "overhead_amount",
+   "fieldtype": "Float",
+   "label": "Overhead Amount / Pc",
+   "read_only": 1
+  },
+  {
    "default": "15",
    "fieldname": "margin_pct",
    "fieldtype": "Float",
    "label": "Profit Margin %"
+  },
+  {
+   "fieldname": "profit_amount",
+   "fieldtype": "Float",
+   "label": "Profit Amount / Pc",
+   "read_only": 1
   },
   {
    "fieldname": "fob_price",

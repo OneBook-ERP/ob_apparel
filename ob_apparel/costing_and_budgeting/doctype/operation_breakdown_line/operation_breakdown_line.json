@@ -1,0 +1,40 @@
+{
+ "doctype": "DocType",
+ "name": "Operation Breakdown Line",
+ "module": "Costing and Budgeting",
+ "custom": 0,
+ "is_submittable": 0,
+ "istable": 1,
+ "autoname": null,
+ "naming_rule": "Random",
+ "permissions": [],
+ "fields": [
+  {
+   "fieldname": "operation_name",
+   "fieldtype": "Data",
+   "label": "Operation Name (Collar, Sleeve, Front, Assembly)",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "machine_type",
+   "fieldtype": "Link",
+   "options": "Workstation",
+   "label": "Machine / Workstation",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "smv_minutes",
+   "fieldtype": "Float",
+   "label": "SMV (minutes)",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "operator_piece_rate",
+   "fieldtype": "Float",
+   "label": "Operator Piece Rate",
+   "in_list_view": 1
+  }
+ ]
+}
