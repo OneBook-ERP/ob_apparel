@@ -16,6 +16,17 @@ function calculate_weights(frm) {
 }
 
 frappe.ui.form.on("Fibre Inward", {
+	fibre_lot(frm) {
+		if (frm.doc.fibre_lot) {
+			frappe.db.get_doc("Fibre Lot", frm.doc.fibre_lot).then(lot => {
+				if (lot) {
+					if (lot.fibre_type) frm.set_value("fibre_type", lot.fibre_type);
+					if (lot.fibre_origin) frm.set_value("fibre_origin", lot.fibre_origin);
+					if (lot.supplier) frm.set_value("supplier", lot.supplier);
+				}
+			});
+		}
+	},
 	gross_weight_kg(frm) {
 		calculate_weights(frm);
 	},

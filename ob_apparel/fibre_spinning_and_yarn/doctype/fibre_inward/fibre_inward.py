@@ -7,6 +7,16 @@ from ob_apparel.utils.conversions import calculate_commercial_weight
 
 class FibreInward(Document):
     def validate(self):
+        if self.fibre_lot:
+            lot = frappe.db.get_value("Fibre Lot", self.fibre_lot, ["fibre_type", "fibre_origin", "supplier"], as_dict=True)
+            if lot:
+                if not self.fibre_type and lot.fibre_type:
+                    self.fibre_type = lot.fibre_type
+                if not self.fibre_origin and lot.fibre_origin:
+                    self.fibre_origin = lot.fibre_origin
+                if not self.supplier and lot.supplier:
+                    self.supplier = lot.supplier
+
         gross = flt(self.gross_weight_kg)
         tare = flt(self.tare_weight_kg)
         if gross <= 0.0:

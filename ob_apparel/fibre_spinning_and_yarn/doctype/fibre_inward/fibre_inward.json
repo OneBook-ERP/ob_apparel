@@ -55,7 +55,8 @@
    "fieldtype": "Link",
    "fieldname": "supplier",
    "label": "Supplier / Ginning Mill",
-   "options": "Supplier"
+   "options": "Supplier",
+   "fetch_from": "fibre_lot.supplier"
   },
   {
    "fieldtype": "Data",
@@ -113,13 +114,15 @@
    "label": "Fibre Type",
    "options": "Fibre Type",
    "reqd": 1,
-   "in_standard_filter": 1
+   "in_standard_filter": 1,
+   "fetch_from": "fibre_lot.fibre_type"
   },
   {
    "fieldtype": "Link",
    "fieldname": "fibre_origin",
    "label": "Fibre Origin",
-   "options": "Fibre Origin"
+   "options": "Fibre Origin",
+   "fetch_from": "fibre_lot.fibre_origin"
   },
   {
    "fieldtype": "Column Break",
