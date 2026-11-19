@@ -36,7 +36,11 @@ def resolve_erpnext_item(doctype, docname):
     # Domain smart fallback
     if doctype == "Fibre Type":
         # Search for raw material fibre item
-        match = frappe.db.get_value("Item", {"item_group": "Raw Material", "is_stock_item": 1}, "name")
+        match = frappe.db.get_value("Item", {"item_code": ["like", "%COTTON%"], "is_stock_item": 1}, "name")
+        if not match:
+            match = frappe.db.get_value("Item", {"item_code": ["like", "%FIB%"], "is_stock_item": 1}, "name")
+        if not match:
+            match = frappe.db.get_value("Item", {"item_group": "Raw Material", "is_stock_item": 1}, "name")
         if match:
             return match
 
@@ -98,8 +102,12 @@ def create_stock_entry(stock_entry_type, items, company=None, posting_date=None,
 
             batch_val = it.get("batch_no")
             if batch_val:
-                batch_val = ensure_erpnext_batch(code, batch_val)
-                if not frappe.db.exists("Batch", batch_val):
+                # Ensure the item is configured for batch tracking before assigning batch
+                if frappe.db.get_value("Item", code, "has_batch_no"):
+                    batch_val = ensure_erpnext_batch(code, batch_val)
+                    if not frappe.db.exists("Batch", batch_val):
+                        batch_val = None
+                else:
                     batch_val = None
 
             valid_items.append({
