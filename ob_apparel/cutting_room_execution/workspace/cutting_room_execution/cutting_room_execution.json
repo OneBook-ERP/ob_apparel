@@ -1,7 +1,7 @@
 {
  "app": "ob_apparel",
  "charts": [],
- "content": "[{\"id\": \"hd01\", \"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h4\\\"><b>Cutting Room Execution</b></span>\", \"col\": 12}}, {\"id\": \"sc01\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Cut Order\", \"col\": 3}}, {\"id\": \"sc02\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Cut Bundle\", \"col\": 3}}, {\"id\": \"sc03\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Lay Plan\", \"col\": 3}}, {\"id\": \"sc04\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Relaxation Log\", \"col\": 3}}, {\"id\": \"sp01\", \"type\": \"spacer\", \"data\": {\"col\": 12}}, {\"id\": \"cd01\", \"type\": \"card\", \"data\": {\"card_name\": \"CAD Preparation\", \"col\": 6}}, {\"id\": \"cd02\", \"type\": \"card\", \"data\": {\"card_name\": \"Cut Execution\", \"col\": 6}}]",
+ "content": "[{\"id\": \"hd01\", \"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h4\\\"><b>Cutting Room Execution</b></span>\", \"col\": 12}}, {\"id\": \"sc01\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Cut Order\", \"col\": 3}}, {\"id\": \"sc02\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Cut Bundle\", \"col\": 3}}, {\"id\": \"sc03\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Lay Plan\", \"col\": 3}}, {\"id\": \"sc04\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Job Work Challan\", \"col\": 3}}, {\"id\": \"sp01\", \"type\": \"spacer\", \"data\": {\"col\": 12}}, {\"id\": \"cd01\", \"type\": \"card\", \"data\": {\"card_name\": \"CAD Preparation\", \"col\": 4}}, {\"id\": \"cd02\", \"type\": \"card\", \"data\": {\"card_name\": \"Cut Execution\", \"col\": 4}}, {\"id\": \"cd03\", \"type\": \"card\", \"data\": {\"card_name\": \"Subcontracting (Job Work)\", \"col\": 4}}]",
  "creation": "2026-11-11 08:30:00.000000",
  "custom_blocks": [],
  "docstatus": 0,
@@ -88,9 +88,47 @@
    "link_type": "DocType",
    "onboard": 0,
    "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Subcontracting (Job Work)",
+   "link_count": 3,
+   "onboard": 0,
+   "type": "Card Break"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Job Work Challan",
+   "link_count": 0,
+   "link_to": "Job Work Challan",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Job Work Receipt",
+   "link_count": 0,
+   "link_to": "Job Work Receipt",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Job Work Rate Card",
+   "link_count": 0,
+   "link_to": "Job Work Rate Card",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
   }
  ],
- "modified": "2026-11-11 08:30:00.000000",
+ "modified": "2026-11-19 09:00:00.000000",
  "modified_by": "Administrator",
  "module": "Cutting Room Execution",
  "name": "Cutting Room Execution",
@@ -105,32 +143,32 @@
  "sequence_id": 2.0,
  "shortcuts": [
   {
+   "color": "Blue",
+   "doc_view": "List",
    "label": "Cut Order",
    "link_to": "Cut Order",
-   "type": "DocType",
-   "color": "Blue",
-   "doc_view": "List"
+   "type": "DocType"
   },
   {
+   "color": "Green",
+   "doc_view": "List",
    "label": "Cut Bundle",
    "link_to": "Cut Bundle",
-   "type": "DocType",
-   "color": "Green",
-   "doc_view": "List"
+   "type": "DocType"
   },
   {
+   "color": "Purple",
+   "doc_view": "List",
    "label": "Lay Plan",
    "link_to": "Lay Plan",
-   "type": "DocType",
-   "color": "Purple",
-   "doc_view": "List"
+   "type": "DocType"
   },
   {
-   "label": "Relaxation Log",
-   "link_to": "Fabric Relaxation Log",
-   "type": "DocType",
    "color": "Orange",
-   "doc_view": "List"
+   "doc_view": "List",
+   "label": "Job Work Challan",
+   "link_to": "Job Work Challan",
+   "type": "DocType"
   }
  ],
  "title": "Cutting Room"
