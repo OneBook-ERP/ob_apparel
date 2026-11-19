@@ -70,13 +70,15 @@ class FibreInward(Document):
             if batch_id:
                 lot.db_set("erpnext_batch", batch_id)
 
+            rate = flt(frappe.db.get_value("Item", item_code, "valuation_rate")) or 200.0
             se = create_stock_entry(
                 stock_entry_type="Material Receipt",
                 items=[{
                     "item_code": item_code,
                     "qty": flt(self.net_weight_kg),
                     "t_warehouse": self.warehouse,
-                    "batch_no": batch_id
+                    "batch_no": batch_id,
+                    "basic_rate": rate
                 }],
                 remarks=f"Fibre Inward: {self.name} -> Lot {self.fibre_lot}"
             )

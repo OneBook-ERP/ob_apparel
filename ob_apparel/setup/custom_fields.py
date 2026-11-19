@@ -135,51 +135,6 @@ TEXTILE_CUSTOM_FIELDS = {
             "default": "Quarantine"
         }
     ],
-    "Work Order": [
-        {
-            "fieldname": "tx_wo_section",
-            "label": "Textile Manufacturing Details",
-            "fieldtype": "Section Break",
-            "insert_after": "bom_no",
-            "collapsible": 1
-        },
-        {
-            "fieldname": "tx_manufacturing_division",
-            "label": "Manufacturing Division",
-            "fieldtype": "Select",
-            "options": "\nPhase 1: Fibre to Yarn\nPhase 2: Yarn to Fabric\nPhase 3: Garments & Export",
-            "insert_after": "tx_wo_section"
-        },
-        {
-            "fieldname": "tx_dyeing_stage",
-            "label": "Dyeing Stage",
-            "fieldtype": "Select",
-            "options": "\nNone\nFibre Dyeing\nYarn Dyeing\nFabric Dyeing\nGarment Dyeing",
-            "insert_after": "tx_manufacturing_division",
-            "default": "None"
-        },
-        {
-            "fieldname": "tx_dye_lot",
-            "label": "Linked Dye Lot",
-            "fieldtype": "Link",
-            "options": "Dye Lot",
-            "insert_after": "tx_dyeing_stage"
-        },
-        {
-            "fieldname": "tx_style",
-            "label": "Style Master",
-            "fieldtype": "Link",
-            "options": "Style Master",
-            "insert_after": "tx_dye_lot"
-        },
-        {
-            "fieldname": "tx_cut_order",
-            "label": "Cut Order",
-            "fieldtype": "Link",
-            "options": "Cut Order",
-            "insert_after": "tx_style"
-        }
-    ],
     "Stock Entry": [
         {
             "fieldname": "tx_se_section",
