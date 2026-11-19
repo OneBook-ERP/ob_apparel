@@ -1,7 +1,7 @@
 {
  "app": "ob_apparel",
  "charts": [],
- "content": "[{\"id\": \"hd01\", \"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h4\\\"><b>Textile Setup & Masters</b></span>\", \"col\": 12}}, {\"id\": \"sc01\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Machine Master\", \"col\": 3}}, {\"id\": \"sc02\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Shift Master\", \"col\": 3}}, {\"id\": \"sc03\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Yarn Count Master\", \"col\": 3}}, {\"id\": \"sc04\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Fabric Construction\", \"col\": 3}}, {\"id\": \"sp01\", \"type\": \"spacer\", \"data\": {\"col\": 12}}, {\"id\": \"cd01\", \"type\": \"card\", \"data\": {\"card_name\": \"Factory Setup\", \"col\": 4}}, {\"id\": \"cd02\", \"type\": \"card\", \"data\": {\"card_name\": \"Technical Specifications\", \"col\": 4}}, {\"id\": \"cd03\", \"type\": \"card\", \"data\": {\"card_name\": \"System Setup & Reports\", \"col\": 4}}]",
+ "content": "[{\"id\": \"hd01\", \"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h4\\\"><b>Textile Setup & Masters</b></span>\", \"col\": 12}}, {\"id\": \"sc01\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Fabric Type\", \"col\": 3}}, {\"id\": \"sc02\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Yarn Count Master\", \"col\": 3}}, {\"id\": \"sc03\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Shift Master\", \"col\": 3}}, {\"id\": \"sc04\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Machine Master\", \"col\": 3}}, {\"id\": \"sp01\", \"type\": \"spacer\", \"data\": {\"col\": 12}}, {\"id\": \"cd01\", \"type\": \"card\", \"data\": {\"card_name\": \"Factory Setup\", \"col\": 4}}, {\"id\": \"cd02\", \"type\": \"card\", \"data\": {\"card_name\": \"Standards & Masters\", \"col\": 4}}, {\"id\": \"cd03\", \"type\": \"card\", \"data\": {\"card_name\": \"System Setup & Reports\", \"col\": 4}}]",
  "creation": "2026-11-04 10:00:00.000000",
  "custom_blocks": [],
  "docstatus": 0,
@@ -44,10 +44,20 @@
   {
    "hidden": 0,
    "is_query_report": 0,
-   "label": "Technical Specifications",
-   "link_count": 2,
+   "label": "Standards & Masters",
+   "link_count": 5,
    "onboard": 0,
    "type": "Card Break"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Fabric Type",
+   "link_count": 0,
+   "link_to": "Fabric Type",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
   },
   {
    "hidden": 0,
@@ -65,6 +75,26 @@
    "label": "Fabric Construction",
    "link_count": 0,
    "link_to": "Fabric Construction",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Shade Master",
+   "link_count": 0,
+   "link_to": "Shade Master",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Fibre Type",
+   "link_count": 0,
+   "link_to": "Fibre Type",
    "link_type": "DocType",
    "onboard": 0,
    "type": "Link"
@@ -98,7 +128,7 @@
    "type": "Link"
   }
  ],
- "modified": "2026-11-18 12:35:00.000000",
+ "modified": "2026-11-19 11:00:00.000000",
  "modified_by": "Administrator",
  "module": "Textile Setup and Masters",
  "name": "Textile Setup and Masters",
@@ -113,17 +143,10 @@
  "sequence_id": 1.0,
  "shortcuts": [
   {
-   "color": "Blue",
-   "doc_view": "List",
-   "label": "Machine Master",
-   "link_to": "Machine Master",
-   "type": "DocType"
-  },
-  {
    "color": "Green",
    "doc_view": "List",
-   "label": "Shift Master",
-   "link_to": "Shift Master",
+   "label": "Fabric Type",
+   "link_to": "Fabric Type",
    "type": "DocType"
   },
   {
@@ -134,19 +157,19 @@
    "type": "DocType"
   },
   {
-   "color": "Purple",
+   "color": "Blue",
    "doc_view": "List",
-   "label": "Fabric Construction",
-   "link_to": "Fabric Construction",
+   "label": "Shift Master",
+   "link_to": "Shift Master",
    "type": "DocType"
   },
   {
-   "color": "Grey",
+   "color": "Purple",
    "doc_view": "List",
-   "label": "Textile Settings",
-   "link_to": "Textile Settings",
+   "label": "Machine Master",
+   "link_to": "Machine Master",
    "type": "DocType"
   }
  ],
- "title": "Textile Masters"
+ "title": "Textile Setup and Masters"
 }

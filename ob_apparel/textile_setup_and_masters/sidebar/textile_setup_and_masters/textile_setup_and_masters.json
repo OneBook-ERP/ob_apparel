@@ -75,12 +75,27 @@
    "indent": 1,
    "is_default_module": 0,
    "keep_closed": 0,
-   "label": "Technical Specifications",
+   "label": "Standards & Masters",
    "link_type": "DocType",
    "open_in_new_tab": 0,
    "show_arrow": 0,
    "type": "Section Break",
    "icon": "layers"
+  },
+  {
+   "added": 0,
+   "child": 1,
+   "collapsible": 1,
+   "hidden": 0,
+   "indent": 0,
+   "is_default_module": 0,
+   "keep_closed": 0,
+   "label": "Fabric Type",
+   "link_type": "DocType",
+   "open_in_new_tab": 0,
+   "show_arrow": 0,
+   "type": "Link",
+   "link_to": "Fabric Type"
   },
   {
    "added": 0,
@@ -114,6 +129,36 @@
   },
   {
    "added": 0,
+   "child": 1,
+   "collapsible": 1,
+   "hidden": 0,
+   "indent": 0,
+   "is_default_module": 0,
+   "keep_closed": 0,
+   "label": "Shade Master",
+   "link_type": "DocType",
+   "open_in_new_tab": 0,
+   "show_arrow": 0,
+   "type": "Link",
+   "link_to": "Shade Master"
+  },
+  {
+   "added": 0,
+   "child": 1,
+   "collapsible": 1,
+   "hidden": 0,
+   "indent": 0,
+   "is_default_module": 0,
+   "keep_closed": 0,
+   "label": "Fibre Type",
+   "link_type": "DocType",
+   "open_in_new_tab": 0,
+   "show_arrow": 0,
+   "type": "Link",
+   "link_to": "Fibre Type"
+  },
+  {
+   "added": 0,
    "child": 0,
    "collapsible": 1,
    "hidden": 0,
@@ -144,21 +189,6 @@
   },
   {
    "added": 0,
-   "child": 0,
-   "collapsible": 1,
-   "hidden": 0,
-   "indent": 1,
-   "is_default_module": 0,
-   "keep_closed": 0,
-   "label": "Reports",
-   "link_type": "DocType",
-   "open_in_new_tab": 0,
-   "show_arrow": 0,
-   "type": "Section Break",
-   "icon": "chart-column"
-  },
-  {
-   "added": 0,
    "child": 1,
    "collapsible": 1,
    "hidden": 0,
@@ -173,11 +203,11 @@
    "link_to": "Yarn Count Converter Matrix"
   }
  ],
- "modified": "2026-11-18 12:35:00.000000",
+ "modified": "2026-11-19 11:00:00.000000",
  "modified_by": "Administrator",
  "module": "Textile Setup and Masters",
  "name": "Textile Setup and Masters",
  "owner": "Administrator",
  "standard": 1,
- "title": "Textile Masters"
+ "title": "Textile Setup and Masters"
 }
