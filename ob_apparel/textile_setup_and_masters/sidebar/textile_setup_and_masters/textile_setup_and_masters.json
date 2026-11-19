@@ -1,6 +1,6 @@
 {
  "app": "ob_apparel",
- "creation": "2026-11-11 10:00:00.000000",
+ "creation": "2026-11-11 10:00:00",
  "docstatus": 0,
  "doctype": "Sidebar",
  "header_icon": "sliders-duotone",
@@ -11,22 +11,23 @@
    "child": 0,
    "collapsible": 1,
    "hidden": 0,
+   "icon": "house",
    "indent": 0,
    "is_default_module": 0,
    "keep_closed": 0,
    "label": "Home",
+   "link_to": "Textile Setup and Masters",
    "link_type": "Workspace",
    "open_in_new_tab": 0,
    "show_arrow": 0,
-   "type": "Link",
-   "link_to": "Textile Setup and Masters",
-   "icon": "house"
+   "type": "Link"
   },
   {
    "added": 0,
    "child": 0,
    "collapsible": 1,
    "hidden": 0,
+   "icon": "tool",
    "indent": 1,
    "is_default_module": 0,
    "keep_closed": 0,
@@ -34,8 +35,7 @@
    "link_type": "DocType",
    "open_in_new_tab": 0,
    "show_arrow": 0,
-   "type": "Section Break",
-   "icon": "tool"
+   "type": "Section Break"
   },
   {
    "added": 0,
@@ -46,11 +46,11 @@
    "is_default_module": 0,
    "keep_closed": 0,
    "label": "Machine Master",
+   "link_to": "Machine Master",
    "link_type": "DocType",
    "open_in_new_tab": 0,
    "show_arrow": 0,
-   "type": "Link",
-   "link_to": "Machine Master"
+   "type": "Link"
   },
   {
    "added": 0,
@@ -61,17 +61,18 @@
    "is_default_module": 0,
    "keep_closed": 0,
    "label": "Shift Master",
+   "link_to": "Shift Master",
    "link_type": "DocType",
    "open_in_new_tab": 0,
    "show_arrow": 0,
-   "type": "Link",
-   "link_to": "Shift Master"
+   "type": "Link"
   },
   {
    "added": 0,
    "child": 0,
    "collapsible": 1,
    "hidden": 0,
+   "icon": "layers",
    "indent": 1,
    "is_default_module": 0,
    "keep_closed": 0,
@@ -79,8 +80,7 @@
    "link_type": "DocType",
    "open_in_new_tab": 0,
    "show_arrow": 0,
-   "type": "Section Break",
-   "icon": "layers"
+   "type": "Section Break"
   },
   {
    "added": 0,
@@ -91,11 +91,11 @@
    "is_default_module": 0,
    "keep_closed": 0,
    "label": "Fabric Type",
+   "link_to": "Fabric Type",
    "link_type": "DocType",
    "open_in_new_tab": 0,
    "show_arrow": 0,
-   "type": "Link",
-   "link_to": "Fabric Type"
+   "type": "Link"
   },
   {
    "added": 0,
@@ -106,11 +106,11 @@
    "is_default_module": 0,
    "keep_closed": 0,
    "label": "Yarn Count Master",
+   "link_to": "Yarn Count Master",
    "link_type": "DocType",
    "open_in_new_tab": 0,
    "show_arrow": 0,
-   "type": "Link",
-   "link_to": "Yarn Count Master"
+   "type": "Link"
   },
   {
    "added": 0,
@@ -121,11 +121,11 @@
    "is_default_module": 0,
    "keep_closed": 0,
    "label": "Fabric Construction",
+   "link_to": "Fabric Construction",
    "link_type": "DocType",
    "open_in_new_tab": 0,
    "show_arrow": 0,
-   "type": "Link",
-   "link_to": "Fabric Construction"
+   "type": "Link"
   },
   {
    "added": 0,
@@ -136,32 +136,18 @@
    "is_default_module": 0,
    "keep_closed": 0,
    "label": "Shade Master",
+   "link_to": "Shade Master",
    "link_type": "DocType",
    "open_in_new_tab": 0,
    "show_arrow": 0,
-   "type": "Link",
-   "link_to": "Shade Master"
-  },
-  {
-   "added": 0,
-   "child": 1,
-   "collapsible": 1,
-   "hidden": 0,
-   "indent": 0,
-   "is_default_module": 0,
-   "keep_closed": 0,
-   "label": "Fibre Type",
-   "link_type": "DocType",
-   "open_in_new_tab": 0,
-   "show_arrow": 0,
-   "type": "Link",
-   "link_to": "Fibre Type"
+   "type": "Link"
   },
   {
    "added": 0,
    "child": 0,
    "collapsible": 1,
    "hidden": 0,
+   "icon": "settings",
    "indent": 1,
    "is_default_module": 0,
    "keep_closed": 0,
@@ -169,8 +155,7 @@
    "link_type": "DocType",
    "open_in_new_tab": 0,
    "show_arrow": 0,
-   "type": "Section Break",
-   "icon": "settings"
+   "type": "Section Break"
   },
   {
    "added": 0,
@@ -181,11 +166,11 @@
    "is_default_module": 0,
    "keep_closed": 0,
    "label": "Textile Settings",
+   "link_to": "Textile Settings",
    "link_type": "DocType",
    "open_in_new_tab": 0,
    "show_arrow": 0,
-   "type": "Link",
-   "link_to": "Textile Settings"
+   "type": "Link"
   },
   {
    "added": 0,
@@ -196,14 +181,14 @@
    "is_default_module": 0,
    "keep_closed": 0,
    "label": "Yarn Count Converter",
+   "link_to": "Yarn Count Converter Matrix",
    "link_type": "Report",
    "open_in_new_tab": 0,
    "show_arrow": 0,
-   "type": "Link",
-   "link_to": "Yarn Count Converter Matrix"
+   "type": "Link"
   }
  ],
- "modified": "2026-11-19 11:00:00.000000",
+ "modified": "2026-11-19 11:25:20.674217",
  "modified_by": "Administrator",
  "module": "Textile Setup and Masters",
  "name": "Textile Setup and Masters",
