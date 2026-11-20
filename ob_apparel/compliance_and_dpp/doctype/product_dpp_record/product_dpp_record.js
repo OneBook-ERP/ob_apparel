@@ -4,9 +4,10 @@
 frappe.ui.form.on("Product DPP Record", {
 	style: function(frm) {
 		if (frm.doc.style) {
-			frappe.db.get_value("Style Master", frm.doc.style, ["style_name", "garment_category"], function(r) {
+			frappe.db.get_value("Style Master", frm.doc.style, ["style_name", "brand"], function(r) {
 				if (r) {
 					if (r.style_name && !frm.doc.product_name) frm.set_value("product_name", r.style_name);
+					if (r.brand && !frm.doc.brand) frm.set_value("brand", r.brand);
 				}
 			});
 		}

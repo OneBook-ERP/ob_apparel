@@ -9,7 +9,7 @@ from ob_apparel.utils.conversions import evaluate_sewing_quality_gate
 
 class SewingQualityInspection(Document):
 	def validate(self):
-		# Auto-populate bundle links if missing
+		# Auto-populate bundle or cut order links if missing
 		if self.cut_bundle and frappe.db.exists("Cut Bundle", self.cut_bundle):
 			bundle = frappe.get_doc("Cut Bundle", self.cut_bundle)
 			if not self.style and bundle.style:
@@ -20,6 +20,12 @@ class SewingQualityInspection(Document):
 				self.size = bundle.size
 			if not self.inspected_quantity and bundle.quantity:
 				self.inspected_quantity = bundle.quantity
+		elif self.cut_order and frappe.db.exists("Cut Order", self.cut_order):
+			co = frappe.get_doc("Cut Order", self.cut_order)
+			if not self.style and co.style:
+				self.style = co.style
+			if not self.inspected_quantity and (co.cut_quantity or co.order_quantity):
+				self.inspected_quantity = co.cut_quantity or co.order_quantity
 
 		# Excel Rows 180-183: Validate QC gate and packing clearance
 		res = evaluate_sewing_quality_gate(

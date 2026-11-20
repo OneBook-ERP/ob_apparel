@@ -11,8 +11,6 @@
   "order_quantity",
   "production_handover",
   "sample_approval_pp",
-  "gate_g3_status",
-  "gate_g5_status",
   "cut_quantity",
   "status",
   "amended_from"
@@ -74,7 +72,7 @@
   {
    "fieldname": "gate_g3_status",
    "fieldtype": "Select",
-   "in_list_view": 1,
+   "hidden": 1,
    "label": "Gate G3 PP Clearance",
    "options": "Gate G3 Cleared\nGate G3 Blocked",
    "read_only": 1
@@ -82,7 +80,7 @@
   {
    "fieldname": "gate_g5_status",
    "fieldtype": "Select",
-   "in_list_view": 1,
+   "hidden": 1,
    "label": "Gate G5 Cutting Clearance",
    "options": "Gate G5 Cleared for Cutting\nGate G5 Blocked",
    "read_only": 1

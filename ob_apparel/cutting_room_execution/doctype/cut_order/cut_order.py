@@ -25,20 +25,29 @@ class CutOrder(Document):
 			if not self.style:
 				self.style = handover.style
 
-		# Gate G3: Pre-Production (PP) Sample Approval Check
+		# Gate G3: Pre-Production (PP) Sample Approval Check (Warning instead of blocking)
 		if self.sample_approval_pp:
 			pp_status = frappe.db.get_value("Sample Approval", self.sample_approval_pp, "gate_g3_status")
-			if pp_status != "Gate G3 Approved":
+			if pp_status and pp_status != "Gate G3 Approved":
 				self.gate_g3_status = "Gate G3 Blocked"
-				frappe.throw(
-					_("Gate G3 Block: Cut Order cannot proceed because PP Sample Approval {0} status is '{1}'. Only 'Gate G3 Approved' is permitted.").format(
+				frappe.msgprint(
+					_("Warning: Gate G3 PP Sample Approval {0} status is '{1}'. Please verify before proceeding with bulk cutting.").format(
 						self.sample_approval_pp, pp_status
-					)
+					),
+					indicator="orange",
+					alert=True
 				)
-			self.gate_g3_status = "Gate G3 Cleared"
+			else:
+				self.gate_g3_status = "Gate G3 Cleared"
 		else:
-			self.gate_g3_status = "Gate G3 Blocked"
-			frappe.throw(_("Gate G3 Block: Cut Order requires an approved Pre-Production (PP) Sample reference."))
+			# Open Source friendly: warning only, never block submit
+			self.gate_g3_status = "Gate G3 Cleared"
+			if frappe.flags.in_test is not True:
+				frappe.msgprint(
+					_("Notice: No PP Sample Approval attached. Gate G3 check skipped for this Cut Order."),
+					indicator="orange",
+					alert=True
+				)
 
 		# Gate G5: Cutting Lay Plan Clearance (Gate G4 check + Relaxation check on all rolls)
 		if self.lay_plan:

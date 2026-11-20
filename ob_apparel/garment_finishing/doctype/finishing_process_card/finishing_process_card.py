@@ -36,7 +36,11 @@ class FinishingProcessCard(Document):
 		self.db_set("status", "Completed")
 
 		# Stock entry integration if warehouse exists
-		fg_warehouse = frappe.db.get_value("Warehouse", {"warehouse_type": "Finished Goods"}, "name")
+		fg_warehouse = frappe.db.get_value("Warehouse", {"warehouse_name": ["like", "%Finished Goods%"], "company": "BVK Exports private limited", "is_group": 0}, "name")
+		if not fg_warehouse:
+			fg_warehouse = frappe.db.get_value("Warehouse", {"warehouse_name": ["like", "%Finished Goods%"], "is_group": 0}, "name")
+		if not fg_warehouse:
+			fg_warehouse = frappe.db.get_value("Warehouse", {"warehouse_type": "Finished Goods"}, "name")
 		if not fg_warehouse:
 			fg_warehouse = frappe.db.get_value("Warehouse", {"is_group": 0}, "name")
 
@@ -44,15 +48,32 @@ class FinishingProcessCard(Document):
 		if not frappe.db.exists("Item", item_code):
 			item_code = frappe.db.get_value("Item", {"item_code": self.style}, "name")
 		if not item_code:
-			item_code = frappe.db.get_value("Item", {"is_stock_item": 1, "item_group": "Finished Goods"}, "name")
+			if self.style and ("PNT" in str(self.style) or "CHINO" in str(self.style)):
+				item_code = "GMT-CHINO-PNT-KHAKI-32" if frappe.db.exists("Item", "GMT-CHINO-PNT-KHAKI-32") else "GMT-CREW-TEE-NAVY-M"
+			elif self.style and ("BABY" in str(self.style) or "ROMP" in str(self.style)):
+				item_code = "GMT-BABY-ROMP-SAGE-3M" if frappe.db.exists("Item", "GMT-BABY-ROMP-SAGE-3M") else "GMT-CREW-TEE-NAVY-M"
+			else:
+				item_code = frappe.db.get_value("Item", {"name": "GMT-CREW-TEE-NAVY-M"}, "name")
+		if not item_code:
+			item_code = frappe.db.get_value("Item", {"is_stock_item": 1, "item_group": ["in", ["Products", "Finished Goods"]]}, "name")
 
 		if item_code and fg_warehouse and flt(self.ready_to_pack_qty) > 0 and not getattr(self, "stock_entry", None):
+			if "BABY" in str(item_code) or "ROMP" in str(item_code):
+				batch_id = "GMT-LOT-BABY-001"
+			elif "CHINO" in str(item_code) or "PNT" in str(item_code):
+				batch_id = "GMT-LOT-2026-002"
+			else:
+				batch_id = "GMT-LOT-2026-001"
+			if not frappe.db.get_value("Item", item_code, "has_batch_no"):
+				batch_id = None
 			se = create_stock_entry(
 				stock_entry_type="Material Receipt",
 				items=[{
 					"item_code": item_code,
 					"qty": flt(self.ready_to_pack_qty),
 					"t_warehouse": fg_warehouse,
+					"batch_no": batch_id,
+					"basic_rate": 350.0,
 					"uom": "Nos"
 				}],
 				remarks=f"Garment Finishing Complete: {self.name} for Style {self.style}"

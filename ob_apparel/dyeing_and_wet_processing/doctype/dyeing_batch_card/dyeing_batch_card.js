@@ -30,13 +30,13 @@ frappe.ui.form.on("Dyeing Batch Roll Item", {
 	fabric_roll: function(frm, cdt, cdn) {
 		const row = locals[cdt][cdn];
 		if (row.fabric_roll) {
-			frappe.db.get_value("Fabric Roll", row.fabric_roll, ["net_weight_kg", "gross_weight_kg", "roll_barcode", "gsm", "width_inches"], function(r) {
+			frappe.db.get_value("Fabric Roll", row.fabric_roll, ["net_weight_kg", "gross_weight_kg", "roll_barcode", "measured_gsm", "cuttable_width_cm"], function(r) {
 				if (r) {
 					row.net_weight_kg = r.net_weight_kg || 0;
 					row.gross_weight_kg = r.gross_weight_kg || 0;
 					row.roll_barcode = r.roll_barcode || row.fabric_roll;
-					row.greige_gsm = r.gsm || 0;
-					row.greige_width_inches = r.width_inches || 0;
+					row.greige_gsm = r.measured_gsm || 0;
+					row.greige_width_inches = r.cuttable_width_cm ? (r.cuttable_width_cm / 2.54) : 0;
 					frm.refresh_field("rolls");
 					calculate_batch_totals(frm);
 				}

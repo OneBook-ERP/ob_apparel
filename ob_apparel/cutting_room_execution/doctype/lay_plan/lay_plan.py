@@ -112,11 +112,14 @@ class LayPlan(Document):
 			# Resolve ERPNext Item
 			item_code = roll.fabric_item if (roll.fabric_item and frappe.db.exists("Item", roll.fabric_item)) else resolve_erpnext_item("Fabric Type", roll.fabric_type)
 			if item_code and roll.current_warehouse and flt(r.consumed_weight_kg) > 0:
+				batch_id = frappe.db.get_value("Fabric Lot", roll.fabric_lot, "erpnext_batch") if roll.fabric_lot else None
+				if not batch_id and roll.fabric_lot:
+					batch_id = roll.fabric_lot
 				stock_items.append({
 					"item_code": item_code,
 					"qty": flt(r.consumed_weight_kg),
 					"s_warehouse": roll.current_warehouse,
-					"batch_no": getattr(roll, "erpnext_batch", None)
+					"batch_no": batch_id
 				})
 
 		# Create standard ERPNext Material Issue

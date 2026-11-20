@@ -138,9 +138,11 @@
    "label": "Inspector Remarks / CAPA Notes"
   },
   {
+   "default": "__user",
    "fieldname": "inspector",
-   "fieldtype": "Data",
-   "label": "Inspector"
+   "fieldtype": "Link",
+   "label": "Inspector",
+   "options": "User"
   },
   {
    "fieldname": "amended_from",

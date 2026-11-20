@@ -10,6 +10,7 @@
   "container_number",
   "seal_number",
   "sales_order",
+  "delivery_note",
   "customer",
   "column_break_sh1",
   "destination_country",
@@ -63,6 +64,14 @@
    "in_list_view": 1,
    "label": "Sales Order",
    "options": "Sales Order"
+  },
+  {
+   "fieldname": "delivery_note",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Delivery Note",
+   "options": "Delivery Note",
+   "read_only": 1
   },
   {
    "fieldname": "customer",

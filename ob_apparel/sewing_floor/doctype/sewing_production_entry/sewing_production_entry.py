@@ -15,7 +15,7 @@ class SewingProductionEntry(Document):
 			if not line.is_active or line.status == "Inactive":
 				frappe.throw(_("Sewing Line '{0}' is Inactive. Production entries can only be logged on Active lines.").format(self.sewing_line))
 
-		# Auto-populate bundle links if missing
+		# Auto-populate bundle or cut order links if missing
 		if self.cut_bundle and frappe.db.exists("Cut Bundle", self.cut_bundle):
 			bundle = frappe.get_doc("Cut Bundle", self.cut_bundle)
 			if not self.style and bundle.style:
@@ -24,6 +24,12 @@ class SewingProductionEntry(Document):
 				self.cut_order = bundle.cut_order
 			if not self.input_quantity and bundle.quantity:
 				self.input_quantity = bundle.quantity
+		elif self.cut_order and frappe.db.exists("Cut Order", self.cut_order):
+			co = frappe.get_doc("Cut Order", self.cut_order)
+			if not self.style and co.style:
+				self.style = co.style
+			if not self.input_quantity and (co.cut_quantity or co.order_quantity):
+				self.input_quantity = co.cut_quantity or co.order_quantity
 
 		# Excel Row 174: Enforce exact input balance: Input == Good + Rejected + Rework
 		res = validate_sewing_production_balance(

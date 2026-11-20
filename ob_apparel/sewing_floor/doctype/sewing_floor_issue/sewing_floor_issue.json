@@ -154,14 +154,17 @@
    "label": "Sign-off"
   },
   {
+   "default": "__user",
    "fieldname": "issued_by",
-   "fieldtype": "Data",
-   "label": "Issued By"
+   "fieldtype": "Link",
+   "label": "Issued By",
+   "options": "User"
   },
   {
    "fieldname": "received_by",
-   "fieldtype": "Data",
-   "label": "Received By"
+   "fieldtype": "Link",
+   "label": "Received By",
+   "options": "User"
   },
   {
    "fieldname": "status",
