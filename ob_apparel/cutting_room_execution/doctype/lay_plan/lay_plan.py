@@ -23,19 +23,21 @@ class LayPlan(Document):
 			if r.fabric_roll:
 				check_gate_g4_cutting_release(r.fabric_roll)
 
+		# Ponytail batch pre-fetch: eliminate N+1 queries for fabric rolls and relaxation logs
+		roll_ids = list({r.fabric_roll for r in (self.rolls or []) if r.fabric_roll})
+		roll_map = {d.name: d for d in frappe.get_all("Fabric Roll", filters={"name": ["in", roll_ids]}, fields=["name", "relaxation_status", "length_meters"])} if roll_ids else {}
+		relax_map = {}
+		if roll_ids:
+			for lg in frappe.get_all("Fabric Relaxation Log", filters={"fabric_roll": ["in", roll_ids], "docstatus": 1}, fields=["name", "fabric_roll", "status", "relaxation_status", "total_relaxation_hours"], order_by="creation desc"):
+				if lg.fabric_roll not in relax_map:
+					relax_map[lg.fabric_roll] = lg
+
 		# Excel Row 239: Write Python validation to block rolls if relaxation status is Not Ready
 		for r in self.rolls:
 			if not r.fabric_roll:
 				continue
-			relax_logs = frappe.get_all(
-				"Fabric Relaxation Log",
-				filters={"fabric_roll": r.fabric_roll, "docstatus": 1},
-				fields=["name", "status", "relaxation_status", "total_relaxation_hours"],
-				order_by="creation desc",
-				limit=1
-			)
-			if relax_logs:
-				log = relax_logs[0]
+			log = relax_map.get(r.fabric_roll)
+			if log:
 				if log.status == "Not Ready" or log.relaxation_status == "Incomplete - Rejected":
 					frappe.throw(
 						_("Relaxation Gate Block: Fabric Roll '{0}' is 'Not Ready' (rested {1} hrs). Minimum 24 hours required before spreading.").format(
@@ -43,7 +45,8 @@ class LayPlan(Document):
 						)
 					)
 			else:
-				roll_relax = frappe.db.get_value("Fabric Roll", r.fabric_roll, "relaxation_status")
+				roll_info = roll_map.get(r.fabric_roll)
+				roll_relax = getattr(roll_info, "relaxation_status", None) if roll_info else None
 				if roll_relax in ("Not Ready", "Incomplete - Rejected"):
 					frappe.throw(
 						_("Relaxation Gate Block: Fabric Roll '{0}' is 'Not Ready' for cutting.").format(r.fabric_roll)
@@ -67,7 +70,8 @@ class LayPlan(Document):
 
 			# Excel Row 238: Calculate used meters and remaining remnant meters per roll
 			if not r.roll_meters and r.fabric_roll:
-				r.roll_meters = flt(frappe.db.get_value("Fabric Roll", r.fabric_roll, "length_meters")) or 0.0
+				roll_info = roll_map.get(r.fabric_roll)
+				r.roll_meters = flt(getattr(roll_info, "length_meters", 0.0)) if roll_info else 0.0
 
 			if not r.used_meters and r.plies_spread and marker_length > 0:
 				r.used_meters = round(r.plies_spread * marker_length, 2)

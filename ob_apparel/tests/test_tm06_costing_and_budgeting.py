@@ -61,6 +61,7 @@ class TestTM06CostingAndBudgeting(unittest.TestCase):
 				"item_code": self.fabric_item,
 				"item_name": "100% Cotton Pique 220 GSM",
 				"item_group": "Raw Material",
+				"gst_hsn_code": "600622",
 				"stock_uom": "Meter",
 				"is_stock_item": 1
 			}).insert(ignore_permissions=True)

@@ -80,10 +80,11 @@ def get_data(filters):
 		packed_qty = 0
 		if frappe.db.table_exists("Packing Carton"):
 			packed_stats = frappe.db.sql("""
-				SELECT COALESCE(SUM(packed_pieces), 0) as packed_qty
-				FROM `tabPacking Carton`
-				WHERE cut_order = %s AND docstatus = 1
-			""", (o.order_no,), as_dict=True)
+				SELECT COALESCE(SUM(pc.pieces_per_carton), 0) as packed_qty
+				FROM `tabPacking Carton` pc
+				LEFT JOIN `tabCut Bundle` cb ON pc.cut_bundle = cb.name
+				WHERE (cb.cut_order = %s OR pc.style = %s) AND pc.docstatus = 1
+			""", (o.order_no, o.style), as_dict=True)
 			if packed_stats:
 				packed_qty = int(packed_stats[0].packed_qty)
 

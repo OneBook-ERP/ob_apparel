@@ -52,6 +52,7 @@ class TestTM04FabricInspection(FrappeTestCase):
 				"item_code": "TEST_FAB_INSP_01",
 				"item_name": "Test Fabric for Inspection",
 				"item_group": "Raw Material",
+				"gst_hsn_code": "600622",
 				"stock_uom": "Kg",
 				"is_stock_item": 1,
 				"valuation_rate": 200.0

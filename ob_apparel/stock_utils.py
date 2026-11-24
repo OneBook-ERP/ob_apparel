@@ -86,15 +86,21 @@ def create_stock_entry(stock_entry_type, items, company=None, posting_date=None,
     if not items:
         return None
 
+    # Ponytail batch pre-fetch: eliminate N+1 queries for items and warehouses
+    raw_codes = list({it.get("item_code") for it in items if it.get("item_code")})
+    item_map = {d.name: d for d in frappe.get_all("Item", filters={"name": ["in", raw_codes]}, fields=["name", "valuation_rate", "has_batch_no", "stock_uom"])} if raw_codes else {}
+
+    wh_list = list({it.get("s_warehouse") or it.get("t_warehouse") for it in items if (it.get("s_warehouse") or it.get("t_warehouse"))})
+    wh_map = {d.name: d.company for d in frappe.get_all("Warehouse", filters={"name": ["in", wh_list]}, fields=["name", "company"])} if wh_list else {}
+
     # Filter out items where item_code is not a valid ERPNext Item
     valid_items = []
     for it in items:
         code = it.get("item_code")
-        if code and frappe.db.exists("Item", code):
+        item_info = item_map.get(code)
+        if code and item_info:
             # Ensure basic rate is set
-            rate = flt(it.get("basic_rate") or it.get("valuation_rate"))
-            if not rate:
-                rate = flt(frappe.db.get_value("Item", code, "valuation_rate")) or 100.0
+            rate = flt(it.get("basic_rate") or it.get("valuation_rate")) or flt(item_info.valuation_rate) or 100.0
 
             is_fg = 1 if it.get("is_finished_item") or (
                 it.get("t_warehouse") and not it.get("s_warehouse") and stock_entry_type in ["Manufacture", "Repack"] and not it.get("is_scrap_item")
@@ -103,7 +109,7 @@ def create_stock_entry(stock_entry_type, items, company=None, posting_date=None,
             batch_val = it.get("batch_no")
             if batch_val:
                 # Ensure the item is configured for batch tracking before assigning batch
-                if frappe.db.get_value("Item", code, "has_batch_no"):
+                if item_info.has_batch_no:
                     batch_val = ensure_erpnext_batch(code, batch_val)
                     if not frappe.db.exists("Batch", batch_val):
                         batch_val = None
@@ -120,7 +126,7 @@ def create_stock_entry(stock_entry_type, items, company=None, posting_date=None,
                 "allow_zero_valuation_rate": 0,
                 "is_finished_item": is_fg,
                 "is_scrap_item": 1 if it.get("is_scrap_item") else 0,
-                "uom": it.get("uom") or frappe.db.get_value("Item", code, "stock_uom") or "Kg",
+                "uom": it.get("uom") or item_info.stock_uom or "Kg",
                 "conversion_factor": 1.0,
                 "cost_center": it.get("cost_center")
             })
@@ -132,8 +138,8 @@ def create_stock_entry(stock_entry_type, items, company=None, posting_date=None,
         # Resolve company directly from warehouse
         for vit in valid_items:
             wh = vit.get("s_warehouse") or vit.get("t_warehouse")
-            if wh:
-                company = frappe.db.get_value("Warehouse", wh, "company")
+            if wh and wh in wh_map:
+                company = wh_map[wh]
                 if company:
                     break
         if not company:

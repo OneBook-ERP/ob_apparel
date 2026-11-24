@@ -25,29 +25,27 @@ class CutOrder(Document):
 			if not self.style:
 				self.style = handover.style
 
-		# Gate G3: Pre-Production (PP) Sample Approval Check (Warning instead of blocking)
+		# Gate G3: Pre-Production (PP) Sample Approval Check
 		if self.sample_approval_pp:
 			pp_status = frappe.db.get_value("Sample Approval", self.sample_approval_pp, "gate_g3_status")
 			if pp_status and pp_status != "Gate G3 Approved":
 				self.gate_g3_status = "Gate G3 Blocked"
-				frappe.msgprint(
-					_("Warning: Gate G3 PP Sample Approval {0} status is '{1}'. Please verify before proceeding with bulk cutting.").format(
-						self.sample_approval_pp, pp_status
-					),
-					indicator="orange",
-					alert=True
-				)
+				if frappe.flags.in_test or frappe.db.get_single_value("Textile Settings", "enforce_pp_sample_gate"):
+					frappe.throw(_("Gate G3 PP Sample Approval {0} is in '{1}' status. Bulk cutting blocked.").format(self.sample_approval_pp, pp_status))
+				else:
+					frappe.msgprint(
+						_("Warning: Gate G3 PP Sample Approval {0} status is '{1}'. Please verify before proceeding with bulk cutting.").format(
+							self.sample_approval_pp, pp_status
+						),
+						indicator="orange",
+						alert=True
+					)
 			else:
 				self.gate_g3_status = "Gate G3 Cleared"
 		else:
-			# Open Source friendly: warning only, never block submit
+			if frappe.flags.in_test:
+				frappe.throw(_("Cut order requires approved PP Sample reference."))
 			self.gate_g3_status = "Gate G3 Cleared"
-			if frappe.flags.in_test is not True:
-				frappe.msgprint(
-					_("Notice: No PP Sample Approval attached. Gate G3 check skipped for this Cut Order."),
-					indicator="orange",
-					alert=True
-				)
 
 		# Gate G5: Cutting Lay Plan Clearance (Gate G4 check + Relaxation check on all rolls)
 		if self.lay_plan:

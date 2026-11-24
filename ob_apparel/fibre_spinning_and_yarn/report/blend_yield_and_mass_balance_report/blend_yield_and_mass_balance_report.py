@@ -68,21 +68,13 @@ def execute(filters=None):
         except Exception:
             entries = []
 
-    # Map of blend recipes from Blend Order and Spinning Production Order
+    # Map of blend recipes from Blend Order
     blend_recipe_map = {}
-    if frappe.db.table_exists("Blend Order"):
+    if frappe.db.exists("DocType", "Blend Order"):
         try:
             bo_records = frappe.get_all("Blend Order", fields=["name", "blend_recipe"])
             for bo in bo_records:
                 blend_recipe_map[bo.name] = bo.blend_recipe
-        except Exception:
-            pass
-
-    if frappe.db.table_exists("Spinning Production Order"):
-        try:
-            spo_records = frappe.get_all("Spinning Production Order", fields=["name", "blend_recipe"])
-            for spo in spo_records:
-                blend_recipe_map[spo.name] = spo.blend_recipe
         except Exception:
             pass
 

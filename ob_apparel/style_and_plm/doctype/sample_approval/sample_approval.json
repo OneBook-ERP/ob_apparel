@@ -30,10 +30,9 @@
   },
   {
    "fieldname": "sample_request",
-   "fieldtype": "Link",
+   "fieldtype": "Data",
    "in_list_view": 1,
    "label": "Sample Request",
-   "options": "Sample Request",
    "reqd": 0
   },
   {

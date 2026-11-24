@@ -59,6 +59,7 @@ class TestTM09GarmentFinishing(FrappeTestCase):
 				"item_code": item_code,
 				"item_name": "Finished Garment Item",
 				"item_group": "Raw Material",
+				"gst_hsn_code": "600622",
 				"stock_uom": "Nos",
 				"is_stock_item": 1
 			}).insert(ignore_permissions=True)

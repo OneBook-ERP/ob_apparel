@@ -62,6 +62,7 @@ class TestTM04DyeingAndWetProcessing(unittest.TestCase):
 				"item_code": self.fabric_item_code,
 				"item_name": "Greige Single Jersey",
 				"item_group": "Raw Material",
+				"gst_hsn_code": "600622",
 				"stock_uom": "Kg"
 			}).insert(ignore_permissions=True)
 			self.fabric_item = fitem.name
@@ -76,6 +77,7 @@ class TestTM04DyeingAndWetProcessing(unittest.TestCase):
 				"machine_code": self.machine_code,
 				"machine_name": "Soft-Flow Dyeing Machine 01",
 				"department": "Dyeing",
+				"machine_type": "Soft Flow Dyeing",
 				"capacity_kg_per_hour": 500.0,
 				"status": "Running"
 			}).insert()
@@ -91,6 +93,7 @@ class TestTM04DyeingAndWetProcessing(unittest.TestCase):
 				"item_code": self.chem_code,
 				"item_name": "Reactive Blue 19",
 				"item_group": "Raw Material",
+				"gst_hsn_code": "600622",
 				"stock_uom": "Kg"
 			}).insert(ignore_permissions=True)
 			self.chem_item = item.name
@@ -105,6 +108,7 @@ class TestTM04DyeingAndWetProcessing(unittest.TestCase):
 				"item_code": self.aux_code,
 				"item_name": "Glauber Salt",
 				"item_group": "Raw Material",
+				"gst_hsn_code": "600622",
 				"stock_uom": "Kg"
 			}).insert(ignore_permissions=True)
 			self.aux_item = aux.name

@@ -164,6 +164,13 @@ test.describe('Baby Apparel Subcontracting & Tech Pack Comprehensive E2E Flow', 
   });
 
   test('STEP 3 - Subcontracting Outside Printing: Job Work Challan & Job Work Receipt via Desk UI', async () => {
+    // Ensure Cut Bundle is in Available status for dispatch
+    await page.evaluate(async () => {
+      try {
+        await frappe.db.set_value('Cut Bundle', 'BDL-BABY-001', 'status', 'Available');
+      } catch (e) {}
+    });
+
     // 1. Job Work Challan (Outward Dispatch of Cut Panels for Chest Print)
     await page.evaluate(() => frappe.set_route('Form', 'Job Work Challan', 'new'));
     await page.waitForFunction(() => window.cur_frm && cur_frm.doctype === 'Job Work Challan', { timeout: 15000 });

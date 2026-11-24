@@ -69,7 +69,7 @@ class TestTM02FibreSpinningYarn(FrappeTestCase):
                 "doctype": "Machine Master",
                 "machine_code": "KNIT-01",
                 "machine_name": "Mayer & Cie Circular Knitting 30 Inch",
-                "machine_type": "Knitting Circular",
+                "machine_type": "Circular Knitting",
                 "department": "Knitting",
                 "spindle_count": 0,
             }).insert(ignore_permissions=True)

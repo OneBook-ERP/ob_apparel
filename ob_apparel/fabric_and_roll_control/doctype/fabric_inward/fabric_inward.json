@@ -16,10 +16,11 @@
   "weight_variance_kg",
   "weight_variance_percent",
   "variance_status",
-  "stock_entry",
   "rolls_section",
   "rolls",
-  "amended_from"
+  "amended_from",
+  "stock_entry",
+  "purchase_receipt"
  ],
  "fields": [
   {
@@ -128,6 +129,12 @@
    "no_copy": 1,
    "options": "Stock Entry",
    "read_only": 1
+  },
+  {
+   "fieldname": "purchase_receipt",
+   "fieldtype": "Link",
+   "label": "Purchase Receipt",
+   "options": "Purchase Receipt"
   }
  ],
  "is_submittable": 1,

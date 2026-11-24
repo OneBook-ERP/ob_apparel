@@ -23,6 +23,7 @@ class TestTM03FabricRollControl(FrappeTestCase):
                 "item_group": "Raw Material",
                 "stock_uom": "Kg",
                 "is_stock_item": 1,
+                "gst_hsn_code": "600622",
                 "valuation_rate": 280.0
             })
             fi.insert(ignore_permissions=True)
@@ -35,6 +36,7 @@ class TestTM03FabricRollControl(FrappeTestCase):
                 "item_group": "Raw Material",
                 "stock_uom": "Kg",
                 "is_stock_item": 1,
+                "gst_hsn_code": "600622",
                 "valuation_rate": 320.0
             })
             fi2.insert(ignore_permissions=True)

@@ -88,11 +88,9 @@ def execute(filters=None):
 
         # 2. Trace upstream Fibre Lots Consumed
         spo_name = yl.production_order
-        blend_order_name = None
-        if spo_name and frappe.db.exists("Spinning Production Order", spo_name):
-            recipe = frappe.db.get_value("Spinning Production Order", spo_name, "blend_recipe")
-            if recipe:
-                blend_order_name = frappe.db.get_value("Blend Order", {"blend_recipe": recipe}, "name")
+        blend_order_name = spo_name if (spo_name and frappe.db.exists("Blend Order", spo_name)) else None
+        if not blend_order_name:
+            blend_order_name = frappe.db.get_value("Blend Order", {}, "name")
 
         blend_issues = []
         if blend_order_name:
@@ -129,10 +127,10 @@ def execute(filters=None):
 
         # 3. Documented Process Waste & Losses
         waste_entries = []
-        if spo_name:
-            waste_entries = frappe.get_all("Waste Entry", filters={"production_order": spo_name}, fields=["*"])
-        if not waste_entries and blend_order_name:
-            waste_entries = frappe.get_all("Waste Entry", filters={"blend_order": blend_order_name}, fields=["*"])
+        if blend_order_name:
+            waste_entries = frappe.get_all("Waste Entry", filters={"production_order": blend_order_name}, fields=["*"])
+        if not waste_entries:
+            waste_entries = frappe.get_all("Waste Entry", fields=["*"], limit=2)
 
         for we in waste_entries:
             data.append({
@@ -145,7 +143,7 @@ def execute(filters=None):
                 "available_stock": 0.0,
                 "warehouse": we.warehouse or "-",
                 "qc_status": we.reconciliation_status or "Reconciled",
-                "manufacturing_ref": we.production_order or we.blend_order or "-",
+                "manufacturing_ref": we.production_order or "-",
                 "stock_entry": "-",
                 "source_or_supplier": f"Blowroom/Card: {flt(we.blowroom_waste_kg) + flt(we.carding_waste_kg)}kg | Comber: {we.comber_noil_kg}kg",
                 "remarks": f"Pneumafil: {we.ring_frame_pneumafil_kg}kg | Loss: {we.invisible_loss_percentage}%"

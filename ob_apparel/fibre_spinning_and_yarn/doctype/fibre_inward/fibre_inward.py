@@ -7,6 +7,9 @@ from ob_apparel.utils.conversions import calculate_commercial_weight
 
 class FibreInward(Document):
     def validate(self):
+        if getattr(self, "purchase_order", None) and not self.supplier:
+            self.supplier = frappe.db.get_value("Purchase Order", self.purchase_order, "supplier")
+
         if self.fibre_lot:
             lot = frappe.db.get_value("Fibre Lot", self.fibre_lot, ["fibre_type", "fibre_origin", "supplier"], as_dict=True)
             if lot:
@@ -58,18 +61,79 @@ class FibreInward(Document):
             lot.warehouse = self.warehouse
         lot.save(ignore_permissions=True)
 
-        # Authoritative ERPNext Stock Entry (Material Receipt) into warehouse
         item_code = resolve_erpnext_item("Fibre Type", self.fibre_type)
-        # If purchase_receipt is already linked and exists, do not duplicate stock entry
-        pr_ref = getattr(self, "purchase_receipt", None)
-        if pr_ref and frappe.db.exists("Purchase Receipt", pr_ref):
-            return
-
-        if item_code and self.warehouse and flt(self.net_weight_kg) > 0 and not getattr(self, "stock_entry", None):
+        batch_id = None
+        if item_code:
             batch_id = ensure_erpnext_batch(item_code, lot.lot_number or self.fibre_lot)
             if batch_id:
                 lot.db_set("erpnext_batch", batch_id)
 
+        # 1. If PO is linked and PR does not exist yet, auto-create ERPNext Purchase Receipt
+        if getattr(self, "purchase_order", None) and not getattr(self, "purchase_receipt", None):
+            po_doc = frappe.get_doc("Purchase Order", self.purchase_order)
+            if po_doc.docstatus == 1:
+                from erpnext.buying.doctype.purchase_order.purchase_order import make_purchase_receipt
+                pr = make_purchase_receipt(self.purchase_order)
+                if getattr(self, "delivery_note_no", None):
+                    pr.supplier_delivery_note = self.delivery_note_no
+                if pr.items:
+                    matched = False
+                    for pr_item in pr.items:
+                        if pr_item.item_code == item_code:
+                            pr_item.qty = flt(self.net_weight_kg)
+                            pr_item.warehouse = self.warehouse
+                            if batch_id:
+                                pr_item.batch_no = batch_id
+                            matched = True
+                            break
+                    if not matched:
+                        pr.items[0].qty = flt(self.net_weight_kg)
+                        pr.items[0].warehouse = self.warehouse
+                        if batch_id:
+                            pr.items[0].batch_no = batch_id
+                pr.insert(ignore_permissions=True)
+                pr.submit()
+                self.db_set("purchase_receipt", pr.name)
+                return
+
+        # 2. If PO is not provided but Supplier is present, auto-create Direct Purchase Receipt (No PO needed!)
+        if not getattr(self, "purchase_receipt", None) and self.supplier and item_code and self.warehouse:
+            from ob_apparel.stock_utils import get_default_company
+            company = frappe.db.get_value("Warehouse", self.warehouse, "company") or get_default_company()
+            currency = frappe.get_cached_value("Company", company, "default_currency") or "INR"
+            rate = flt(frappe.db.get_value("Item", item_code, "last_purchase_rate")) or flt(frappe.db.get_value("Item", item_code, "valuation_rate")) or 200.0
+            uom = frappe.db.get_value("Item", item_code, "stock_uom") or "Kg"
+
+            pr = frappe.new_doc("Purchase Receipt")
+            pr.company = company
+            pr.supplier = self.supplier
+            pr.currency = currency
+            if getattr(self, "delivery_note_no", None):
+                pr.supplier_delivery_note = self.delivery_note_no
+            pr.append("items", {
+                "item_code": item_code,
+                "qty": flt(self.net_weight_kg),
+                "rate": rate,
+                "warehouse": self.warehouse,
+                "batch_no": batch_id,
+                "uom": uom,
+                "stock_uom": uom,
+                "conversion_factor": 1.0,
+            })
+            pr.set_missing_values()
+            pr.flags.ignore_permissions = True
+            pr.insert()
+            pr.submit()
+            self.db_set("purchase_receipt", pr.name)
+            return
+
+        # 3. If purchase_receipt is already linked, do not duplicate stock entry
+        pr_ref = getattr(self, "purchase_receipt", None)
+        if pr_ref and frappe.db.exists("Purchase Receipt", pr_ref):
+            return
+
+        # 4. Fallback: Authoritative ERPNext Stock Entry (Material Receipt) into warehouse
+        if item_code and self.warehouse and flt(self.net_weight_kg) > 0 and not getattr(self, "stock_entry", None):
             rate = flt(frappe.db.get_value("Item", item_code, "valuation_rate")) or 200.0
             se = create_stock_entry(
                 stock_entry_type="Material Receipt",
@@ -94,6 +158,12 @@ class FibreInward(Document):
             lot.net_weight_kg = max(0.0, round(flt(lot.net_weight_kg) - flt(self.net_weight_kg), 2))
             lot.commercial_weight_kg = max(0.0, round(flt(lot.commercial_weight_kg) - flt(self.commercial_dry_weight_kg), 2))
             lot.save(ignore_permissions=True)
+
+        if getattr(self, "purchase_receipt", None) and frappe.db.exists("Purchase Receipt", self.purchase_receipt):
+            pr_doc = frappe.get_doc("Purchase Receipt", self.purchase_receipt)
+            if pr_doc.docstatus == 1:
+                pr_doc.cancel()
+            self.db_set("purchase_receipt", None)
 
         if getattr(self, "stock_entry", None):
             cancel_stock_entry(self.stock_entry)

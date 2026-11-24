@@ -52,6 +52,7 @@ class TestTM05CuttingRoomExecution(unittest.TestCase):
 				"item_code": self.fabric_item_code,
 				"item_name": "Single Jersey 100% Cotton",
 				"item_group": "Raw Material",
+				"gst_hsn_code": "600622",
 				"stock_uom": "Kg"
 			}).insert(ignore_permissions=True)
 			self.fabric_item = item.name

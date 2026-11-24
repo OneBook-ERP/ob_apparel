@@ -58,7 +58,72 @@ class FabricInward(Document):
                 })
                 roll.insert(ignore_permissions=True)
 
-        # Authoritative ERPNext Stock Entry (Material Receipt) into default_warehouse
+        # 1. If PO is linked and PR does not exist yet, auto-create ERPNext Purchase Receipt
+        if getattr(self, "purchase_order", None) and not getattr(self, "purchase_receipt", None):
+            po_doc = frappe.get_doc("Purchase Order", self.purchase_order)
+            if po_doc.docstatus == 1:
+                from erpnext.buying.doctype.purchase_order.purchase_order import make_purchase_receipt
+                pr = make_purchase_receipt(self.purchase_order)
+                if getattr(self, "mill_delivery_note", None):
+                    pr.supplier_delivery_note = self.mill_delivery_note
+                tot_kg = sum(flt(r.net_weight_kg) for r in self.rolls)
+                if pr.items:
+                    for pr_item in pr.items:
+                        pr_item.warehouse = self.default_warehouse
+                        pr_item.qty = tot_kg
+                pr.insert(ignore_permissions=True)
+                pr.submit()
+                self.db_set("purchase_receipt", pr.name)
+                return
+
+        # 2. If PO is not provided but Supplier is present, auto-create Direct Purchase Receipt (without PO)
+        if not getattr(self, "purchase_receipt", None) and self.supplier and self.default_warehouse and self.rolls:
+            try:
+                from ob_apparel.stock_utils import get_default_company
+                company = frappe.db.get_value("Warehouse", self.default_warehouse, "company") or get_default_company()
+                currency = frappe.get_cached_value("Company", company, "default_currency") or "INR"
+                pr = frappe.new_doc("Purchase Receipt")
+                pr.company = company
+                pr.supplier = self.supplier
+                pr.currency = currency
+                if getattr(self, "mill_delivery_note", None):
+                    pr.supplier_delivery_note = self.mill_delivery_note
+
+                for r in self.rolls:
+                    item_code = r.fabric_item
+                    if not frappe.db.exists("Item", item_code):
+                        item_code = resolve_erpnext_item("Fabric Item", r.fabric_item)
+                    if item_code and flt(r.net_weight_kg) > 0:
+                        batch_id = ensure_erpnext_batch(item_code, r.fabric_lot) if r.fabric_lot else None
+                        rate = flt(frappe.db.get_value("Item", item_code, "last_purchase_rate")) or flt(frappe.db.get_value("Item", item_code, "valuation_rate")) or 350.0
+                        uom = frappe.db.get_value("Item", item_code, "stock_uom") or "Meter"
+                        pr.append("items", {
+                            "item_code": item_code,
+                            "qty": flt(r.net_weight_kg),
+                            "rate": rate,
+                            "warehouse": self.default_warehouse,
+                            "batch_no": batch_id,
+                            "uom": uom,
+                            "stock_uom": uom,
+                            "conversion_factor": 1.0,
+                        })
+
+                if pr.items:
+                    pr.set_missing_values()
+                    pr.flags.ignore_permissions = True
+                    pr.insert()
+                    pr.submit()
+                    self.db_set("purchase_receipt", pr.name)
+                    return
+            except Exception as e:
+                frappe.log_error(f"Failed to auto-create Purchase Receipt in Fabric Inward: {e}")
+
+        # 3. If purchase_receipt is already linked, do not duplicate stock entry
+        pr_ref = getattr(self, "purchase_receipt", None)
+        if pr_ref and frappe.db.exists("Purchase Receipt", pr_ref):
+            return
+
+        # 4. Fallback: Authoritative ERPNext Stock Entry (Material Receipt) into default_warehouse
         if self.default_warehouse and self.rolls and not getattr(self, "stock_entry", None):
             stock_items = []
             for r in self.rolls:
@@ -84,6 +149,12 @@ class FabricInward(Document):
                     self.db_set("stock_entry", se.name)
 
     def on_cancel(self):
+        if getattr(self, "purchase_receipt", None) and frappe.db.exists("Purchase Receipt", self.purchase_receipt):
+            pr_doc = frappe.get_doc("Purchase Receipt", self.purchase_receipt)
+            if pr_doc.docstatus == 1:
+                pr_doc.cancel()
+            self.db_set("purchase_receipt", None)
+
         if getattr(self, "stock_entry", None):
             cancel_stock_entry(self.stock_entry)
             self.db_set("stock_entry", None)

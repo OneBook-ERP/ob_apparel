@@ -71,9 +71,8 @@
   },
   {
    "fieldname": "erpnext_shift_type",
-   "fieldtype": "Link",
-   "label": "Shift Type",
-   "options": "Shift Type"
+   "fieldtype": "Data",
+   "label": "Shift Type"
   }
  ],
  "issingle": 0,
